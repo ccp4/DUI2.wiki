@@ -10,8 +10,6 @@ An older version of DUI is available in CCP4 7.1, but in this case we want to us
 
 The following example uses a Beta-lactamase dataset collected using beamline I04 at Diamond Light Source, and reprocessed especially for these tutorials.
 
-### [Custom containers](https://github.com/markdown-it/markdown-it-container)
-
 ===
 Hint
 
