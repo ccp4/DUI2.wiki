@@ -1,4 +1,4 @@
-# Processing in Detail with DUI
+# Processing in Detail with DUI2
 
 ## Introduction
 
@@ -19,12 +19,12 @@ The following example uses a Beta-lactamase dataset collected using beamline I04
 
 ## Import
 
-When DUI starts up you will initially be presented by a window like the following.
+When DUI2 starts up you will initially be presented by a window like the following.
 
 ![Screenshot_20221116_Dui2_init](https://user-images.githubusercontent.com/14178049/202222336-599216ce-d5b2-41be-98f8-cdb2891b2c00.png)
 
 
-At this stage you can resize various parts of the interface until you are comfortable with the layout, but you can’t do much else until the dataset is imported by DIALS. To do this, click on the “*Open Images*” button, navigate to the location of the images and select any one of them. DUI will automatically determine the filename template and will show that with a wildcard in the text box. If there are problems with this template it is possible to edit this before importing the images. Otherwise, just click the “*Run*” button to proceed.
+At this stage you can resize various parts of the interface until you are comfortable with the layout, but you can’t do much else until the dataset is imported by DIALS. To do this, click on the “*Open Images*” button, navigate to the location of the images and select any one of them. DUI2 will automatically determine the filename template and will show that with a wildcard in the text box. If there are problems with this template it is possible to edit this before importing the images. Otherwise, just click the “*Run*” button to proceed.
 
 ### https://dials.github.io/images/process_detail_betalactamase_dui/import.png
 
@@ -36,7 +36,7 @@ What happens then is that that the metadata are read for all the images in the d
 
 The first “real” task in any processing using DIALS is the spot finding. To run this job, click on the “find” button at the upper-left of the window. When you do this you will see a new node will be created in the “History Tree”. This node is currently green, which indicates that it has not been run yet. By contrast, the import step is blue, which means this has been run. In general, it is always possible to navigate between each step of processing by clicking on the relevant position in the history. Advanced users will find this gives a great deal of control, allowing them to keep track of complex history, including parallel branches.
 
-Spot-finding, like most of the other processing steps in DUI, presents user parameters at two levels of detail. The “Simple” tab contains the basic parameters that are the most commonly changed. The “Advanced” tab contains all of those again, plus other parameters that may be required for expert use with challenging data sets. In many cases, however, the default settings are fine.
+Spot-finding, like most of the other processing steps in DUI2, presents user parameters at two levels of detail. The “Simple” tab contains the basic parameters that are the most commonly changed. The “Advanced” tab contains all of those again, plus other parameters that may be required for expert use with challenging data sets. In many cases, however, the default settings are fine.
 
 Note that spot-finding is done on every image in the dataset. This means the job can take some time, but by default it will be run in parallel using multiple processors. To proceed, press the “Run” button below the input parameters.
 
@@ -115,7 +115,7 @@ In this case, we can see that the refinement has clearly resolved whatever syste
 
 ## Bravais Lattice Refinement
 
-Since we didn’t know the Bravais lattice before indexing, we can now determine likely candidates - by taking the results of the P 1 autoindexing, and running refinement with all of the possible Bravais settings applied. You can then choose your preferred solution. This step is accessed by the “Lattice” button on the left of the DUI window. As before, run this without altering any of the defaults, as they are suitable for the majority of data sets.
+Since we didn’t know the Bravais lattice before indexing, we can now determine likely candidates - by taking the results of the P 1 autoindexing, and running refinement with all of the possible Bravais settings applied. You can then choose your preferred solution. This step is accessed by the “Lattice” button on the left of the DUI2 window. As before, run this without altering any of the defaults, as they are suitable for the majority of data sets.
 
 Once the job has run, a window will pop up containing scoring data and the unit cell for each Bravais setting.
 
@@ -212,7 +212,7 @@ As can be seen from the “Log”, a subset of reflections are selected to be us
 
 
                 -------------Summary of merging statistics--------------
-    
+
                                                 Overall    Low     High
     High resolution limit                           1.40    3.80    1.40
     Low resolution limit                           69.19   69.28    1.42
