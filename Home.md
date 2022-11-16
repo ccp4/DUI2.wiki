@@ -20,7 +20,7 @@ The data is otherwise available for download from lactamase. We’ll only be usi
 
 When DUI starts up you will initially be presented by a window like the following.
 
-### Dui2 init
+![Screenshot_20221116_Dui2_init](https://user-images.githubusercontent.com/14178049/202222336-599216ce-d5b2-41be-98f8-cdb2891b2c00.png)
 
 
 At this stage you can resize various parts of the interface until you are comfortable with the layout, but you can’t do much else until the dataset is imported by DIALS. To do this, click on the “Select file(s)” button, navigate to the location of the images and select any one of them. DUI will automatically determine the filename template and will show that with a wildcard in the text box. If there are problems with this template it is possible to edit this before importing the images. Otherwise, just click the “Run” button to proceed.
