@@ -2,7 +2,8 @@
 
 ## Introduction
 
-This tutorial follows the same steps as the command line tutorial [Processing in Detail][https://dials.github.io/documentation/tutorials/processing_in_detail_betalactamase.html], but here processing will be driven graphically through the DIALS User Interface, DUI.
+This tutorial follows the same steps as the command line tutorial 
+[Processing in Detail](https://dials.github.io/documentation/tutorials/processing_in_detail_betalactamase.html), but here processing will be driven graphically through the DIALS User Interface, DUI.
 
 An older version of DUI is available in CCP4 7.1, but in this case we want to use an updated version that works with DIALS 3.7. If you are at Diamond Light Source this version is already installed, otherwise if you want to install DUI into an existing DIALS 3.7 installation, you can follow these instructions.
 
