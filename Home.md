@@ -14,21 +14,20 @@ The following example uses a Beta-lactamase dataset collected using beamline I04
 >
 > If you are physically at Diamond on the CCP4 Workshop, then this data is already available in your training data area. After typing module load ccp4-workshop you’ll be moved to a working folder, with the data already located in the tutorial-data/summed subdirectory.
 >
-> The data is otherwise available for download from lactamase. We’ll only be using the first run of data in this tutorial, C2sum_1.tar, extracted to a tutorial-data/summed subdirectory.
+> The data is otherwise available for download from [doi.org/10.5281/zenodo.1014387](https://doi.org/10.5281/zenodo.1014387). We’ll only be using the first run of data in this tutorial, C2sum_1.tar, extracted to a tutorial-data/summed subdirectory.
 
 
 ## Import
 
-When DUI2 starts up you will initially be presented by a window like the following.
+To launch version 2 of Dui just type `dui2` in from the directory where you want to process your data in your terminal. Then DUI2 will start and you will be presented by a window like the following.
 
-![Screenshot_20221116_Dui2_init](https://user-images.githubusercontent.com/14178049/202222336-599216ce-d5b2-41be-98f8-cdb2891b2c00.png)
-
+![Dui2 at start up](dui2_init.png)
 
 At this stage you can resize various parts of the interface until you are comfortable with the layout, but you can’t do much else until the dataset is imported by DIALS. To do this, click on the “*Open Images*” button, navigate to the location of the images and select any one of them. DUI2 will automatically determine the filename template and will show that with a wildcard in the text box. If there are problems with this template it is possible to edit this before importing the images. Otherwise, just click the “*Run*” button to proceed.
 
 ### https://dials.github.io/images/process_detail_betalactamase_dui/import.png
 
-What happens then is that that the metadata are read for all the images in the dataset. If these are consistent, then the dataset is imported and initial models for the “Beam”, “Scan” and “Detector” are created. The images are now also displayed within the “Image” tab. You can adjust the contrast and colour scheme by controls under the “Display” pull-down.
+What happens then is that that the metadata are read for all the images in the dataset. If these are consistent, then the dataset is imported and initial models for the “Beam”, “Scan” and “Detector” are created. The images are now also displayed within the “*Image*” tab. You can adjust the contrast and colour scheme by controls under the “Display” pull-down.
 
 ### https://dials.github.io/images/process_detail_betalactamase_dui/image_view_palette.png
 
