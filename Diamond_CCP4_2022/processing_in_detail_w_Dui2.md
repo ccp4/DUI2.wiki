@@ -2,7 +2,15 @@
 
 ## Introduction
 
-DIALS processing may be performed by either running the individual tools (spot finding, indexing, refinement, integration, symmetry, scaling, exporting to MTZ) or you can run `xia2`, which makes informed choices for you at each stage. In this tutorial we will run through each of the steps in turn, taking a look at the output as we go. We will also look at enforcing the correct lattice symmetry.
+DIALS processing may be performed by three possible ways:
+
+- Running the individual tools in your terminal (spot finding, indexing, refinement, integration, symmetry, scaling, exporting to MTZ)
+- Running the same tool from a graphical user interface (Dui2, this tutorial)
+- Running `xia2`, which makes informed choices for you at each stage.
+
+In this tutorial we will run through each of the steps with Dui2, taking a look at the output as we go. We will also look at enforcing the correct lattice symmetry. If you feel comfortable typing commands you may follow [this](https://github.com/ccp4/DUI2/wiki/processing_in_detail_w_Dui2) tutorial wish does exactly the same but without a GUI.
+
+
 
 The aim of this tutorial is to introduce you to the tools, not teach about data processing - it is assumed you have some idea of the overall process from e.g. associated lectures. With the graphical tools, I am not making so much effort to explain the options as simply "playing" will give you a chance to learn your way around and also find the settings which work for you. Particularly with looking at diffraction images, the "best" settings are very personal.
 
@@ -20,7 +28,7 @@ If you are running this at home with a different version of DIALS, details may c
 
 ## Tutorial data
 
-The data for this tutorial were collected with a deliberately wide rotation angle (i.e. going against my advice in the lectures) to allow quick processing... they are in
+The data for this tutorial were collected with a deliberately wide rotation angle (i.e. going against the advice in the lectures) to allow quick processing... they are in
 
         /dls/i03/data/2022/mx33300-1/TestInsulin/ins_11/
 
