@@ -48,7 +48,7 @@ DIALS creates two principal file types:
 In the majority of cases the `dials` programs write their output to _dials.program.log_ e.g. _dials.find_spots.log_ etc. - everything which is printed to the terminal is also saved in this file, so you can review the processing later. This is shown by Dui2 in the _Log_ tab on right half of the window. In the case where you are reporting an issue to the developers including these log files in the error report (particularly for the step which failed) is very helpful.
 
 From most stages you can generate a more verbose _report_ of the current state of processing with the `dials.report` command. Which will generate a detailed report as HTML describing the current
-state of the processing. Dui2 runs it automatically for you and shows it in the `Report` tab right next to the _Log_ tab on the right half of the window.
+state of the processing. Dui2 runs it automatically for you and shows it in the _Report_ tab right next to the _Log_ tab on the right half of the window.
 
 
 ## Import
