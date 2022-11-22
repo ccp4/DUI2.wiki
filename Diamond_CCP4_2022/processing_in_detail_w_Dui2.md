@@ -8,7 +8,7 @@ DIALS processing may be performed by three possible ways:
 - Running the same tool from a graphical user interface (Dui2, this tutorial)
 - Running `xia2`, which makes informed choices for you at each stage.
 
-In this tutorial we will run through each of the steps with Dui2, taking a look at the output as we go. We will also look at enforcing the correct lattice symmetry. If you feel comfortable typing commands you may follow [this](https://github.com/ccp4/DUI2/wiki/processing_in_detail_w_Dui2) tutorial wish does exactly the same but without a GUI.
+In this tutorial we will run through each of the steps with Dui2, taking a look at the output as we go. We will also look at enforcing the correct lattice symmetry. If you feel comfortable typing commands you may follow [this](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) tutorial wish does exactly the same but without a GUI.
 
 
 
