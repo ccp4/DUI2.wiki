@@ -74,14 +74,15 @@ then the terminal will print some messages and eventually will pop a GUI that sh
 
 The starting point for any processing with DIALS is to _import_ the data - here the metadata are read and a description of the data to be processed saved to a file named `imported.expt`. This is "human readable" in that the file is JSON format (roughly readable text with brackets around to structure for computers). While you can edit this file if you know what you are doing, usually this is not necessary.
 
+We should start by clicking the _Open images_ button
 
 ![image n  1](./main_images/Screenshot_dui_1.png)
 
-do this
+then selecting the file `ins_11_1.nxs` file
 
 ![image n  2](./main_images/Screenshot_dui_2.png)
 
-do this
+now when we click the _Run_ button we will launch the `dials.import` command
 
 ![image n  3](./main_images/Screenshot_dui_3.png)
 
@@ -93,7 +94,7 @@ do this
 
 ![image n  5](./main_images/Screenshot_dui_5.png)
 
-do this
+### describe Dui's image viewer ...
 
 ![image n  6](./main_images/Screenshot_dui_6.png)
 
@@ -114,13 +115,10 @@ do this
 ![image n 10](./main_images/Screenshot_dui_10.png)
 
 
-### descrive how to import with images ...
-
 By launching the _import_ we are asking _Dui2_ to run the `dials.import` command, which reads the metadata from this `nexus` file and write `imported.expt` from this: this `nexus` file is the same as "master" files elsewhere (and indeed we write master files too; they are not included in the Zenodo upload.)
 
 It is important to note that for well-behaved data (i.e. anything which is well-collected from a well-behaved sample) the steps to follow below will often be identical after importing.
 
-### describe Dui's image viewer ...
 
 
 [Here](./import_detail.md) is a short discussion on some more details of importing data.
