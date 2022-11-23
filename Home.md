@@ -98,11 +98,17 @@ The image viewer inside _Dui2_ behaves very similar to "Google maps" you can dra
 
 ![image n  5](./main_images/Screenshot_dui_5.png)
 
-
+The _Log_ tab on the right side of the window shows in real time the output of the _dials_ commands. It shows valuable information about our sample and how the data processing goes. We will use this tab very frequently from now on. For example, now it is showing you that the experiment has 450 images.
 
 ![image n  6](./main_images/Screenshot_dui_6.png)
 
-do this
+## Find Spots
+
+The first "real" task in any processing using DIALS is the spot finding. Since this is looking for spots on every image in the dataset, this process can take some time so by default will use all of the processors available in your machine - if you would like to control this adjust with e.g. `nproc=4` - however the default is usually sensible unless you are sharing the computer with many others.
+
+        dials.find_spots imported.expt
+
+This is one of the two steps where every image in the data set is read and processed and hence can be moderately time-consuming. This contains a reflection file `strong.refl` which contains both the positions of the strong spots and also "images" of the spot pixels which we will use later. You can view these spots on top of the images with
 
 ![image n  7](./main_images/Screenshot_dui_7.png)
 
@@ -119,14 +125,6 @@ do this
 ![image n 10](./main_images/Screenshot_dui_10.png)
 
 
-
-## Find Spots
-
-The first "real" task in any processing using DIALS is the spot finding. Since this is looking for spots on every image in the dataset, this process can take some time so by default will use all of the processors available in your machine - if you would like to control this adjust with e.g. `nproc=4` - however the default is usually sensible unless you are sharing the computer with many others.
-
-        dials.find_spots imported.expt
-
-This is one of the two steps where every image in the data set is read and processed and hence can be moderately time-consuming. This contains a reflection file `strong.refl` which contains both the positions of the strong spots and also "images" of the spot pixels which we will use later. You can view these spots on top of the images with
 
         dials.image_viewer imported.expt strong.refl
 
