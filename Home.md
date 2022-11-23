@@ -468,23 +468,6 @@ The data in this tutorial give interesting output for this:
 
 Here it is clear that there are some operations that have close to 100% CC, others that are much lower - in particular the 4-fold rotations in the middle of the faces are not present which means the crystal has a _polar_ space group so care needs to be taken when combining data from multiple samples.
 
-## Scaling and Merging
-
-During the experiment there are effects which alter the measured intensity of the reflections, not least radiation damage, changes to beam intensity or illuminated volume or absorption within the sample. The purpose of `dials.scale`, like all scaling programs, is to attempt to correct for these effects by using the fact that symmetry related reflections should share a common intensity. By default no attempt is made to merge the reflections - this may be done independently in `dials.merge` - but a table of merging statistics is printed at the end along with resolution recommendations.
-
-        dials.scale symmetrized.expt symmetrized.refl [anomalous=True]
-
-runs everything with the defaults which allows for:
-
-- modest radiation damage
-- changes in overall intensity
-- modest sample absorption
-
-with the latter being the parameter most likely changed. If you have a data set recorded from a sample containing a large amount of metal (not common in MX) or recorded at long wavelength e.g, for sulphur SAD it may be necessary to adjust the extent to which the absorption correction is constrained with
-
-        absorption_level=(low|medium|high)
-
-where setting low, the default, corresponds to ~ 1% absorption, medium to ~5% and high to ~ 25% - these are not absolute, more a sense of what you may expect. Testing has indicated that setting it too high is unlikely to do any harm, but setting it too low can have a measurable impact on the quality of the data for phasing experiments. `dials.scale` generates a HTML report `dials.scale.html` which includes a lot of information about how the models look, as well as regions of the data which agree well and poorly - from a practical perspective this is the point where you really _know_ about the final quality of the data.
 
 
 ![image n  31](./main_images/Screenshot_dui_31.png)
@@ -524,6 +507,65 @@ do this
 do this
 
 ![image n  30](./main_images/Screenshot_dui_30.png)
+
+
+
+## Scaling and Merging
+
+During the experiment there are effects which alter the measured intensity of the reflections, not least radiation damage, changes to beam intensity or illuminated volume or absorption within the sample. The purpose of `dials.scale`, like all scaling programs, is to attempt to correct for these effects by using the fact that symmetry related reflections should share a common intensity. By default no attempt is made to merge the reflections - this may be done independently in `dials.merge` - but a table of merging statistics is printed at the end along with resolution recommendations.
+
+        dials.scale symmetrized.expt symmetrized.refl [anomalous=True]
+
+runs everything with the defaults which allows for:
+
+- modest radiation damage
+- changes in overall intensity
+- modest sample absorption
+
+with the latter being the parameter most likely changed. If you have a data set recorded from a sample containing a large amount of metal (not common in MX) or recorded at long wavelength e.g, for sulphur SAD it may be necessary to adjust the extent to which the absorption correction is constrained with
+
+        absorption_level=(low|medium|high)
+
+where setting low, the default, corresponds to ~ 1% absorption, medium to ~5% and high to ~ 25% - these are not absolute, more a sense of what you may expect. Testing has indicated that setting it too high is unlikely to do any harm, but setting it too low can have a measurable impact on the quality of the data for phasing experiments. `dials.scale` generates a HTML report `dials.scale.html` which includes a lot of information about how the models look, as well as regions of the data which agree well and poorly - from a practical perspective this is the point where you really _know_ about the final quality of the data.
+
+
+![image n  41](./main_images/Screenshot_dui_41.png)
+
+do this
+
+![image n  42](./main_images/Screenshot_dui_42.png)
+
+do this
+
+![image n  43](./main_images/Screenshot_dui_43.png)
+
+do this
+
+![image n  44](./main_images/Screenshot_dui_44.png)
+
+do this
+
+![image n  45](./main_images/Screenshot_dui_45.png)
+
+do this
+
+![image n  46](./main_images/Screenshot_dui_46.png)
+
+do this
+
+![image n  47](./main_images/Screenshot_dui_47.png)
+
+do this
+
+![image n  48](./main_images/Screenshot_dui_48.png)
+
+do this
+
+![image n  49](./main_images/Screenshot_dui_49.png)
+
+do this
+
+![image n  40](./main_images/Screenshot_dui_40.png)
 
 
 
