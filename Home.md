@@ -137,11 +137,13 @@ No matter the sample orientation you should be able to rotate the space to "look
 
 ![Reciprocal viewer](./images/reciprocal-lattice.png)
 
-Have a play with the settings - you can change the beam centre in the viewer to see how nicely aligned spots move out of alignment. Some of the options will only work after you have indexed the data. If the geometry is not accurately recorded you may find it useful to run:
+Have a play with the settings - you can change the beam centre in the viewer to see how nicely aligned spots move out of alignment. Some of the options will only work after you have indexed the data.
 
 ### END TODO ...
 
-        dials.search_beam_position imported.expt strong.refl
+Sometimes we find that in our experiment the geometry is not accurately recorded, you may find it useful to run `dials.search_beam_position`, this is not a very frequently used command, that's why is in the _? optional_ command list. Let' run this command now, start by clicking the _optinal_ button then changing to the _Log_ tab and
+
+![image n  11](./main_images/Screenshot_dui_11.png)
 
 to determine an updated position for the beam centre - ideally the shift that this calculates should be small if the beamline is well-calibrated - if it is a couple of mm or more it may be worth discussing this with the beamline staff! Running the reciprocal lattice viewer with the optimised experiment output:
 
@@ -149,8 +151,6 @@ to determine an updated position for the beam centre - ideally the shift that th
 
 should show straight lines, provided everything has worked correctly. Further discussion of the output can be found [here](./find_spots_detail.md).
 
-
-![image n  11](./main_images/Screenshot_dui_11.png)
 
 do this
 
