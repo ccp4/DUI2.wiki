@@ -506,7 +506,7 @@ do this
 
 do this
 
-![image n  30](./main_images/Screenshot_dui_30.png)
+![image n  40](./main_images/Screenshot_dui_40.png)
 
 
 
@@ -530,43 +530,6 @@ where setting low, the default, corresponds to ~ 1% absorption, medium to ~5% an
 
 
 ![image n  41](./main_images/Screenshot_dui_41.png)
-
-do this
-
-![image n  42](./main_images/Screenshot_dui_42.png)
-
-do this
-
-![image n  43](./main_images/Screenshot_dui_43.png)
-
-do this
-
-![image n  44](./main_images/Screenshot_dui_44.png)
-
-do this
-
-![image n  45](./main_images/Screenshot_dui_45.png)
-
-do this
-
-![image n  46](./main_images/Screenshot_dui_46.png)
-
-do this
-
-![image n  47](./main_images/Screenshot_dui_47.png)
-
-do this
-
-![image n  48](./main_images/Screenshot_dui_48.png)
-
-do this
-
-![image n  49](./main_images/Screenshot_dui_49.png)
-
-do this
-
-![image n  40](./main_images/Screenshot_dui_40.png)
-
 
 
 ## Merging or Exporting
