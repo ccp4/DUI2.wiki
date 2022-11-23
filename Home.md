@@ -82,15 +82,15 @@ then selecting the file `ins_11_1.nxs` file
 
 ![image n  2](./main_images/Screenshot_dui_2.png)
 
-now when we click the _Run_ button we will launch the `dials.import` command
+now when we click the _Run_ button we will launch the `dials.import` command.
 
 ![image n  3](./main_images/Screenshot_dui_3.png)
 
-do this
+After a successful _import_ step _Dui2_ should show the first image inside the _Image_ tab. the Default minimum and maximum limits of the palette used to see the image cannot be suitable for all possible images, so is better to adjust this limits to our images. A first good approach would be to change the maximum limit from 50 to 20, as shown below.
 
 ![image n  4](./main_images/Screenshot_dui_4.png)
 
-do this
+The image viewer inside _Dui2_ behaves very similar to "Google maps" we can drag the image (press, move, release) to move it, and we can zoom and un-zoom by scrolling(mouse wheel or two fingers move in a touch-pad).
 
 ![image n  5](./main_images/Screenshot_dui_5.png)
 
