@@ -11,7 +11,6 @@ DIALS processing may be performed by three possible ways:
 In this tutorial we will run through each of the steps with Dui2, taking a look at the output as we go. We will also look at enforcing the correct lattice symmetry. If you feel comfortable typing commands you may follow [this](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) tutorial wish does exactly the same but without a GUI.
 
 
-
 The aim of this tutorial is to introduce you to the tools, not teach about data processing - it is assumed you have some idea of the overall process from e.g. associated lectures. With the graphical tools, I am not making so much effort to explain the options as simply "playing" will give you a chance to learn your way around and also find the settings which work for you. Particularly with looking at diffraction images, the "best" settings are very personal.
 
 ## DIALS version
@@ -50,6 +49,12 @@ In the majority of cases the `dials` programs write their output to _dials.progr
 From most stages you can generate a more verbose _report_ of the current state of processing with the `dials.report` command. Which will generate a detailed report as HTML describing the current
 state of the processing. Dui2 runs it automatically for you and shows it in the _Report_ tab right next to the _Log_ tab on the right half of the window.
 
+## General workflow
+
+Idea of Dui2 is to let you try to process data with _dials_ in several ways and to always let yo go back to any previous point and retry.
+
+![Image viewer](Screenshot_tree_graph.png)
+
 
 ## Import
 
@@ -58,15 +63,15 @@ The starting point for any processing with DIALS is to _import_ the data - here 
 
 ### descrive how to import with images ...
 
-will read the metadata from this `nexus` file and write `imported.expt` from this: this is the same as "master" files elsewhere (and indeed we write master files too; they are not included in the Zenodo upload.)
+By launching the _import_ we are asking Dui2 to run the `dials.import` command, which reads the metadata from this `nexus` file and write `imported.expt` from this: this `nexus` file is the same as "master" files elsewhere (and indeed we write master files too; they are not included in the Zenodo upload.)
 
 It is important to note that for well-behaved data (i.e. anything which is well-collected from a well-behaved sample) the steps to follow below will often be identical after importing.
 
-### descrive Dui's image viewer ...
+### describe Dui's image viewer ...
 
-To get a sense of how the diffraction spots are spread, stacking images can help - for example in this case setting the stack to 5 gives a good idea of the real separation between reflections. If the data are not stacked the spot finding process can also be explored - the controls at the bottom of the "Settings" window allow you to step through these and can be very useful for getting a "computer's eye view" of how the data look (particularly for establishing where the diffraction is visible to.)
 
 [Here](./import_detail.md) is a short discussion on some more details of importing data.
+
 
 ## Find Spots
 
@@ -195,7 +200,7 @@ The process that the indexing performs is quite complex -
 - save the indexed reflections and experiment models to the output files
 
 The indexing process takes place over a number of cycles, where low resolution reflections are initially indexed and refined before including more reflections at high resolution - this improves the overall success of the procedure by allowing some refinement as a part of the process.
-  
+
 During this process an effort is made to eliminate "outlier" reflections - these are reflections which do not strictly belong to the crystal lattice but are accidentally close to a reciprocal space position and hence can be indexed. Most often this is an issue with small satellite lattices or ice / powder on the sample. Usually this should not be a cause for concern.
 
 ## Bravais Lattice Determination (optional!)
