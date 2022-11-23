@@ -25,12 +25,6 @@ If you type `dials.version` you should see something like:
 
 If you are running this at home with a different version of DIALS, details may change but the general flow should be the same.
 
-When _Dui2_ runs it needs to create some directories and files wherever it was called from, so it might be convenient to create a new directory ourselves and get inside this new directory before launching _Dui2_ you can achieve this by typing:
-
-        mkdir dui_files
-        cd dui_files
-
-
 ## Tutorial data
 
 The data for this tutorial were collected with a deliberately wide rotation angle (i.e. going against the advice in the lectures) to allow quick processing... they are in
@@ -47,6 +41,13 @@ DIALS creates two principal file types:
 - reflection files called `something.refl`
 
 "Experiment" in DIALS has a very specific meaning - the capturing of data from one set of detector, beam, goniometer and crystal - so if you have two scans from one crystal this is two experiments, if you have two lattices on one data set this is two experiments. In most cases you can ignore this distinction though.
+
+## Working from inside a directory(folder)
+
+When _Dui2_ runs it needs to create some directories and files wherever it was called from, so it might be convenient to create a new directory ourselves and get inside this new directory before launching _Dui2_. You can achieve this by typing:
+
+        mkdir dui_files
+        cd dui_files
 
 ## Output
 
