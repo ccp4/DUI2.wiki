@@ -110,34 +110,25 @@ _Dui2_ should create the new _find_spots_ node.
 
 ![image n  7](./main_images/Screenshot_dui_7.png)
 
- Since this task is looking for spots on every image in the dataset, this process can take some time so by default will use all of the processors available in your machine - if you would like to control this adjust with e.g. `nproc=4` - however the default is usually sensible unless you are sharing the computer with many others.
+ Since this task is looking for spots on every image in the dataset, this process can take some time so by default will use all of the processors available in your machine. If you would like to control this adjust with e.g. `nproc=4` - however the default is usually sensible unless you are sharing the computer with many others.
 
 By clicking the _Run_ button you will ask _Dui2_ to launch the `dials.find_spots` command, after clicking be patient it will take a while.
 
 ![image n  8](./main_images/Screenshot_dui_8.png)
 
-This is one of the two steps where every image in the data set is read and processed and hence can be moderately time-consuming. This contains a reflection file `strong.refl` which contains both the positions of the strong spots and also "images" of the spot pixels which we will use later. You can view these spots on top of the images with
+This is one of the two steps where every image in the data set is read and processed and hence can be moderately time-consuming. This contains a reflection file `strong.refl` which contains both the positions of the strong spots and also "images" of the spot pixels which we will use later.
 
-
-
+After it finishes with _find spots_, in the log tab we should see the text-based histogram of spots found per image and the fonts should change to blue.
+you can now click on the _Image_ tab to see some result in the images.
 
 
 ![image n  9](./main_images/Screenshot_dui_9.png)
 
-do this
+In the image viewer, remember that you can drag to move the image and scroll to zoom, try to find some rectangles around the spots, these are the _bounding boxes_ of the reflections i.e. the outer extent of the connected regions of the signal pixels.
 
 ![image n 10](./main_images/Screenshot_dui_10.png)
 
-
-
-        dials.image_viewer imported.expt strong.refl
-
-to get a sense of what spots were found. You will see that the spots are surrounded by little blue boxes - these are the _bounding boxes_ of the reflections i.e. the outer extent of the connected regions of the signal pixels. The signal pixels are highlighted with green blobs giving a sense of what is and is not "strong."
-
-![Image viewer](./images/viewer.png)
-
-The default parameters for spot finding usually do a good job for Pilatus images, such as these. However they may not be optimal for data from other detector types, such as CCDs or image plates. Issues with incorrectly set gain might, for example, lead to background noise being extracted as spots. You can use the image mode buttons to preview how the parameters affect the spot finding algorithm. The final button 'threshold’ is the one on which spots were found, so ensuring this produces peaks at real diffraction spot positions will give the best chance of success.
-
+### TODO add R latt view, START ...
 The second tool for visualisation of the found spots is the reciprocal lattice viewer - which presents a view of the spot positions mapped to reciprocal space.
 
         dials.reciprocal_lattice_viewer imported.expt strong.refl
@@ -147,6 +138,8 @@ No matter the sample orientation you should be able to rotate the space to "look
 ![Reciprocal viewer](./images/reciprocal-lattice.png)
 
 Have a play with the settings - you can change the beam centre in the viewer to see how nicely aligned spots move out of alignment. Some of the options will only work after you have indexed the data. If the geometry is not accurately recorded you may find it useful to run:
+
+### END TODO ...
 
         dials.search_beam_position imported.expt strong.refl
 
