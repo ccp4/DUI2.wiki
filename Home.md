@@ -53,7 +53,7 @@ state of the processing. Dui2 runs it automatically for you and shows it in the 
 
 Idea of Dui2 is to let you try to process data with _dials_ in several ways and to always let yo go back to any previous point and retry.
 
-[tree/graph](./Diamond_CCP4_2022/Screenshot_tree_graph.png)
+[tree/graph](./main_images/Screenshot_tree_graph.png)
 
 
 ## Import
