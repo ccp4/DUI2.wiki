@@ -141,7 +141,7 @@ Have a play with the settings - you can change the beam centre in the viewer to 
 
 ### END TODO ...
 
-Sometimes we find that in our experiment the geometry is not accurately recorded, you may find it useful to run `dials.search_beam_position`, this is not a very frequently used command, that's why is in the _? optional_ command list. Let' run this command now, start by clicking the _optinal_ button then changing to the _Log_ tab and
+Sometimes we find that in our experiment the geometry is not accurately recorded, you may find it useful to run `dials.search_beam_position`, this is not a very frequently used command, that's why is in the _? optional_ command list. Let' run this command now, start by clicking the _optinal_ button then change to the _Log_ tab. Now you should pick from the
 
 ![image n  11](./main_images/Screenshot_dui_11.png)
 
