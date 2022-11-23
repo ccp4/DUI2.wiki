@@ -98,25 +98,29 @@ The image viewer inside _Dui2_ behaves very similar to "Google maps" you can dra
 
 ![image n  5](./main_images/Screenshot_dui_5.png)
 
-The _Log_ tab on the right side of the window shows in real time the output of the _dials_ commands. It shows valuable information about our sample and how the data processing goes. We will use this tab very frequently from now on. For example, now it is showing you that the experiment has 450 images.
-
-![image n  6](./main_images/Screenshot_dui_6.png)
+The _Log_ tab on the right side of the window shows in real time the output of the _dials_ commands. It shows valuable information about our sample and how the data processing goes. We will use this tab very frequently from now on. For example, after import it shows that the experiment has 450 images.
 
 ## Find Spots
 
-The first "real" task in any processing using DIALS is the spot finding. Since this is looking for spots on every image in the dataset, this process can take some time so by default will use all of the processors available in your machine - if you would like to control this adjust with e.g. `nproc=4` - however the default is usually sensible unless you are sharing the computer with many others.
+The next step will be spot finding, the first "real" task in any processing using DIALS. Now you should click the _find spots_ button.
 
-        dials.find_spots imported.expt
+![image n  6](./main_images/Screenshot_dui_6.png)
 
-This is one of the two steps where every image in the data set is read and processed and hence can be moderately time-consuming. This contains a reflection file `strong.refl` which contains both the positions of the strong spots and also "images" of the spot pixels which we will use later. You can view these spots on top of the images with
+_Dui2_ should create the new _find_spots_ node.
 
 ![image n  7](./main_images/Screenshot_dui_7.png)
 
-do this
+ Since this task is looking for spots on every image in the dataset, this process can take some time so by default will use all of the processors available in your machine - if you would like to control this adjust with e.g. `nproc=4` - however the default is usually sensible unless you are sharing the computer with many others.
+
+By clicking the _Run_ button you will ask _Dui2_ to launch the `dials.find_spots` command, after clicking be patient it will take a while.
 
 ![image n  8](./main_images/Screenshot_dui_8.png)
 
-do this
+This is one of the two steps where every image in the data set is read and processed and hence can be moderately time-consuming. This contains a reflection file `strong.refl` which contains both the positions of the strong spots and also "images" of the spot pixels which we will use later. You can view these spots on top of the images with
+
+
+
+
 
 ![image n  9](./main_images/Screenshot_dui_9.png)
 
