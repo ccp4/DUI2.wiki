@@ -74,15 +74,15 @@ then the terminal will print some messages and eventually will pop a GUI that sh
 
 The starting point for any processing with DIALS is to _import_ the data - here the metadata are read and a description of the data to be processed saved to a file named `imported.expt`. This is "human readable" in that the file is JSON format (roughly readable text with brackets around to structure for computers). While you can edit this file if you know what you are doing, usually this is not necessary.
 
-We should start by clicking the _Open images_ button
+You should start by clicking the _Open images_ button
 
 ![image n  1](./main_images/Screenshot_dui_1.png)
 
-then selecting the file `ins_11_1.nxs` file
+then selecting the file `ins_11_1.nxs` file.
 
 ![image n  2](./main_images/Screenshot_dui_2.png)
 
-now when we click the _Run_ button we will launch the `dials.import` command.
+Now when you click the _Run_ button _Dui2_ will launch the `dials.import` command.
 
 ![image n  3](./main_images/Screenshot_dui_3.png)
 
@@ -90,11 +90,11 @@ After a successful _import_ step _Dui2_ should show the first image inside the _
 
 ![image n  4](./main_images/Screenshot_dui_4.png)
 
-The image viewer inside _Dui2_ behaves very similar to "Google maps" we can drag the image (press, move, release) to move it, and we can zoom and un-zoom by scrolling(mouse wheel or two fingers move in a touch-pad).
+The image viewer inside _Dui2_ behaves very similar to "Google maps" you can drag the image (press, move, release) to move it, and you can zoom and un-zoom by scrolling(mouse wheel or two fingers move in a touch-pad). You can play with the position and scale of your images. Try to see some diffraction spots like in the following image.
 
 ![image n  5](./main_images/Screenshot_dui_5.png)
 
-### describe Dui's image viewer ...
+
 
 ![image n  6](./main_images/Screenshot_dui_6.png)
 
