@@ -1,254 +1,378 @@
-# Processing in Detail with DUI2
+# Processing in Detail (Diamond / CCP4 2022)
 
 ## Introduction
 
-This tutorial follows the same steps as the command line tutorial [Processing in Detail](https://dials.github.io/documentation/tutorials/processing_in_detail_betalactamase.html), but here processing will be driven graphically through the DIALS User Interface version 2, [DUI2](https://github.com/ccp4/DUI2).
+DIALS processing may be performed by three possible ways:
 
-An older version of DUI is available in CCP4 (version > 7.1), but in this case we want to use an updated version that works with DIALS 3.12. If you are at Diamond Light Source this version is already installed.
+- Running the individual tools in your terminal (spot finding, indexing, refinement, integration, symmetry, scaling, exporting to MTZ)
+- Running the same tool from a graphical user interface (Dui2, this tutorial)
+- Running `xia2`, which makes informed choices for you at each stage.
 
-### Tutorial data
+In this tutorial we will run through each of the steps with Dui2, taking a look at the output as we go. We will also look at enforcing the correct lattice symmetry. If you feel comfortable typing commands you may follow [this](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) tutorial wish does exactly the same but without a GUI.
 
-The following example uses a Beta-lactamase dataset collected using beamline I04 at Diamond Light Source, and reprocessed especially for these tutorials.
 
-> Hint
->
-> If you are physically at Diamond on the CCP4 Workshop, then this data is already available in your training data area. After typing module load ccp4-workshop you’ll be moved to a working folder, with the data already located in the tutorial-data/summed subdirectory.
->
-> The data is otherwise available for download from [doi.org/10.5281/zenodo.1014387](https://doi.org/10.5281/zenodo.1014387). We’ll only be using the first run of data in this tutorial, C2sum_1.tar, extracted to a tutorial-data/summed subdirectory.
+The aim of this tutorial is to introduce you to the tools, not teach about data processing - it is assumed you have some idea of the overall process from e.g. associated lectures. With the graphical tools, I am not making so much effort to explain the options as simply "playing" will give you a chance to learn your way around and also find the settings which work for you. Particularly with looking at diffraction images, the "best" settings are very personal.
+
+## DIALS version
+
+This tutorial assumes you are using [DIALS version 3.12](https://dials.github.io/installation.html) and that you have this set up (i.e. you've run `module load ccp4-workshop`).
+
+If you type `dials.version` you should see something like:
+
+        DIALS 3.12.0-g13ced8fbc-release
+        Python 3.9.13
+        Installed in: /dls_sw/apps/dials/dials-v3-12-0/modules/dials/src/dials
+
+If you are running this at home with a different version of DIALS, details may change but the general flow should be the same.
+
+## Tutorial data
+
+The data for this tutorial were collected with a deliberately wide rotation angle (i.e. going against the advice in the lectures) to allow quick processing... they are in
+
+        /dls/i03/data/2022/mx33300-1/TestInsulin/ins_11/
+
+and we will look at `ins_11_1.nxs` - there are other data sets in surrounding areas which are more carefully measured. The same data are available [here](https://zenodo.org/record/7277713) to allow following through the tutorials remotely.
+
+## Files
+
+DIALS creates two principal file types:
+
+- experiment files called `something.expt`
+- reflection files called `something.refl`
+
+"Experiment" in DIALS has a very specific meaning - the capturing of data from one set of detector, beam, goniometer and crystal - so if you have two scans from one crystal this is two experiments, if you have two lattices on one data set this is two experiments. In most cases you can ignore this distinction though.
+
+## Output
+
+In the majority of cases the `dials` programs write their output to _dials.program.log_ e.g. _dials.find_spots.log_ etc. - everything which is printed to the terminal is also saved in this file, so you can review the processing later. This is shown by Dui2 in the _Log_ tab on right half of the window. In the case where you are reporting an issue to the developers including these log files in the error report (particularly for the step which failed) is very helpful.
+
+From most stages you can generate a more verbose _report_ of the current state of processing with the `dials.report` command. Which will generate a detailed report as HTML describing the current
+state of the processing. Dui2 runs it automatically for you and shows it in the _Report_ tab right next to the _Log_ tab on the right half of the window.
+
+## General workflow
+
+Idea of Dui2 is to let you try to process data with _dials_ in several ways and to always let yo go back to any previous point and retry.
+
+[tree/graph](./Diamond_CCP4_2022/Screenshot_tree_graph.png)
 
 
 ## Import
 
-To launch version 2 of Dui just type `dui2` in from the directory where you want to process your data in your terminal. Then DUI2 will start and you will be presented by a window like the following.
-
-![Dui2 at start up](dui2_init.png)
-
-At this stage you can resize various parts of the interface until you are comfortable with the layout, but you can’t do much else until the dataset is imported by DIALS. To do this, click on the “*Open Images*” button, navigate to the location of the images and select any one of them. DUI2 will automatically determine the filename template and will show that with a wildcard in the text box. If there are problems with this template it is possible to edit this before importing the images. Otherwise, just click the “*Run*” button to proceed.
+The starting point for any processing with DIALS is to _import_ the data - here the metadata are read and a description of the data to be processed saved to a file named `imported.expt`. This is "human readable" in that the file is JSON format (roughly readable text with brackets around to structure for computers). While you can edit this file if you know what you are doing, usually this is not necessary.
 
 
-![Steps to import images](dui2_import.png)
+### descrive how to import with images ...
 
-What happens then is that that the metadata are read for all the images in the dataset. If these are consistent, then the dataset is imported and initial models for the “Beam”, “Scan” and “Detector” are created. The images are now also displayed within the “*Image*” tab. You can adjust the contrast and colour scheme by controls under the “*Display info...*” pull-down.
+By launching the _import_ we are asking Dui2 to run the `dials.import` command, which reads the metadata from this `nexus` file and write `imported.expt` from this: this `nexus` file is the same as "master" files elsewhere (and indeed we write master files too; they are not included in the Zenodo upload.)
 
-### dui2 image view tuning ...png
+It is important to note that for well-behaved data (i.e. anything which is well-collected from a well-behaved sample) the steps to follow below will often be identical after importing.
+
+### describe Dui's image viewer ...
+
+
+[Here](./import_detail.md) is a short discussion on some more details of importing data.
+
 
 ## Find Spots
 
-The first “real” task in any processing using DIALS is the spot finding. To run this job, click on the “*find*” button at the lower-right of the window. When you do this you will see a new node will be created in the “History Tree”. This node is currently green, which indicates that it has not been run yet. By contrast, the import step is blue, which means this has been run. In general, it is always possible to navigate between each step of processing by clicking on the relevant position in the history. Advanced users will find this gives a great deal of control, allowing them to keep track of complex history, including parallel branches.
+The first "real" task in any processing using DIALS is the spot finding. Since this is looking for spots on every image in the dataset, this process can take some time so by default will use all of the processors available in your machine - if you would like to control this adjust with e.g. `nproc=4` - however the default is usually sensible unless you are sharing the computer with many others.
 
-Spot-finding, like most of the other processing steps in DUI2, presents user parameters at two levels of detail. The “Simple” tab contains the basic parameters that are the most commonly changed. The “Advanced” tab contains all of those again, plus other parameters that may be required for expert use with challenging data sets. In many cases, however, the default settings are fine.
+        dials.find_spots imported.expt
 
-Note that spot-finding is done on every image in the dataset. This means the job can take some time, but by default it will be run in parallel using multiple processors. To proceed, press the “Run” button above the input parameters.
+This is one of the two steps where every image in the data set is read and processed and hence can be moderately time-consuming. This contains a reflection file `strong.refl` which contains both the positions of the strong spots and also "images" of the spot pixels which we will use later. You can view these spots on top of the images with
 
-### click on "*find*", then "*run*" ...png
+        dials.image_viewer imported.expt strong.refl
 
-Once the job is finished, the image viewer will display small blue boxes around the pixels that have been marked as strong. It is also useful to click on the “Report View” tab and scroll down to the “Analysis of strong reflections”. This shows a graph of the number of strong spots found per image. In this case there is a pretty steady rate of around 150 spots found on each image. If instead we had seen the number of strong spots drop off over the dataset, or otherwise show large variability we would start to worry about issues such as radiation damage or a poorly-centred crystal.
+to get a sense of what spots were found. You will see that the spots are surrounded by little blue boxes - these are the _bounding boxes_ of the reflections i.e. the outer extent of the connected regions of the signal pixels. The signal pixels are highlighted with green blobs giving a sense of what is and is not "strong."
 
-### https://dials.github.io/images/process_detail_betalactamase_dui/report_spot_count.png
+![Image viewer](./images/viewer.png)
 
-The cyan button at the bottom left of the graph opens a help window with a description of how the appearance of this plot may be affected by various data collection issues. In the “Log Text” window you can see the text output from the dials.find_spots program, which also includes an ASCII-art version of this plot.
+The default parameters for spot finding usually do a good job for Pilatus images, such as these. However they may not be optimal for data from other detector types, such as CCDs or image plates. Issues with incorrectly set gain might, for example, lead to background noise being extracted as spots. You can use the image mode buttons to preview how the parameters affect the spot finding algorithm. The final button 'threshold’ is the one on which spots were found, so ensuring this produces peaks at real diffraction spot positions will give the best chance of success.
 
-The default parameters for spot finding usually do a good job for Pilatus images, such as these. However they may not be optimal for data from other detector types, such as CCDs or image plates. If you have a case where spot-finding has gone badly, it may be helpful to debug using the dials.image_viewer and dials.reciprocal_lattice_viewer, which can be launched via buttons shown on the “Tools” tab.
+The second tool for visualisation of the found spots is the reciprocal lattice viewer - which presents a view of the spot positions mapped to reciprocal space.
 
-In particular, the effect of changing the spot-finding parameters can be explored interactively with the dials.image_viewer. The image mode buttons at the bottom of the “Settings” window allow a preview of how the parameters affect the spot finding algorithm. The final image, (“threshold”) is the one on which spots were found, so ensuring this produces peaks at real diffraction spot positions will give the best chance of success.
+        dials.reciprocal_lattice_viewer imported.expt strong.refl
 
-The second external viewer, the dials.reciprocal_lattice_viewer, displays the strong spots in 3D, after mapping them from their detector positions to reciprocal space. In a favourable case you should be able to see the crystal’s reciprocal lattice by eye in the strong spot positions. Some practice may be needed in rotating the lattice to an orientation that shows off the periodicity in reciprocal lattice positions.
+No matter the sample orientation you should be able to rotate the space to "look down" the lines of reflections. If you cannot, or the lines are not straight, it is likely that there are some errors in the experiment parameters e.g. detector distance or beam centre. If these are not too large they will likely be corrected in the subsequent analysis.
 
-### https://dials.github.io/images/process_detail_betalactamase_dui/reciprocal_lattice_strong.png
+![Reciprocal viewer](./images/reciprocal-lattice.png)
 
-Although the reciprocal spacing is visible, in this data, there are clearly some systematic distortions. These will be solved during indexing.
+Have a play with the settings - you can change the beam centre in the viewer to see how nicely aligned spots move out of alignment. Some of the options will only work after you have indexed the data. If the geometry is not accurately recorded you may find it useful to run:
+
+        dials.search_beam_position imported.expt strong.refl
+
+to determine an updated position for the beam centre - ideally the shift that this calculates should be small if the beamline is well-calibrated - if it is a couple of mm or more it may be worth discussing this with the beamline staff! Running the reciprocal lattice viewer with the optimised experiment output:
+
+        dials.reciprocal_lattice_viewer optimised.expt strong.refl
+
+should show straight lines, provided everything has worked correctly. Further discussion of the output can be found [here](./find_spots_detail.md).
 
 ## Indexing
 
-The next step will be indexing of the strong spots. Click on the “Index” button to move on to this step, and form a new node in the history tree. Here we see that the simple parameters allows to select between different “Indexing Methods”, the default of which is the 3D FFT algorithm. The other options include the 1D FFT (DPS) algorithm and a special version of the 3D FFT called real_space_grid_search, which is particularly useful for narrow wedges containing multiple lattices, but requires a known cell and space group to be set under the “Advanced” parameters. If we do know the cell and space group, these can also be set as hints for any of the other indexing algorithms. This can help in difficult cases and will be used to constrain the lattice during refinement. Otherwise indexing and refinement will be carried out in the primitive lattice using space group P 1.
+The next step will be indexing of the found spots with `dials.index` - by default this uses a 3D FFT algorithm to identify periodicity in the reciprocal space mapped spot positions, though there are other algorithms available which can be better suited to e.g. narrow data sets.
 
-In this case, keep the method set to the default fft3d and click “Run” to start the indexing job. Once the job has finished running, you can see in the “Experiment” tab that the experimental models have now been completed with a “Crystal” model.
+        dials.index imported.expt strong.refl
 
-### https://dials.github.io/images/process_detail_betalactamase_dui/status_after_index.png
+or
 
-Now let’s click through the tabs of output. First, on the “Image” tab you will now see that indexed strong spots are assigned Miller indices. By default only the nearest one to the mouse cursor is shown, but this can be changed under the “Display” settings. If you also click on the “Predictions” checkbox, under “Reflection Type” you will in addition see centroid positions and Miller indices for all predicted reflections, not just the strong spots.
+        dials.index optimised.expt strong.refl
 
-### https://dials.github.io/images/process_detail_betalactamase_dui/image_view_predictions.png
+are the ways to trigger the program, and the most common parameters to set are the `space_group` and `unit_cell` if these are known in advance. While this does index the data it will also perform some refinement with a static crystal model, and indicate in the output the fraction of reflections which have been indexed - ideally this should be close to 100%:
 
-Moving to the “Log Text” tab, it is worth reading through the output to understand what the indexing program has done. Inspecting the beginning of the log shows that the indexing step is done at a resolution lower than the full dataset; 1.84 Å:
+```
+Refined crystal models:
+model 1 (22031 reflections):
+Crystal:
+    Unit cell: 67.0787(15), 67.0881(18), 67.1497(16), 109.4286(6), 109.4379(5), 109.4057(5)
+    Space group: P 1
+    U matrix:  {{ 0.1983,  0.4141,  0.8883},
+                {-0.5954, -0.6690,  0.4448},
+                { 0.7785, -0.6172,  0.1139}}
+    B matrix:  {{ 0.0149,  0.0000,  0.0000},
+                { 0.0053,  0.0158,  0.0000},
+                { 0.0091,  0.0091,  0.0182}}
+    A = UB:    {{ 0.0132,  0.0146,  0.0162},
+                {-0.0083, -0.0065,  0.0081},
+                { 0.0094, -0.0087,  0.0021}}
++------------+-------------+---------------+-------------+
+|   Imageset |   # indexed |   # unindexed | % indexed   |
+|------------+-------------+---------------+-------------|
+|          0 |       22031 |         14143 | 60.9%       |
++------------+-------------+---------------+-------------+
+```
 
-`Found max_cell: 94.4 Angstrom
-Setting d_min: 1.84
-FFT gridding: (256,256,256)`
+If it is significantly less than 100% it is possible you have a second lattice - adding `max_lattices=2` (say) to the command-line will indicate to the program that you would like to consider attempting to separately index the unindexed reflections after the first lattice has been identified. In this case there was a clear second lattice which can be indexed well:
 
-The resolution limit of data that can be used in indexing is determined by the size of the 3D FFT grid, and the likely maximum cell dimension. Here we used the default 256³ grid points. These are used to make an initial estimate for the unit cell parameters.
+```
+Refined crystal models:
+model 1 (21933 reflections):
+Crystal:
+    Unit cell: 67.1002(11), 67.1161(14), 67.1713(12), 109.4317(6), 109.4414(5), 109.4017(5)
+    Space group: P 1
+    U matrix:  {{ 0.1982,  0.4141,  0.8884},
+                {-0.5955, -0.6690,  0.4448},
+                { 0.7785, -0.6172,  0.1140}}
+    B matrix:  {{ 0.0149,  0.0000,  0.0000},
+                { 0.0052,  0.0158,  0.0000},
+                { 0.0091,  0.0091,  0.0182}}
+    A = UB:    {{ 0.0132,  0.0146,  0.0162},
+                {-0.0083, -0.0065,  0.0081},
+                { 0.0094, -0.0087,  0.0021}}
+model 2 (11577 reflections):
+Crystal:
+    Unit cell: 67.0129(15), 67.0339(12), 67.1879(13), 109.4653(6), 109.4389(7), 109.3508(6)
+    Space group: P 1
+    U matrix:  {{-0.3130, -0.3469, -0.8841},
+                { 0.3928,  0.8003, -0.4531},
+                { 0.8647, -0.4891, -0.1142}}
+    B matrix:  {{ 0.0149,  0.0000,  0.0000},
+                { 0.0052,  0.0158,  0.0000},
+                { 0.0091,  0.0091,  0.0182}}
+    A = UB:    {{-0.0145, -0.0135, -0.0161},
+                { 0.0059,  0.0085, -0.0082},
+                { 0.0093, -0.0088, -0.0021}}
++------------+-------------+---------------+-------------+
+|   Imageset |   # indexed |   # unindexed | % indexed   |
+|------------+-------------+---------------+-------------|
+|          0 |       33510 |          2661 | 92.6%       |
++------------+-------------+---------------+-------------+
+Change of basis op: a,b,c
+Rotation matrix to transform crystal 1 to crystal 2:
+{{-0.991, 0.025, -0.130},
+ {0.007, -0.971, -0.240},
+ {-0.133, -0.239, 0.962}}
+Rotation of -179.465 degrees about axis (-0.066, -0.121, 0.990)
+```
 
-What then follows are ‘macro-cycles’ of refinement where the experimental model is first tuned to get the best possible fit from the data, and then the d_min limit is reduced to cover more data than the previous cycle. 16 parameters of the diffraction geometry are tuned: 6 for the detector, one for beam angle, 3 crystal orientation angles and the 6 triclinic cell parameters. At each stage only 36000 reflections are used in the refinement job. In order to save time, a subset of the input reflections are used - by default using 100 reflections for every degree of the 360° scan.
+Here we see that there is a second lattice which is almost 180° separated: this is a very common outcome, resulting from the crystal splitting when cooled. In this case a reasonable data set can be obtained ignoring the second lattice, so we can just go ahead with the single lattice results. By default the triclinic lattice i.e. with `P1` no additional symmetry is assumed - for the majority of data there are no differences in the quality of the results from assigning the Bravais lattice at this stage, even if as here it is perfectly obvious what the correct answer is.
 
-We see that the first macrocycle of refinement makes a big improvement in the positional RMSDs:
+If successful, `dials.index` writes the experiments and indexed reflections to two new files `indexed.expt` and `indexed.refl` - if these are loaded in the reciprocal lattice viewer you can see which spots have been indexed and if you have multiple lattices switch them "on and off" for comparison.
 
-    +--------+--------+----------+----------+------------+
-    |   Step |   Nref |   RMSD_X |   RMSD_Y |   RMSD_Phi |
-    |        |        |     (mm) |     (mm) |      (deg) |
-    |--------+--------+----------+----------+------------|
-    |      0 |  36000 | 0.56197  | 0.55131  |    0.13413 |
-    |      1 |  36000 | 0.24338  | 0.26503  |    0.15575 |
-    |      2 |  36000 | 0.10648  | 0.13198  |    0.13476 |
-    |      3 |  36000 | 0.055785 | 0.059567 |    0.10888 |
-    |      4 |  36000 | 0.051066 | 0.052336 |    0.10514 |
-    |      5 |  36000 | 0.050906 | 0.052372 |    0.10505 |
-    |      6 |  36000 | 0.050901 | 0.052378 |    0.10505 |
-    +--------+--------+----------+----------+------------+
+The process that the indexing performs is quite complex -
 
-Second and subsequent macrocycles are refined using the same number of reflections, but after extending to higher resolution. The RMSDs at the start of each cycle are worse than at the end of the previous cycle, because the best fit model for lower resolution data is being applied to higher resolution reflections. As long as each macrocyle shows a reduction in RMSDs then refinement is doing its job of extending the applicability of the model out to a new resolution limit, until eventually the highest resolution strong spots have been included. The final macrocycle includes data out to 1.30 Å and produces a final model with RMSDs of 0.050 mm in X, 0.049 mm in Y and 0.104° in φ, corresponding to 0.29 pixels in X, 0.28 pixels in Y and 0.21 image widths in φ.
+- make a guess at the maximum unit cell from the pairwise separation of spots in reciprocal space
+- transform spot positions to reciprocal space using the best available current model of the experimental geometry
+- perform a Fourier transform of these positions or other algorithm to identify the _basis vectors_ of these positions e.g. the spacing between one position and the next
+- determine a set of these basis vectors which best describes the reciprocal space positions
+- transform this set of three basis vectors into a unit cell description, which is then manipulated according to some standard rules to give the best _triclinic_ unit cell to describe the reflections - if a unit cell and space group have been provided these will be enforced at this stage
+- _assign indices_ to the reflections by "dividing through" the reciprocal space position by the unit cell parallelopiped (this is strictly the actual indexing step)
+- take the indexed reflections and refine the unit cell parameters and model of the experimental geometry by comparing where the reflections should be and where they are found
+- save the indexed reflections and experiment models to the output files
 
-Despite the high quality of this data, we notice from the log that at each macrocycle there were some outliers identified and removed from refinement as resolution increases. Large outliers can dominate refinement using a least squares target, so it is important to be able to remove these. More about this is discussed below in Refinement. It’s also worth checking the total number of reflections that were not assigned an index:
+The indexing process takes place over a number of cycles, where low resolution reflections are initially indexed and refined before including more reflections at high resolution - this improves the overall success of the procedure by allowing some refinement as a part of the process.
 
-    +------------+-------------+---------------+-------------+
-    |   Imageset |   # indexed |   # unindexed | % indexed   |
-    |------------+-------------+---------------+-------------|
-    |          0 |      107264 |           733 | 99.3%       |
-    +------------+-------------+---------------+-------------+
+During this process an effort is made to eliminate "outlier" reflections - these are reflections which do not strictly belong to the crystal lattice but are accidentally close to a reciprocal space position and hence can be indexed. Most often this is an issue with small satellite lattices or ice / powder on the sample. Usually this should not be a cause for concern.
 
-because this can be an indication of poor data quality or a sign that more care needs to be taken in selecting the indexing parameters.
+## Bravais Lattice Determination (optional!)
 
-Now the “Report View” contains more information than just after spot-finding. The “Spot count per image” plot also contains information about the number of indexed spots. In addition there are heat maps giving information about the positions of indexed and unindexed spots. Here we see that most of the unindexed spots are found in the region around the rotation axis. The “Analysis of reflection centroids” plots provide lots of detail regarding how well the predicted spot positions match the observed positions, both in image space and as a function of the position within the rotation scan.
+Once you have indexed the data you may optionally attempt to infer the correct Bravais lattice and assign this to constrain the unit cell in subsequent processing. If, for example, the unit cell from indexing has all three angles close to 90° and two unit cell lengths with very similar values you could guess that the unit cell is tetragonal. In `dials.refine_bravais_settings` we take away the guesswork by transforming the unit cell to all possible Bravais lattices which approximately match the triclinic unit cell, and then performing some refinement - if the lattice constraints are correct then imposing them should have little impact on the deviations between the observed and calculated reflection positions (known as the R.M.S. deviations). If a lattice constraint is incorrect it will manifest as a significant increase in a deviation - however care must be taken as it can be the case that the true _symmetry_ is lower than the shape of the unit cell would indicate.
 
-After indexing it can be useful to inspect the reciprocal lattice again under the “External Tools”. Now indexed/unindexed spots are differentiated by colour, and it is possible to see which spots were marked by dials.refine as outliers. If you have a dataset with multiple lattices present, it may be possible to spot them in the unindexed reflections.
+In the general case there is little harm in skipping this step, however for information if you run
 
-In this case, we can see that the refinement has clearly resolved whatever systematic error was causing distortions in the reciprocal space view, and the determined reciprocal unit cell fits the data well:
+        dials.refine_bravais_settings indexed.expt indexed.refl
 
-### https://dials.github.io/images/process_detail_betalactamase_dui/reciprocal_lattice_indexed.png
+you will see a table of possible unit cell / Bravais lattice / R.M.S. deviations printed in the output - in the case of this tutorial data they will all match, as the true symmetry is tetragonal.
 
-## Bravais Lattice Refinement
+```
+Chiral space groups corresponding to each Bravais lattice:
+aP: P1
+oF: F222
+oI: I222 I212121
+tI: I4 I41 I422 I4122
+hR: R3:H R32:H
+cI: I23 I213 I432 I4132
+mI: I2
++------------+--------------+--------+--------------+----------+-----------+-------------------------------------------+----------+-------------------+
+|   Solution |   Metric fit |   rmsd | min/max cc   |   #spots | lattice   | unit_cell                                 |   volume | cb_op             |
+|------------+--------------+--------+--------------+----------+-----------+-------------------------------------------+----------+-------------------|
+|   *     22 |       0.1746 |  0.076 | 0.765/0.846  |     9000 | cI        | 77.88  77.88  77.88  90.00  90.00  90.00  |   472354 | b+c,a+c,a+b       |
+|   *     21 |       0.1746 |  0.076 | 0.592/0.814  |     9000 | tI        | 77.88  77.88  77.84  90.00  90.00  90.00  |   472111 | b+c,a+c,a+b       |
+|   *     20 |       0.1746 |  0.076 | 0.583/0.841  |     9000 | tI        | 77.87  77.87  77.91  90.00  90.00  90.00  |   472390 | a+b,b+c,a+c       |
+|   *     19 |       0.1746 |  0.076 | 0.603/0.807  |     9000 | tI        | 77.89  77.89  77.89  90.00  90.00  90.00  |   472487 | a+c,a+b,b+c       |
+|   *     18 |       0.1746 |  0.076 | 0.807/0.841  |     9000 | oI        | 77.84  77.91  77.87  90.00  90.00  90.00  |   472201 | a+b,a+c,-b-c      |
+|   *     17 |       0.1697 |  0.053 | 0.616/0.841  |     9000 | oF        | 77.72 109.79 110.10  90.00  90.00  90.00  |   939381 | -a-c,-a+c,a+2*b+c |
+|   *     16 |       0.1576 |  0.049 | 0.843/0.846  |     9000 | hR        | 110.06 110.06  67.23  90.00  90.00 120.00 |   705259 | a+2*b+c,-b+c,a    |
+|   *     15 |       0.1655 |  0.073 | 0.772/0.789  |     9000 | hR        | 110.09 110.09  67.32  90.00  90.00 120.00 |   706590 | a+b+2*c,a-c,b     |
+|   *     14 |       0.1655 |  0.076 | 0.765/0.843  |     9000 | hR        | 110.15 110.15  67.44  90.00  90.00 120.00 |   708624 | 2*a+b+c,-a+b,c    |
+|   *     13 |       0.1746 |  0.073 | 0.598/0.807  |     9000 | oF        | 77.80 109.87 110.04  90.00  90.00  90.00  |   940646 | b+c,-b+c,2*a+b+c  |
+|   *     12 |       0.1697 |  0.052 | 0.841/0.841  |     9000 | mI        | 77.73  77.72  77.74  90.00  90.16  90.00  |   469672 | a+b,a+c,-b-c      |
+|   *     11 |       0.1746 |  0.073 | 0.807/0.807  |     9000 | mI        | 77.72  77.78  77.77  90.00  90.08  90.00  |   470151 | -a-b,-b-c,a+c     |
+|   *     10 |       0.1576 |  0.042 | 0.638/0.638  |     9000 | mI        | 67.21 110.06  67.31  90.00 109.39  90.00  |   469695 | -a,a+2*b+c,-c     |
+|   *      9 |       0.1655 |  0.071 | 0.598/0.598  |     9000 | mI        | 67.25 110.01  67.31  90.00 109.39  90.00  |   469732 | -b,-2*a-b-c,-c    |
+|   *      8 |       0.1018 |  0.042 | 0.602/0.814  |     9000 | oF        | 77.60 109.58 109.95  90.00  90.00  90.00  |   934984 | a+b,-a+b,a+b+2*c  |
+|   *      7 |       0.1016 |  0.039 | 0.814/0.814  |     9000 | mI        | 77.66  77.60  77.60  90.00  90.19  90.00  |   467582 | -a-c,-a-b,b+c     |
+|   *      6 |       0.1018 |  0.041 | 0.602/0.602  |     9000 | mI        | 67.14 109.96  67.17  90.00 109.39  90.00  |   467769 | -a,-a-b-2*c,-b    |
+|   *      5 |       0.0658 |  0.033 | 0.806/0.815  |     9000 | hR        | 109.60 109.60  67.29  90.00  90.00 120.00 |   699973 | b-c,-a+c,a+b+c    |
+|   *      4 |       0.0658 |  0.032 | 0.616/0.616  |     9000 | mI        | 67.10 109.58  67.28  90.00 109.54  90.00  |   466187 | b,a-c,-a-b-c      |
+|   *      3 |       0.0559 |  0.026 | 0.656/0.656  |     9000 | mI        | 67.11 109.64  67.29  90.00 109.48  90.00  |   466761 | a,-b+c,-a-b-c     |
+|   *      2 |       0.0135 |  0.023 | 0.615/0.615  |     9000 | mI        | 67.16 109.51  67.26  90.00 109.56  90.00  |   466089 | c,-a+b,-a-b-c     |
+|   *      1 |       0      |  0.023 | -/-          |     9000 | aP        | 67.08  67.09  67.15 109.43 109.44 109.41  |   233036 | a,b,c             |
++------------+--------------+--------+--------------+----------+-----------+-------------------------------------------+----------+-------------------+
+* = recommended solution
+```
 
-Since we didn’t know the Bravais lattice before indexing, we can now determine likely candidates - by taking the results of the P 1 autoindexing, and running refinement with all of the possible Bravais settings applied. You can then choose your preferred solution. This step is accessed by the “Lattice” button on the left of the DUI2 window. As before, run this without altering any of the defaults, as they are suitable for the majority of data sets.
+If you wish to use one of the output experiments from this process e.g. `bravais_setting_22.expt` you will need to reindex the reflection data from indexing to match this - we do not output every option of reindexed data as these files can be large. In most cases it is simpler to re-run `dials.index` setting the chosen space group.
 
-Once the job has run, a window will pop up containing scoring data and the unit cell for each Bravais setting.
-
-### https://dials.github.io/images/process_detail_betalactamase_dui/reindex_table.png
-
-The scores for each setting include max δ (a metric fit measured in degrees), RMSDs (in mm), and the best and worse correlation coefficients for data related by symmetry elements (the symmetry elements implied by the lowest symmetry space group from the Bravais setting). This only uses the raw spot intensity measurement from the spot-finding procedure (uncorrected and unscaled) but still provides a very useful check to see if the data does appear to adhere to the proposed symmetry operators.
-
-DIALS uses an heuristic to determine which solutions are acceptable or not, indicated on this window by either a green highlighted “Y” or a red highlighted “N”. In addition, the single “best” solution (the highest symmetry of the acceptable results) is pre-selected (highlighted in blue). To pick this solution, simply click “OK” while the chosen solution is highlighted. This will automatically apply the symmetry constraints and will reindex the reflections ready for further refinement.
+The reader is reminded here - in most cases it is absolutely fine to proceed without worrying about the crystal symmetry at this stage 🙂.
 
 ## Refinement
 
-The model is already refined during indexing, but we can also add explicit refinement steps here, now including the monoclinic constraints from our chosen reindexed solution. An extra refinement step is also beneficial because it will use all reflections in refinement rather than a subset, uses a more sophisticated outlier rejection algorithm and allows us to fit a scan-varying model of the crystal. This allows small misset rotations to occur over the course of the scan. There are usually even small changes to the cell dimensions (typically resulting in a net increase in cell volume) caused by exposure to radiation during data collection.
+The model is already refined during indexing, but this is assuming that a single crystal model is appropriate for every image in the data set - in reality there are usually small changes in the unit cell and crystal orientation throughout the experiment as the sample is rotated. `dials.refine` will first re-run refinement with a fixed unit cell and then perform scan-varying refinement. If you have indexed multiple sweeps earlier in processing (not covered in this tutorial) then the crystal models will be copied and split at this stage to allow per-crystal-per-scan models to be refined.
 
-There are various choices of outlier rejection algorithm allowed by refinement. The default selection of “auto” will choose the “mcd” algorithm for a rotation scan like this, which performs outlier rejection on the X, Y and φ residuals simultaneously, taking into account the multivariate nature of the data. This is appropriate for the ‘polishing up’ stage of refinement, whereas before during indexing the rougher, but less computationally expensive “tukey” option was used instead.
+By and large one may run:
 
-As before, click “Run” to start the job. The “Log Text” is familiar from the indexing stage, but now there are two macrocyles: one for scan-static refinement and a second for scan-varying refinement of the crystal orientation and unit cell. The log output shows a decrease in each dimension, but especially in Y.
+        dials.refine indexed.expt indexed.refl
 
-    +--------+--------+----------+----------+------------+
-    |   Step |   Nref |   RMSD_X |   RMSD_Y |   RMSD_Phi |
-    |        |        |     (mm) |     (mm) |      (deg) |
-    |--------+--------+----------+----------+------------|
-    |      0 |  95684 | 0.046337 | 0.048039 |    0.10463 |
-    |      1 |  95684 | 0.046274 | 0.047964 |    0.10467 |
-    |      2 |  95684 | 0.046255 | 0.047941 |    0.10472 |
-    |      3 |  95684 | 0.046259 | 0.047928 |    0.10474 |
-    |      4 |  95684 | 0.046263 | 0.047924 |    0.10475 |
-    +--------+--------+----------+----------+------------+
+without any options and the program will do something sensible - if you compare the R.M.S. deviations from the end of indexing with the end of refinement you should see a small improvement e.g.
 
-The final RMSDs are less than a quarter of a pixel in both X and Y, and just under a fifth of a pixel in φ. This is about as good as we can expect from a high quality Pilatus data set such as this.
+```
+RMSDs by experiment:
++-------+--------+----------+----------+------------+
+|   Exp |   Nref |   RMSD_X |   RMSD_Y |     RMSD_Z |
+|    id |        |     (px) |     (px) |   (images) |
+|-------+--------+----------+----------+------------|
+|     0 |   9000 |  0.22756 |  0.20807 |     0.1411 |
++-------+--------+----------+----------+------------+
+```
 
-On the “Report” tab we can now see plots of how the cell and orientation changes during the scan. The smoothness of these plots is guaranteed by the smoother model used by dials.refine. However, we are satisfied that this model is sufficient to match real changes present in the dataset because of the very low overall RMSDs.
+to:
 
-### ../../_images/scan_varying.png
+```
+RMSDs by experiment:
++-------+--------+----------+----------+------------+
+|   Exp |   Nref |   RMSD_X |   RMSD_Y |     RMSD_Z |
+|    id |        |     (px) |     (px) |   (images) |
+|-------+--------+----------+----------+------------|
+|     0 |  17478 |  0.19828 |   0.1788 |    0.11457 |
++-------+--------+----------+----------+------------+
+```
 
-Other useful plots in the report are:
-
-Difference between observed and calculated centroids vs phi, which shows how the average residuals in each of X, Y, and φ vary as a function of φ. If scan-varying refinement has been successful in capturing the real changes during the scan then we would expect these plots to be straight lines.
-
-Centroid residuals in X and Y, in which the X, Y residuals are shown directly. The key point here is to look for a globular shape centred at the origin.
-
-Difference between observed and calculated centroids in X and Y, which show the difference between predicted and observed reflection positions in either X or Y as functions of detector position. From these plots it is very easy to see whole tiles that are worse than their neighbours, and whether those tiles might be simply shifted or slightly rotated compared to the model detector.
-
-In this tutorial, we see no overall increase in all three cell parameters. If significant cell volume increases had been observed that might be indicative of radiation damage. However we can’t yet conclude that there is no radiation damage from the lack of considerable change observed.
+If you look at the output of `dials.report` at this stage you should see small variations in the unit cell and sample orientation as the crystal is rotated - if these do not appear small then it is likely that something has happened during data collection e.g. severe radiation damage.
 
 ## Integration
 
-After the refinement is done, the next step is integration. Click on the “integrate” button to move to this job. Mostly, the default parameters are fine for Pilatus data, which will perform XDS-like 3D profile fitting while using a generalized linear model in order to fit a Poisson-distributed background model. Click “Run” to start integration. This is the most computationally-demanding stage of processing, so it will take a while to complete.
+Once you have refined the model the next step is to integrate the data - in effect this is using the refined model to calculate the positions where all of the reflections in the data set will be found and measure the background-subtracted intensities:
 
-Checking the “Log” output, we see that after loading in the reference reflections, new predictions are made up to the highest resolution at the corner of the detector. This is fine, but if we wanted to we could have adjusted the high resolution limit using the control on the simple input tab. To adjust the low resolution limit, or any other parameter for integration, you can also use the “Advanced” tab, where the resolution limits d_min and d_max are under the prediction section. The predictions are made using the scan-varying crystal model from the previous step. As this scan-varying model was determined in advance of integration, each of the integration jobs is independent and we can take advantage of true parallelism during processing.
+        dials.integrate refined.expt refined.refl
 
-The profile model is then calculated from the reflections file resulting from refinement. First reflections with a too small ‘zeta’ factor are filtered out. This essentially removes reflections that are too close to the spindle axis. In general these reflections require significant Lorentz corrections and as a result have less trustworthy intensities anyway. From the remaining reflection shoeboxes, the average beam divergence and reflecting range is calculated, providing the two Gaussian width parameters σD and σM used in the 3D profile model.
+By default this will pass through the data twice, first looking at the shapes of the predicted spots to form a reference profile model then passing through a second time to use this profile model to integrate the data, by being fit to the transformed pixel values. This is by far the most computationally expensive step in the processing of the data!
 
-Following this, independent integration jobs are set up. These jobs overlap, so reflections are assigned to one or more jobs. What follows are blocks of information specific to each integration job.
+by default all the processors in your computer are used, unless we think this will exceed the memory available in the machine. At times, however, if you have a large unit cell and / or a large data set you may find that processing on a desktop workstation is more appropriate than e.g. a laptop.
 
-After these jobs are finished, the reflections are ‘post-processed’, which includes the calculation of the LP correction for the intensities. Then summary tables are printed giving quality statistics first by frame, and then by resolution bin.
+If you know in advance that the data do not diffract to anything close to the edges of the detector you can assign a resolution limit at this stage by adding `prediction.d_min=1.8` (say) to define a 1.8 Å resolution limit - this should in general not be necessary. At the end of integration two new files are created - `integrated.refl` and `integrated.expt` - looking at these in the image viewer e.g.
 
-On the “Image” tab we can now see integration “shoeboxes” around the spots, not just tight boxes around the strong pixels. If all stages up to this point have gone well, then the boxes should be centred on the strong pixels and should extend beyond the strong pixels to include pixels used for local background level determination.
+        dials.image_viewer integrated.expt integrated.refl
 
-The “Report” now contains additional plots under the “Analysis of reflection intensities” and “Analysis of reference profiles” sections. It is worth checking through these, particularly paying attention to the following:
+can be very enlightening as you should see little red boxes around every reflection - if you select "integrated only" you can see what was and was not integrated. You may see a selection of reflections close to the rotation axis are missed - these are not well modelled or predicted in any program so typically excluded from processing.
 
-Reflection and reference correlations binned in X/Y. These are useful companions to the plots of centroid residual as a function of detector position above. Whereas the previous plots show systematic errors in the positions and orientations of tiles of a multi-panel detector, these plots indicate what effect that (and any other position-specific systematic error) has on the integrated data quality. The first of these plots shows the correlation between reflections and their reference profiles for all reflections in the dataset. The second shows only the correlations between the strong reference reflections and their profiles (thus these are expected to be higher and do not extend to such high resolution).
+## Symmetry analysis
 
-Distribution of I/Sigma vs Z. This reproduces the IσI information versus frame number given in the log file in a graphical form. Here we see that IσI is fairly flat over the whole dataset, which we might use as an indication that there were no bad frames, not much radiation damage occurred and that scale factors are likely to be fairly uniform.
+Before the data may be scaled it is necessary that the crystal symmetry is known - if this was assigned correctly at indexing e.g. `space_group=I213` then you can proceed directly to scaling. In the majority of cases however it will be unknown or not set at this point, so needs to be assigned between integration and scaling. Even if the Bravais lattice was assigned earlier, the correct symmetry _within_ that lattice is needed.
 
-At this point we could export the integrated data set in MTZ format, however we will continue with this tutorial to demonstrate scaling within DIALS.
+The symmetry analysis in DIALS takes the information from the spot positions and also the spot intensities. The former are used to effectively re-run `dials.refine_bravais_settings` to identify possible lattices and hence candidate symmetry operations, and the latter are used to assess the presence or absence of these symmetry operations. Once the operations are found, the crystal rotational symmetry is assigned by composing these operations into a putative space group. In addition, systematically absent reflections are also assessed to assign a best guess to translational elements of the symmetry - though these are not needed for scaling, they may help with downstream analysis rather than you having to manually identify them.
 
-Checking the symmetry.
+        dials.symmetry integrated.expt integrated.refl
 
-After integration we can return to our hypothesis of the space group of the crystal. Although we made an assessment of that when we chose a Bravais lattice after indexing, we now have better, background-subtracted, values for the intensities, and for all reflections, not just the strong spots. So, it is prudent to repeat the assessment to see if there is any indication that our initial assessment should be revised.
+is how this step is run. At this point it is important to note that
+the program is trying to identify all symmetry elements, and does not
+know that e.g. inversion centres are not possible - so for an oP
+lattice it will be testing for P/mmm symmetry which corresponds to
+P2?2?2? in standard MX.
 
-This job is run using the “symmetry” button. We will again run with default settings only. Once the job is finished, check the “Log Text” output. The most important part here is the table printed at the end
+The data in this tutorial give interesting output for this:
 
-Scoring all possible sub-groups
+```
++--------------+--------+------+-------+-----+---------------+
+|   likelihood |   Z-CC |   CC |     N |     | Operator      |
+|--------------+--------+------+-------+-----+---------------|
+|        0.943 |   9.92 | 0.99 | 24130 | *** | 1 |(0, 0, 0)  |
+|        0.177 |   4.75 | 0.48 | 34990 |     | 4 |(1, 1, 0)  |
+|        0.161 |   4.47 | 0.45 | 34730 |     | 4 |(1, 0, 1)  |
+|        0.16  |   4.45 | 0.44 | 34902 |     | 4 |(0, 1, 1)  |
+|        0.939 |   9.81 | 0.98 | 50328 | *** | 3 |(1, 0, 0)  |
+|        0.936 |   9.75 | 0.97 | 43702 | *** | 3 |(0, 1, 0)  |
+|        0.937 |   9.77 | 0.98 | 30082 | *** | 3 |(0, 0, 1)  |
+|        0.936 |   9.75 | 0.98 | 28854 | *** | 3 |(1, 1, 1)  |
+|        0.942 |   9.87 | 0.99 | 15282 | *** | 2 |(1, 1, 0)  |
+|        0.182 |   4.83 | 0.48 | 11226 |     | 2 |(-1, 1, 0) |
+|        0.942 |   9.87 | 0.99 | 19976 | *** | 2 |(1, 0, 1)  |
+|        0.15  |   4.25 | 0.43 | 19170 |     | 2 |(-1, 0, 1) |
+|        0.943 |   9.9  | 0.99 | 19334 | *** | 2 |(0, 1, 1)  |
+|        0.161 |   4.46 | 0.45 | 32878 |     | 2 |(0, -1, 1) |
+|        0.163 |   4.49 | 0.45 | 24440 |     | 2 |(1, 1, 2)  |
+|        0.164 |   4.52 | 0.45 | 26138 |     | 2 |(1, 2, 1)  |
+|        0.136 |   3.93 | 0.39 | 20246 |     | 2 |(2, 1, 1)  |
++--------------+--------+------+-------+-----+---------------+
+```
 
-    ---------------------------------------------------------------------------------------------
-    Patterson group       Likelihood  NetZcc  Zcc+   Zcc-   CC     CC-    delta  Reindex operator
-    ---------------------------------------------------------------------------------------------
-    C 1 2/m 1        ***  0.909        9.72    9.72   0.00   0.97   0.00  0.0    -a,b,-c
-    P -1                  0.091        0.11    9.77   9.66   0.98   0.97  0.0    -x-y,-x+y,-z
-    ---------------------------------------------------------------------------------------------
-    Best solution: C 1 2/m 1
+Here it is clear that there are some operations that have close to 100% CC, others that are much lower - in particular the 4-fold rotations in the middle of the faces are not present which means the crystal has a _polar_ space group so care needs to be taken when combining data from multiple samples.
 
-Here we see clearly that the best solution is given by C 1 2/m 1, with a high likelihood, in agreement with the result from dials.refine_bravais_settings. As we remain confident with this choice, we now continue to scaling.
+## Scaling and Merging
 
-## Scaling
+During the experiment there are effects which alter the measured intensity of the reflections, not least radiation damage, changes to beam intensity or illuminated volume or absorption within the sample. The purpose of `dials.scale`, like all scaling programs, is to attempt to correct for these effects by using the fact that symmetry related reflections should share a common intensity. By default no attempt is made to merge the reflections - this may be done independently in `dials.merge` - but a table of merging statistics is printed at the end along with resolution recommendations.
 
-Before the data can be reduced for structure solution, the intensity values must be corrected for experimental effects which occur prior to the reflection being measured on the detector. These primarily include sample illumination/absorption effects and radiation damage, which result in symmetry-equivalent reflections having unequal measured intensities (i.e. a systematic effect in addition to any variance due to counting statistics). Thus the purpose of scaling is to determine a scale factor to apply to each reflection, such that the scaled intensities are representative of the ‘true’ scattering intensity from the contents of the unit cell.
+        dials.scale symmetrized.expt symmetrized.refl [anomalous=True]
 
-During this process, a scaling model is created, from which we derive scale factors for each reflection. By default, three components are used to create a physical model for scaling, in a similar manner to that used in the program aimless. This model consists of a smoothly varying scale factor as a function of rotation angle, a smoothly varying B-factor to account for radiation damage as a function of rotation angle and an absorption surface correction, dependent on the direction of the incoming and scattered beam vector relative to the crystal.
+runs everything with the defaults which allows for:
 
-Let’s scale the Beta-lactamase dataset, after setting a resolution cutoff of 1.4 Å. This job is created by clicking the “scale” button. Enter 1.4 in the “High resolution limit” field in the “Simple” tab and click “Run” to start the job.
+- modest radiation damage
+- changes in overall intensity
+- modest sample absorption
 
-As can be seen from the “Log”, a subset of reflections are selected to be used in scaling model minimisation, which helps to speed up the algorithm (the model is used to calculate scales for all reflections at the end). Outlier rejection is performed at several stages, as outliers have a disproportionately large effect during scaling and can lead to poor scaling results. During scaling, the distribution of the intensity uncertainties are also analysed and an error model is optimised to transform the intensity errors to an expected normal distribution. An error estimate for each scale factor is also determined based on the covariances of the model parameters. At the end of the output, a table and summary of the merging statistics are presented, which give indications of the quality of the scaled dataset.
+with the latter being the parameter most likely changed. If you have a data set recorded from a sample containing a large amount of metal (not common in MX) or recorded at long wavelength e.g, for sulphur SAD it may be necessary to adjust the extent to which the absorption correction is constrained with
 
+        absorption_level=(low|medium|high)
 
-                -------------Summary of merging statistics--------------
+where setting low, the default, corresponds to ~ 1% absorption, medium to ~5% and high to ~ 25% - these are not absolute, more a sense of what you may expect. Testing has indicated that setting it too high is unlikely to do any harm, but setting it too low can have a measurable impact on the quality of the data for phasing experiments. `dials.scale` generates a HTML report `dials.scale.html` which includes a lot of information about how the models look, as well as regions of the data which agree well and poorly - from a practical perspective this is the point where you really _know_ about the final quality of the data.
 
-                                                Overall    Low     High
-    High resolution limit                           1.40    3.80    1.40
-    Low resolution limit                           69.19   69.28    1.42
-    Completeness                                   94.1    99.0    90.5
-    Multiplicity                                    6.9     6.7     6.1
-    I/sigma                                        19.8    69.6     2.0
-    Rmerge(I)                                     0.063   0.037   0.643
-    Rmerge(I+/-)                                  0.053   0.030   0.581
-    Rmeas(I)                                      0.068   0.040   0.703
-    Rmeas(I+/-)                                   0.063   0.035   0.704
-    Rpim(I)                                       0.026   0.015   0.280
-    Rpim(I+/-)                                    0.033   0.019   0.391
-    CC half                                       0.999   0.998   0.887
-    Anomalous completeness                         94.3    99.1    89.2
-    Anomalous multiplicity                          3.5     3.5     3.1
-    Anomalous correlation                         0.362   0.375  -0.013
-    Anomalous slope                               1.185
-    dF/F                                          0.059
-    dI/s(dI)                                      1.308
-    Total observations                           283277   15064   11794
-    Total unique                                  41136    2234    1935
+## Merging or Exporting
 
-## Inspecting the results
+Most downstream software depends on a scaled _and merged_ data set e.g. for molecular replacement, so at the end of processing you can run
 
-To see what the scaling is telling us about the dataset, plots of the scaling model should be viewed. These are visible within the “Report” tab, at the bottom under “Analysis of scaling results”.
+        dials.export scaled.expt scaled.refl
 
-### https://dials.github.io/images/process_detail_betalactamase_dui/report_scaling_plots.png
+to simply export the scaled reflections in MTZ format or
 
-What is immediately apparent is the periodic nature of the scale term, with peaks and troughs 90° apart. This indicates that the illuminated volume was changing significantly during the experiment: a reflection would be measured as twice as intense if it was measured at rotation angle of ~120° compared to at ~210°. What is less clear is the form of the relative B-factor, which also has a periodic nature. As a B-factor can be understood to represent radiation damage, this would not be expected to be periodic, and it is likely that this model component is accounting for variation that could be described only by a scale and absorption term. To test this, we can repeat the scaling process but turn off the decay_correction. Other options which could be explored under the “Advanced” tab are the numbers of parameters used for the various components, for example by changing the scale_interval, or by adjusting the outlier rejection criterion with a different outlier_zmax.
+        dials.merge scaled.expt scaled.refl
 
-## Exporting as MTZ
-
-Once we are happy with the results from scaling, the data can be exported in MTZ format. To do this, click on the “export” button. Make sure the “Output scaled intensities” box is ticked otherwise the exported MTZ will only contain intensities from integration. The next choice is whether to merge the symmetry-related reflections or not. Some downstream steps require merged MTZ data, but it is always possible to do this later within CCP4. This time we will export both versions, starting with the unmerged file. So, leave this box unticked and then click on “Change output file” to give the file a sensible name, for example “unmerged.mtz”. Click “Run” to export the file. The “Log” view gives some basic information about the MTZ file that was created.
-
-Now, to export a merged MTZ, click back on the parent “scale” job in the “History Tree” and then click on “export” to get a fresh export node in the tree. This time, tick “Output merged reflections” and write to a new file, say “merged.mtz”. After you run the job, the log file will show merging statistics as well as basic information about the MTZ that was created.
-
-These files can then be imported into CCP4 Cloud or ccp4i2 to continue to structure solution and refinement.
+which will output a scaled and merged MTZ file.
