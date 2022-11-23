@@ -93,7 +93,7 @@ do this
 
 do this
 
-![image n  8](./main_images/Screenshot_dui_8.png)
+![image n  9](./main_images/Screenshot_dui_9.png)
 
 do this
 
@@ -145,6 +145,47 @@ to determine an updated position for the beam centre - ideally the shift that th
         dials.reciprocal_lattice_viewer optimised.expt strong.refl
 
 should show straight lines, provided everything has worked correctly. Further discussion of the output can be found [here](./find_spots_detail.md).
+
+
+![image n  11](./main_images/Screenshot_dui_11.png)
+
+do this
+
+![image n  12](./main_images/Screenshot_dui_12.png)
+
+do this
+
+![image n  13](./main_images/Screenshot_dui_13.png)
+
+do this
+
+![image n  14](./main_images/Screenshot_dui_14.png)
+
+do this
+
+![image n  15](./main_images/Screenshot_dui_15.png)
+
+do this
+
+![image n  16](./main_images/Screenshot_dui_16.png)
+
+do this
+
+![image n  17](./main_images/Screenshot_dui_17.png)
+
+do this
+
+![image n  18](./main_images/Screenshot_dui_18.png)
+
+do this
+
+![image n  19](./main_images/Screenshot_dui_19.png)
+
+do this
+
+![image n  20](./main_images/Screenshot_dui_20.png)
+
+
 
 ## Indexing
 
@@ -328,6 +369,47 @@ RMSDs by experiment:
 
 If you look at the output of `dials.report` at this stage you should see small variations in the unit cell and sample orientation as the crystal is rotated - if these do not appear small then it is likely that something has happened during data collection e.g. severe radiation damage.
 
+
+![image n  21](./main_images/Screenshot_dui_21.png)
+
+do this
+
+![image n  22](./main_images/Screenshot_dui_22.png)
+
+do this
+
+![image n  23](./main_images/Screenshot_dui_23.png)
+
+do this
+
+![image n  24](./main_images/Screenshot_dui_24.png)
+
+do this
+
+![image n  25](./main_images/Screenshot_dui_25.png)
+
+do this
+
+![image n  26](./main_images/Screenshot_dui_26.png)
+
+do this
+
+![image n  27](./main_images/Screenshot_dui_27.png)
+
+do this
+
+![image n  28](./main_images/Screenshot_dui_28.png)
+
+do this
+
+![image n  29](./main_images/Screenshot_dui_29.png)
+
+do this
+
+![image n  30](./main_images/Screenshot_dui_30.png)
+
+
+
 ## Integration
 
 Once you have refined the model the next step is to integrate the data - in effect this is using the refined model to calculate the positions where all of the reflections in the data set will be found and measure the background-subtracted intensities:
@@ -403,6 +485,47 @@ with the latter being the parameter most likely changed. If you have a data set 
         absorption_level=(low|medium|high)
 
 where setting low, the default, corresponds to ~ 1% absorption, medium to ~5% and high to ~ 25% - these are not absolute, more a sense of what you may expect. Testing has indicated that setting it too high is unlikely to do any harm, but setting it too low can have a measurable impact on the quality of the data for phasing experiments. `dials.scale` generates a HTML report `dials.scale.html` which includes a lot of information about how the models look, as well as regions of the data which agree well and poorly - from a practical perspective this is the point where you really _know_ about the final quality of the data.
+
+
+![image n  31](./main_images/Screenshot_dui_31.png)
+
+do this
+
+![image n  32](./main_images/Screenshot_dui_32.png)
+
+do this
+
+![image n  33](./main_images/Screenshot_dui_33.png)
+
+do this
+
+![image n  34](./main_images/Screenshot_dui_34.png)
+
+do this
+
+![image n  35](./main_images/Screenshot_dui_35.png)
+
+do this
+
+![image n  36](./main_images/Screenshot_dui_36.png)
+
+do this
+
+![image n  37](./main_images/Screenshot_dui_37.png)
+
+do this
+
+![image n  38](./main_images/Screenshot_dui_38.png)
+
+do this
+
+![image n  39](./main_images/Screenshot_dui_39.png)
+
+do this
+
+![image n  30](./main_images/Screenshot_dui_30.png)
+
+
 
 ## Merging or Exporting
 
