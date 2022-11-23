@@ -51,7 +51,7 @@ state of the processing. Dui2 runs it automatically for you and shows it in the 
 
 ## General workflow
 
-Idea of Dui2 is to let you try to process data with _dials_ in several ways and to always let yo go back to any previous point and retry.
+The idea of Dui2 is to let you try to process data with _dials_ in several ways and to always let yo go back to any previous point and retry. While you are running connected commands there is a _tree / flow graph_ that grows whenever a _node_ is created. You can navigate to any _node_ by clicking on it. Whenever you click on button with an icon at the bottom of the window you create a new _node_ that represents e new _dials_ command ready to run. You _run_, _clone_ or _stop_ any command with the tree buttons that are between the _tree / flow graph_ and the command parameters.
 
 ![tree/graph](./main_images/Screenshot_tree_graph.png)
 
