@@ -51,10 +51,17 @@ state of the processing. Dui2 runs it automatically for you and shows it in the 
 
 ## General workflow
 
-The idea of Dui2 is to let you try to process data with _dials_ in several ways and to always let yo go back to any previous point and retry. While you are running connected commands there is a _tree / flow graph_ that grows whenever a _node_ is created. You can navigate to any _node_ by clicking on it. Whenever you click on button with an icon at the bottom of the window you create a new _node_ that represents e new _dials_ command ready to run. You _run_, _clone_ or _stop_ any command with the tree buttons that are between the _tree / flow graph_ and the command parameters. While you are processing your data Dui2 should look like similar to this, or with a bigger _flow/tree_
+The idea of Dui2 is to let you try to process data with _dials_ in several ways and to always let yo go back to any previous point and retry. While you are running connected commands there is a _tree / flow graph_ that grows whenever a _node_ is created. You can navigate to any _node_ by clicking on it. Whenever you click on button with an icon at the bottom of the window you create a new _node_ that represents e new _dials_ command ready to run. You _run_, _clone_ or _stop_ any command with the tree buttons that are between the _tree / flow graph_ and the command parameters. While you are processing your data Dui2 should look like similar to this, or with a bigger _tree/flow_
 
 ![tree/graph](./main_images/Screenshot_tree_graph.png)
 
+Now we are going to process an insulin data set without forking to much the _tree / flow graph_. If you are already in the directory created for processing with _dials_ and your environment is already setup you should just type:
+
+        dui2
+
+then the terminal will print some messages and eventually will pop a GUI that should look like this:
+
+![init](./main_images/dui2_init.png)
 
 ## Import
 
