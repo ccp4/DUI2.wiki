@@ -5,10 +5,10 @@
 DIALS processing may be performed by three possible ways:
 
 - Running the individual tools in your terminal (spot finding, indexing, refinement, integration, symmetry, scaling, exporting to MTZ)
-- Running the same tool from a graphical user interface (Dui2, this tutorial)
+- Running the same tool from a graphical user interface (_Dui2_, this tutorial)
 - Running `xia2`, which makes informed choices for you at each stage.
 
-In this tutorial we will run through each of the steps with Dui2, taking a look at the output as we go. We will also look at enforcing the correct lattice symmetry. If you feel comfortable typing commands you may follow [this](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) tutorial wish does exactly the same but without a GUI.
+In this tutorial we will run through each of the steps with _Dui2_, taking a look at the output as we go. We will also look at enforcing the correct lattice symmetry. If you feel comfortable typing commands you may follow [this](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) tutorial wish does exactly the same but without a GUI.
 
 
 The aim of this tutorial is to introduce you to the tools, not teach about data processing - it is assumed you have some idea of the overall process from e.g. associated lectures. With the graphical tools, I am not making so much effort to explain the options as simply "playing" will give you a chance to learn your way around and also find the settings which work for you. Particularly with looking at diffraction images, the "best" settings are very personal.
@@ -24,6 +24,12 @@ If you type `dials.version` you should see something like:
         Installed in: /dls_sw/apps/dials/dials-v3-12-0/modules/dials/src/dials
 
 If you are running this at home with a different version of DIALS, details may change but the general flow should be the same.
+
+When _Dui2_ runs it needs to create some directories and files wherever it was called from, so it might be convenient to create a new directory ourselves and get inside this new directory before launching _Dui2_ you can achieve this by typing:
+
+        mkdir dui_files
+        cd dui_files
+
 
 ## Tutorial data
 
@@ -44,14 +50,14 @@ DIALS creates two principal file types:
 
 ## Output
 
-In the majority of cases the `dials` programs write their output to _dials.program.log_ e.g. _dials.find_spots.log_ etc. - everything which is printed to the terminal is also saved in this file, so you can review the processing later. This is shown by Dui2 in the _Log_ tab on right half of the window. In the case where you are reporting an issue to the developers including these log files in the error report (particularly for the step which failed) is very helpful.
+In the majority of cases the `dials` programs write their output to _dials.program.log_ e.g. _dials.find_spots.log_ etc. - everything which is printed to the terminal is also saved in this file, so you can review the processing later. This is shown by _Dui2_ in the _Log_ tab on right half of the window. In the case where you are reporting an issue to the developers including these log files in the error report (particularly for the step which failed) is very helpful.
 
 From most stages you can generate a more verbose _report_ of the current state of processing with the `dials.report` command. Which will generate a detailed report as HTML describing the current
-state of the processing. Dui2 runs it automatically for you and shows it in the _Report_ tab right next to the _Log_ tab on the right half of the window.
+state of the processing. _Dui2_ runs it automatically for you and shows it in the _Report_ tab right next to the _Log_ tab on the right half of the window.
 
 ## General workflow
 
-The idea of Dui2 is to let you try to process data with _dials_ in several ways and to always let yo go back to any previous point and retry. While you are running connected commands there is a _tree / flow graph_ that grows whenever a _node_ is created. You can navigate to any _node_ by clicking on it. Whenever you click on button with an icon at the bottom of the window you create a new _node_ that represents e new _dials_ command ready to run. You _run_, _clone_ or _stop_ any command with the tree buttons that are between the _tree / flow graph_ and the command parameters. While you are processing your data Dui2 should look like similar to this, or with a bigger _tree/flow_
+The idea of _Dui2_ is to let you try to process data with _dials_ in several ways and to always let yo go back to any previous point and retry. While you are running connected commands there is a _tree / flow graph_ that grows whenever a _node_ is created. You can navigate to any _node_ by clicking on it. Whenever you click on button with an icon at the bottom of the window you create a new _node_ that represents e new _dials_ command ready to run. You _run_, _clone_ or _stop_ any command with the tree buttons that are between the _tree / flow graph_ and the command parameters. While you are processing your data _Dui2_ should look like similar to this, or with a bigger _tree/flow_
 
 ![tree/graph](./main_images/Screenshot_tree_graph.png)
 
@@ -109,7 +115,7 @@ do this
 
 ### descrive how to import with images ...
 
-By launching the _import_ we are asking Dui2 to run the `dials.import` command, which reads the metadata from this `nexus` file and write `imported.expt` from this: this `nexus` file is the same as "master" files elsewhere (and indeed we write master files too; they are not included in the Zenodo upload.)
+By launching the _import_ we are asking _Dui2_ to run the `dials.import` command, which reads the metadata from this `nexus` file and write `imported.expt` from this: this `nexus` file is the same as "master" files elsewhere (and indeed we write master files too; they are not included in the Zenodo upload.)
 
 It is important to note that for well-behaved data (i.e. anything which is well-collected from a well-behaved sample) the steps to follow below will often be identical after importing.
 
