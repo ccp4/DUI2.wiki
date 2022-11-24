@@ -184,23 +184,6 @@ The most common parameters to set are the `space_group` and `unit_cell` if these
 
 ![image n  16](./main_images/Screenshot_dui_16.png)
 
-do this
-
-![image n  17](./main_images/Screenshot_dui_17.png)
-
-do this
-
-![image n  18](./main_images/Screenshot_dui_18.png)
-
-do this
-
-![image n  19](./main_images/Screenshot_dui_19.png)
-
-do this
-
-![image n  20](./main_images/Screenshot_dui_20.png)
-
-
 
 If it is significantly less than 100% it is possible you have a second lattice - adding `max_lattices=2` (say) to the command-line will indicate to the program that you would like to consider attempting to separately index the unindexed reflections after the first lattice has been identified. In this case there was a clear second lattice which can be indexed well:
 
@@ -263,6 +246,22 @@ The process that the indexing performs is quite complex -
 The indexing process takes place over a number of cycles, where low resolution reflections are initially indexed and refined before including more reflections at high resolution - this improves the overall success of the procedure by allowing some refinement as a part of the process.
 
 During this process an effort is made to eliminate "outlier" reflections - these are reflections which do not strictly belong to the crystal lattice but are accidentally close to a reciprocal space position and hence can be indexed. Most often this is an issue with small satellite lattices or ice / powder on the sample. Usually this should not be a cause for concern.
+
+![image n  17](./main_images/Screenshot_dui_17.png)
+
+do this
+
+![image n  18](./main_images/Screenshot_dui_18.png)
+
+do this
+
+![image n  19](./main_images/Screenshot_dui_19.png)
+
+do this
+
+![image n  20](./main_images/Screenshot_dui_20.png)
+
+
 
 ## Bravais Lattice Determination (optional!)
 
