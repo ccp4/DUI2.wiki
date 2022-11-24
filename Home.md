@@ -150,19 +150,43 @@ Now you should pick from the pull-down menu bellow the label _Command:  dials...
 
 ![image n  11](./main_images/Screenshot_dui_11.png)
 
+
+It worth noticing that the menu is bigger than the screen so you will need to scroll down to find the _search_beam_position_ option
+
+![image n  12](./main_images/Screenshot_dui_12.png)
+
+Now click on the _Run_ button to launch the `dials.search_beam_position` command
+
+![image n  13](./main_images/Screenshot_dui_13.png)
+
+### TODO more reciprocal lattice viewer start ...
+
 to determine an updated position for the beam centre - ideally the shift that this calculates should be small if the beamline is well-calibrated - if it is a couple of mm or more it may be worth discussing this with the beamline staff! Running the reciprocal lattice viewer with the optimised experiment output:
 
         dials.reciprocal_lattice_viewer optimised.expt strong.refl
 
 should show straight lines, provided everything has worked correctly. Further discussion of the output can be found [here](./find_spots_detail.md).
 
+### TODO more reciprocal lattice viewer end ...
 
 
-![image n  12](./main_images/Screenshot_dui_12.png)
+## Indexing
 
-![image n  13](./main_images/Screenshot_dui_13.png)
+The next step will be indexing of the found spots with `dials.index` - by default this uses a 3D FFT algorithm to identify periodicity in the reciprocal space mapped spot positions, though there are other algorithms available which can be better suited to e.g. narrow data sets.
+
+        dials.index imported.expt strong.refl
+
+or
+
+        dials.index optimised.expt strong.refl
+
+are the ways to trigger the program, and the most common parameters to set are the `space_group` and `unit_cell` if these are known in advance. While this does index the data it will also perform some refinement with a static crystal model, and indicate in the output the fraction of reflections which have been indexed - ideally this should be close to 100%:
+
 
 ![image n  14](./main_images/Screenshot_dui_14.png)
+
+
+
 
 do this
 
@@ -190,17 +214,6 @@ do this
 
 
 
-## Indexing
-
-The next step will be indexing of the found spots with `dials.index` - by default this uses a 3D FFT algorithm to identify periodicity in the reciprocal space mapped spot positions, though there are other algorithms available which can be better suited to e.g. narrow data sets.
-
-        dials.index imported.expt strong.refl
-
-or
-
-        dials.index optimised.expt strong.refl
-
-are the ways to trigger the program, and the most common parameters to set are the `space_group` and `unit_cell` if these are known in advance. While this does index the data it will also perform some refinement with a static crystal model, and indicate in the output the fraction of reflections which have been indexed - ideally this should be close to 100%:
 
 ```
 Refined crystal models:
