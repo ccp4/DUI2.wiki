@@ -131,7 +131,7 @@ In the image viewer, remember that you can drag to move the image and scroll to 
 ### TODO add R latt view, START ...
 The second tool for visualisation of the found spots is the reciprocal lattice viewer - which presents a view of the spot positions mapped to reciprocal space.
 
-        dials.reciprocal_lattice_viewer imported.expt strong.refl
+![image RL find sp](./main_images/Screenshot_dui_R_Latt_find_spot.png)
 
 No matter the sample orientation you should be able to rotate the space to "look down" the lines of reflections. If you cannot, or the lines are not straight, it is likely that there are some errors in the experiment parameters e.g. detector distance or beam centre. If these are not too large they will likely be corrected in the subsequent analysis.
 
@@ -163,7 +163,7 @@ Now click on the _Run_ button to launch the `dials.search_beam_position` command
 
 to determine an updated position for the beam centre - ideally the shift that this calculates should be small if the beamline is well-calibrated - if it is a couple of mm or more it may be worth discussing this with the beamline staff! Running the reciprocal lattice viewer with the optimised experiment output:
 
-        dials.reciprocal_lattice_viewer optimised.expt strong.refl
+![image RL Search BP](./main_images/Screenshot_dui_R_Latt_search_BP.png)
 
 should show straight lines, provided everything has worked correctly. Further discussion of the output can be found [here](./find_spots_detail.md).
 
@@ -235,6 +235,8 @@ Here we see that there is a second lattice which is almost 180° separated: this
 ### TODO more reciprocal lattice viewer start ...
 
 If successful, `dials.index` writes the experiments and indexed reflections to two new files `indexed.expt` and `indexed.refl` - if these are loaded in the reciprocal lattice viewer you can see which spots have been indexed and if you have multiple lattices switch them "on and off" for comparison.
+
+![image RL index](./main_images/Screenshot_dui_R_Latt_index.png)
 
 ### TODO more reciprocal lattice viewer end ...
 
