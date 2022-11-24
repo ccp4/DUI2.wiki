@@ -307,17 +307,19 @@ If you wish to use one of the output experiments from this process e.g. _bravais
 
  - Scroll down or "enlarge" the table viewing area
 
-![image n  25](./main_images/Screenshot_dui_25.png)
-
  - Double click the lower option on the table, or click the lower option and then click the _Run_ button
 
-![image n  26](./main_images/Screenshot_dui_26.png)
+![image n  25](./main_images/Screenshot_dui_25.png)
 
  - Pull back the viewing area to a smaller size sou you can see the new _reindex_ node in the _tree/graph_
 
-![image n  27](./main_images/Screenshot_dui_27.png)
+
+![image n  26](./main_images/Screenshot_dui_26.png)
 
 The reader is reminded here - in most cases it is absolutely fine to proceed without worrying about the crystal symmetry at this stage 🙂. In our case we are going back to the _index_ node, forking again and continue from there.
+
+![image n  27](./main_images/Screenshot_dui_27.png)
+
 
 ## Refinement
 
