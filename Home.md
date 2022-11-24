@@ -464,7 +464,7 @@ Which will run with the defaults and allow for:
 
 Let's edit this _anomalous_ step:
  - Click on the _Advanced_ tab
- - start typing "anomalous" on the _Search_ box, you don't need to finish typing, you don't need to finish typing, with "anom" is enough
+ - start typing "anomalous" on the _Search_ box, you don't need to finish typing, with "anom" is enough
  - click the _Find next_ button
  - Pull down the menu next to the big green "anomalous" label and select `True`
 
@@ -480,8 +480,8 @@ where setting low, the default, corresponds to ~ 1% absorption, medium to ~5% an
 
 `dials.scale` generates a HTML report `dials.scale.html` which includes a lot of information about how the models look, as well as regions of the data which agree well and poorly - from a practical perspective this is the point where you really _know_ about the final quality of the data. This _HTML_ file is used by _Dui2_ to replace the automatically generated after the _scale_ step, it can be seen in the _Report_ step.
 
-![image n  41](./main_images/Screenshot_dui_41.png)
 
+### TODO add after scale, before merge image
 
 ## Merging or Exporting
 
@@ -514,6 +514,7 @@ do this
 
 
 
+![image n  41](./main_images/Screenshot_dui_41.png)
 
 
 Thanks to _Graeme Winter_ for writing the [command line tutorial](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) in which this one is based on.
