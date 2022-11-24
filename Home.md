@@ -146,7 +146,7 @@ Sometimes we find that in our experiment the geometry is not accurately recorded
 ![image n  10.1](./main_images/Screenshot_dui_10_click_me.png)
 
 
-Now you should pick from the
+Now you should pick from the pull-down menu bellow the label _Command:  dials... ?_ the option: _search_beam_position_
 
 ![image n  11](./main_images/Screenshot_dui_11.png)
 
@@ -157,15 +157,10 @@ to determine an updated position for the beam centre - ideally the shift that th
 should show straight lines, provided everything has worked correctly. Further discussion of the output can be found [here](./find_spots_detail.md).
 
 
-do this
 
 ![image n  12](./main_images/Screenshot_dui_12.png)
 
-do this
-
 ![image n  13](./main_images/Screenshot_dui_13.png)
-
-do this
 
 ![image n  14](./main_images/Screenshot_dui_14.png)
 
