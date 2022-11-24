@@ -287,15 +287,19 @@ In the general case there is little harm in skipping this step, however for info
 
  - go back to _Log_ tab and click on the _refine bravais settings_ button
 
-
-![image n  23](./main_images/Screenshot_dui_23.png)
+![image n  22 c2](./main_images/Screenshot_dui_22_two_more_clicks.png)
 
  - click the _Run_ button
 
-![image n  24](./main_images/Screenshot_dui_24.png)
+![image n  23](./main_images/Screenshot_dui_23.png)
+
+
 
 
 you will see a table of possible unit cell / Bravais lattice / R.M.S. deviations printed in the output - in the case of this tutorial data they will all match, as the true symmetry is tetragonal.
+
+![image n  24](./main_images/Screenshot_dui_24.png)
+
 
 ```
 Chiral space groups corresponding to each Bravais lattice:
