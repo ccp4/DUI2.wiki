@@ -401,9 +401,16 @@ Before the data may be scaled it is necessary that the crystal symmetry is known
 
 The symmetry analysis in DIALS takes the information from the spot positions and also the spot intensities. The former are used to effectively re-run `dials.refine_bravais_settings` to identify possible lattices and hence candidate symmetry operations, and the latter are used to assess the presence or absence of these symmetry operations. Once the operations are found, the crystal rotational symmetry is assigned by composing these operations into a putative space group. In addition, systematically absent reflections are also assessed to assign a best guess to translational elements of the symmetry - though these are not needed for scaling, they may help with downstream analysis rather than you having to manually identify them.
 
-        dials.symmetry integrated.expt integrated.refl
+Let' run `dials.symmetry`, first put back the _Log_ tab, then click the _symmetry_ button.
 
-is how this step is run. At this point it is important to note that
+![image n  32 click](./main_images/Screenshot_dui_32_click.png)
+
+Now click the _Run_ button.
+
+![image n  34](./main_images/Screenshot_dui_34.png)
+
+
+At this point it is important to note that
 the program is trying to identify all symmetry elements, and does not
 know that e.g. inversion centres are not possible - so for an oP
 lattice it will be testing for P/mmm symmetry which corresponds to
@@ -437,19 +444,57 @@ The data in this tutorial give interesting output for this:
 
 Here it is clear that there are some operations that have close to 100% CC, others that are much lower - in particular the 4-fold rotations in the middle of the faces are not present which means the crystal has a _polar_ space group so care needs to be taken when combining data from multiple samples.
 
-
-
-do this
-
-![image n  34](./main_images/Screenshot_dui_34.png)
-
-do this
+After finishing the _symmetry_ step, _Dui2_ should look like this, you may click the _scale_ button to move to the _scale_ step
 
 ![image n  35](./main_images/Screenshot_dui_35.png)
 
-do this
+## Scaling and Merging
+
+During the experiment there are effects which alter the measured intensity of the reflections, not least radiation damage, changes to beam intensity or illuminated volume or absorption within the sample. The purpose of `dials.scale`, like all scaling programs, is to attempt to correct for these effects by using the fact that symmetry related reflections should share a common intensity. By default no attempt is made to merge the reflections - this may be done independently in `dials.merge` - but a table of merging statistics is printed at the end along with resolution recommendations.
+
+In the _scale_ step we are going to try one of the _Advanced_ parameters, what we are going to do will be translated by _Dui2_ to the following command:
+
+        dials.scale symmetrized.expt symmetrized.refl [anomalous=True]
+
+Which will run with the defaults and allow for:
+
+- modest radiation damage
+- changes in overall intensity
+- modest sample absorption
+
+Let's edit this _anomalous_ step:
+ - Click on the _Advanced_ tab
+ - start typing "anomalous" on the _Search_ box, you don't need to finish typing, you don't need to finish typing, with "anom" is enough
+ - click the _Find next_ button
+ - Pull down the menu next to the big green "anomalous" label and select `True`
+
+Now you can run by clicking the _Run_ button.
 
 ![image n  36](./main_images/Screenshot_dui_36.png)
+
+The sample absorption parameter most likely will change. If you have a data set recorded from a sample containing a large amount of metal (not common in MX) or recorded at long wavelength e.g, for sulphur SAD it may be necessary to adjust the extent to which the absorption correction is constrained with
+
+        absorption_level=(low|medium|high)
+
+where setting low, the default, corresponds to ~ 1% absorption, medium to ~5% and high to ~ 25% - these are not absolute, more a sense of what you may expect. Testing has indicated that setting it too high is unlikely to do any harm, but setting it too low can have a measurable impact on the quality of the data for phasing experiments.
+
+`dials.scale` generates a HTML report `dials.scale.html` which includes a lot of information about how the models look, as well as regions of the data which agree well and poorly - from a practical perspective this is the point where you really _know_ about the final quality of the data. This _HTML_ file is used by _Dui2_ to replace the automatically generated after the _scale_ step, it can be seen in the _Report_ step.
+
+![image n  41](./main_images/Screenshot_dui_41.png)
+
+
+## Merging or Exporting
+
+Most downstream software depends on a scaled _and merged_ data set e.g. for molecular replacement, so at the end of processing you can run
+
+        dials.export scaled.expt scaled.refl
+
+to simply export the scaled reflections in MTZ format or
+
+        dials.merge scaled.expt scaled.refl
+
+which will output a scaled and merged MTZ file.
+
 
 do this
 
@@ -469,39 +514,6 @@ do this
 
 
 
-## Scaling and Merging
-
-During the experiment there are effects which alter the measured intensity of the reflections, not least radiation damage, changes to beam intensity or illuminated volume or absorption within the sample. The purpose of `dials.scale`, like all scaling programs, is to attempt to correct for these effects by using the fact that symmetry related reflections should share a common intensity. By default no attempt is made to merge the reflections - this may be done independently in `dials.merge` - but a table of merging statistics is printed at the end along with resolution recommendations.
-
-        dials.scale symmetrized.expt symmetrized.refl [anomalous=True]
-
-runs everything with the defaults which allows for:
-
-- modest radiation damage
-- changes in overall intensity
-- modest sample absorption
-
-with the latter being the parameter most likely changed. If you have a data set recorded from a sample containing a large amount of metal (not common in MX) or recorded at long wavelength e.g, for sulphur SAD it may be necessary to adjust the extent to which the absorption correction is constrained with
-
-        absorption_level=(low|medium|high)
-
-where setting low, the default, corresponds to ~ 1% absorption, medium to ~5% and high to ~ 25% - these are not absolute, more a sense of what you may expect. Testing has indicated that setting it too high is unlikely to do any harm, but setting it too low can have a measurable impact on the quality of the data for phasing experiments. `dials.scale` generates a HTML report `dials.scale.html` which includes a lot of information about how the models look, as well as regions of the data which agree well and poorly - from a practical perspective this is the point where you really _know_ about the final quality of the data.
-
-
-![image n  41](./main_images/Screenshot_dui_41.png)
-
-
-## Merging or Exporting
-
-Most downstream software depends on a scaled _and merged_ data set e.g. for molecular replacement, so at the end of processing you can run
-
-        dials.export scaled.expt scaled.refl
-
-to simply export the scaled reflections in MTZ format or
-
-        dials.merge scaled.expt scaled.refl
-
-which will output a scaled and merged MTZ file.
 
 
 Thanks to _Graeme Winter_ for writing the [command line tutorial](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) in which this one is based on.
