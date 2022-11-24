@@ -185,7 +185,9 @@ The most common parameters to set are the `space_group` and `unit_cell` if these
 ![image n  16](./main_images/Screenshot_dui_16.png)
 
 
-If it is significantly less than 100% it is possible you have a second lattice - adding `max_lattices=2` (say) to the command-line will indicate to the program that you would like to consider attempting to separately index the unindexed reflections after the first lattice has been identified. In this case there was a clear second lattice which can be indexed well:
+If it is significantly less than 100% it is possible you have a second lattice. There is a way to process a sample with more than one lattice. Here is a quick explanation on how to treat, you do _not_ need to follow it on this tutorial.
+
+Adding `max_lattices=2` in the advanced parameters tab will indicate to the program that you would like to consider attempting to separately index the unindexed reflections after the first lattice has been identified. In this case there was a clear second lattice which can be indexed well, the output on the _Log_ tab would look like:
 
 ```
 Refined crystal models:
@@ -230,7 +232,11 @@ Rotation of -179.465 degrees about axis (-0.066, -0.121, 0.990)
 
 Here we see that there is a second lattice which is almost 180° separated: this is a very common outcome, resulting from the crystal splitting when cooled. In this case a reasonable data set can be obtained ignoring the second lattice, so we can just go ahead with the single lattice results. By default the triclinic lattice i.e. with `P1` no additional symmetry is assumed - for the majority of data there are no differences in the quality of the results from assigning the Bravais lattice at this stage, even if as here it is perfectly obvious what the correct answer is.
 
+### TODO more reciprocal lattice viewer start ...
+
 If successful, `dials.index` writes the experiments and indexed reflections to two new files `indexed.expt` and `indexed.refl` - if these are loaded in the reciprocal lattice viewer you can see which spots have been indexed and if you have multiple lattices switch them "on and off" for comparison.
+
+### TODO more reciprocal lattice viewer end ...
 
 The process that the indexing performs is quite complex -
 
@@ -249,7 +255,7 @@ During this process an effort is made to eliminate "outlier" reflections - these
 
 ![image n  17](./main_images/Screenshot_dui_17.png)
 
-do this
+
 
 ![image n  18](./main_images/Screenshot_dui_18.png)
 
