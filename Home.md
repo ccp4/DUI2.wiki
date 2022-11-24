@@ -301,15 +301,13 @@ If you wish to use one of the output experiments from this process e.g. _bravais
 
  - Click the _Reindex_ button
 
-
-
 ![image n  24](./main_images/Screenshot_dui_24.png)
 
  - Scroll down or "enlarge" the table viewing area
 
 ![image n  25](./main_images/Screenshot_dui_25.png)
 
- - Double click the lower option on the table
+ - Double click the lower option on the table, or click the lower option and then click the _Run_ button
 
 ![image n  26](./main_images/Screenshot_dui_26.png)
 
@@ -317,16 +315,23 @@ If you wish to use one of the output experiments from this process e.g. _bravais
 
 ![image n  27](./main_images/Screenshot_dui_27.png)
 
-The reader is reminded here - in most cases it is absolutely fine to proceed without worrying about the crystal symmetry at this stage 🙂.
+The reader is reminded here - in most cases it is absolutely fine to proceed without worrying about the crystal symmetry at this stage 🙂. In our case we are going back to the _index_ node, forking again and continue from there.
+
+Start by clicking the index node (node number 5). Then click the _Refine_ button.
+
+![image n  28](./main_images/Screenshot_dui_28.png)
+
+You already forked the _tree/graph_ now is time to launch the `dials.refine` command
+
+![image n  29](./main_images/Screenshot_dui_29.png)
+
 
 ## Refinement
 
 The model is already refined during indexing, but this is assuming that a single crystal model is appropriate for every image in the data set - in reality there are usually small changes in the unit cell and crystal orientation throughout the experiment as the sample is rotated. `dials.refine` will first re-run refinement with a fixed unit cell and then perform scan-varying refinement. If you have indexed multiple sweeps earlier in processing (not covered in this tutorial) then the crystal models will be copied and split at this stage to allow per-crystal-per-scan models to be refined.
 
-By and large one may run:
-
-        dials.refine indexed.expt indexed.refl
-
+![image n  30](./main_images/Screenshot_dui_30.png)
+s
 without any options and the program will do something sensible - if you compare the R.M.S. deviations from the end of indexing with the end of refinement you should see a small improvement e.g.
 
 ```
@@ -354,18 +359,6 @@ RMSDs by experiment:
 If you look at the output of `dials.report` at this stage you should see small variations in the unit cell and sample orientation as the crystal is rotated - if these do not appear small then it is likely that something has happened during data collection e.g. severe radiation damage.
 
 
-
-do this
-
-![image n  28](./main_images/Screenshot_dui_28.png)
-
-do this
-
-![image n  29](./main_images/Screenshot_dui_29.png)
-
-do this
-
-![image n  30](./main_images/Screenshot_dui_30.png)
 
 
 
