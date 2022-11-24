@@ -366,19 +366,34 @@ If you look at the output of `dials.report` at this stage you should see small v
 
 Once you have refined the model the next step is to integrate the data - in effect this is using the refined model to calculate the positions where all of the reflections in the data set will be found and measure the background-subtracted intensities:
 
-        dials.integrate refined.expt refined.refl
+Let's start by creating the new node, click the _Integrate_ button.
 
 ![image n  30_c](./main_images/Screenshot_dui_30_one_click.png)
+
+Now click on the _Run_ button, to launch the `dials.integrate` command.
+
+![image n  31](./main_images/Screenshot_dui_31.png)
 
 By default this will pass through the data twice, first looking at the shapes of the predicted spots to form a reference profile model then passing through a second time to use this profile model to integrate the data, by being fit to the transformed pixel values. This is by far the most computationally expensive step in the processing of the data!
 
 by default all the processors in your computer are used, unless we think this will exceed the memory available in the machine. At times, however, if you have a large unit cell and / or a large data set you may find that processing on a desktop workstation is more appropriate than e.g. a laptop.
 
-If you know in advance that the data do not diffract to anything close to the edges of the detector you can assign a resolution limit at this stage by adding `prediction.d_min=1.8` (say) to define a 1.8 Å resolution limit - this should in general not be necessary. At the end of integration two new files are created - `integrated.refl` and `integrated.expt` - looking at these in the image viewer e.g.
+If you know in advance that the data do not diffract to anything close to the edges of the detector you can assign a resolution limit at this stage by adding `prediction.d_min=1.8` (say) to define a 1.8 Å resolution limit - this should in general not be necessary.
 
-        dials.image_viewer integrated.expt integrated.refl
+By the end of the _integrate_ step, the output in the log tab of _Dui2_ should look like
 
-can be very enlightening as you should see little red boxes around every reflection - if you select "integrated only" you can see what was and was not integrated. You may see a selection of reflections close to the rotation axis are missed - these are not well modelled or predicted in any program so typically excluded from processing.
+![image n  32](./main_images/Screenshot_dui_32.png)
+
+
+We can have a look at the "boxes" that were used for integration, with the image viewer.
+
+ - Go back to the _Image_ tab
+ - Pull down the _Display info_ menu
+ - Select back the _Observation_ option
+
+![image n  33](./main_images/Screenshot_dui_33.png)
+
+Here we can see that in every reflection that was integrated _dials_ uses a rectangular "box" that is bigger that the area where the reflection is. This extra area is used to estimate the background that needs to be subtracted to the "foreground" pixels to calculate the intensity.
 
 ## Symmetry analysis
 
@@ -423,16 +438,6 @@ The data in this tutorial give interesting output for this:
 Here it is clear that there are some operations that have close to 100% CC, others that are much lower - in particular the 4-fold rotations in the middle of the faces are not present which means the crystal has a _polar_ space group so care needs to be taken when combining data from multiple samples.
 
 
-
-![image n  31](./main_images/Screenshot_dui_31.png)
-
-do this
-
-![image n  32](./main_images/Screenshot_dui_32.png)
-
-do this
-
-![image n  33](./main_images/Screenshot_dui_33.png)
 
 do this
 
