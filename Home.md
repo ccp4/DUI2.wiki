@@ -476,45 +476,56 @@ The sample absorption parameter most likely will change. If you have a data set 
 
         absorption_level=(low|medium|high)
 
-where setting low, the default, corresponds to ~ 1% absorption, medium to ~5% and high to ~ 25% - these are not absolute, more a sense of what you may expect. Testing has indicated that setting it too high is unlikely to do any harm, but setting it too low can have a measurable impact on the quality of the data for phasing experiments.
+where setting low, the default, corresponds to ~ 1% absorption, medium to ~5% and high to ~ 25% - these are not absolute, more a sense of what you may expect. Testing has indicated that setting it too high is unlikely to do any harm, but setting it too low can have a measurable impact on the quality of the data for phasing experiments. We are not touching the `absorption_level` parameter in this tutorial.
 
 `dials.scale` generates a HTML report `dials.scale.html` which includes a lot of information about how the models look, as well as regions of the data which agree well and poorly - from a practical perspective this is the point where you really _know_ about the final quality of the data. This _HTML_ file is used by _Dui2_ to replace the automatically generated after the _scale_ step, it can be seen in the _Report_ step.
 
 
-### TODO add after scale, before merge image
 
 ## Merging or Exporting
 
 Most downstream software depends on a scaled _and merged_ data set e.g. for molecular replacement, so at the end of processing you can run
 
-        dials.export scaled.expt scaled.refl
+        dials.export
 
 to simply export the scaled reflections in MTZ format or
 
-        dials.merge scaled.expt scaled.refl
+        dials.merge
 
 which will output a scaled and merged MTZ file.
 
+### After the next two step is important to remember where are you saving your `.mtz` files, they will be needed for further processing your data.
 
-do this
+Let's do both, _export_ and _merge_:
+
+ - First click the _export_ button, to create the new _export_ node
+
+### TODO add after SCALE, before EXPORT image
+
+ - Then click the _Run_ button
 
 ![image n  37](./main_images/Screenshot_dui_37.png)
 
-do this
+ - Now you can save the `scaled.mtz` file by clicking the _Download/save mtz file_ button
 
 ![image n  38](./main_images/Screenshot_dui_38.png)
 
-do this
+If you want to _merge_ your results you should:
+
+ - Go back to the _scale_ node
+
+ - Click the _merge_ button
 
 ![image n  39](./main_images/Screenshot_dui_39.png)
 
-do this
 
 ![image n  40](./main_images/Screenshot_dui_40.png)
 
-
+ - Click the _Run_ button
 
 ![image n  41](./main_images/Screenshot_dui_41.png)
 
+ - Now you can save the `merger.mtz` file by clicking the _Download/save mtz file_ button
 
-Thanks to _Graeme Winter_ for writing the [command line tutorial](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) in which this one is based on.
+
+#### Thanks to _Graeme Winter_ for writing the [command line tutorial](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) in which this one is based on.
