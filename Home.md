@@ -172,27 +172,15 @@ should show straight lines, provided everything has worked correctly. Further di
 
 ## Indexing
 
-The next step will be indexing of the found spots with `dials.index` - by default this uses a 3D FFT algorithm to identify periodicity in the reciprocal space mapped spot positions, though there are other algorithms available which can be better suited to e.g. narrow data sets.
-
-        dials.index imported.expt strong.refl
-
-or
-
-        dials.index optimised.expt strong.refl
-
-are the ways to trigger the program, and the most common parameters to set are the `space_group` and `unit_cell` if these are known in advance. While this does index the data it will also perform some refinement with a static crystal model, and indicate in the output the fraction of reflections which have been indexed - ideally this should be close to 100%:
-
+The next step will be indexing of the found spots with `dials.index` - by default this uses a 3D FFT algorithm to identify periodicity in the reciprocal space mapped spot positions, though there are other algorithms available which can be better suited to e.g. narrow data sets, we will use  `dials.index` now. You should click on the _index_ button.
 
 ![image n  14](./main_images/Screenshot_dui_14.png)
 
-
-
-
-do this
+now click on the _Run_ button
 
 ![image n  15](./main_images/Screenshot_dui_15.png)
 
-do this
+The most common parameters to set are the `space_group` and `unit_cell` if these are known in advance. While this does index the data it will also perform some refinement with a static crystal model, and indicate in the output the fraction of reflections which have been indexed - ideally this should be close to 100%:
 
 ![image n  16](./main_images/Screenshot_dui_16.png)
 
@@ -213,29 +201,6 @@ do this
 ![image n  20](./main_images/Screenshot_dui_20.png)
 
 
-
-
-```
-Refined crystal models:
-model 1 (22031 reflections):
-Crystal:
-    Unit cell: 67.0787(15), 67.0881(18), 67.1497(16), 109.4286(6), 109.4379(5), 109.4057(5)
-    Space group: P 1
-    U matrix:  {{ 0.1983,  0.4141,  0.8883},
-                {-0.5954, -0.6690,  0.4448},
-                { 0.7785, -0.6172,  0.1139}}
-    B matrix:  {{ 0.0149,  0.0000,  0.0000},
-                { 0.0053,  0.0158,  0.0000},
-                { 0.0091,  0.0091,  0.0182}}
-    A = UB:    {{ 0.0132,  0.0146,  0.0162},
-                {-0.0083, -0.0065,  0.0081},
-                { 0.0094, -0.0087,  0.0021}}
-+------------+-------------+---------------+-------------+
-|   Imageset |   # indexed |   # unindexed | % indexed   |
-|------------+-------------+---------------+-------------|
-|          0 |       22031 |         14143 | 60.9%       |
-+------------+-------------+---------------+-------------+
-```
 
 If it is significantly less than 100% it is possible you have a second lattice - adding `max_lattices=2` (say) to the command-line will indicate to the program that you would like to consider attempting to separately index the unindexed reflections after the first lattice has been identified. In this case there was a clear second lattice which can be indexed well:
 
