@@ -520,10 +520,10 @@ If you want to _merge_ your results you should:
 
 ![image n  39](./main_images/Screenshot_dui_39.png)
 
+ - Click the _Run_ button
 
 ![image n  40](./main_images/Screenshot_dui_40.png)
 
- - Click the _Run_ button
 
 ![image n  41](./main_images/Screenshot_dui_41.png)
 
