@@ -293,20 +293,29 @@ In the general case there is little harm in skipping this step, however for info
 
 ![image n  23](./main_images/Screenshot_dui_23.png)
 
-
 you will see a table of possible unit cell / Bravais lattice / R.M.S. deviations printed in the output - in the case of this tutorial data they will all match, as the true symmetry is tetragonal.
+
+
+
+If you wish to use one of the output experiments from this process e.g. _bravais_setting_22_ you will need to:
+
+ - Click the _Reindex_ button
+
+
 
 ![image n  24](./main_images/Screenshot_dui_24.png)
 
-If you wish to use one of the output experiments from this process e.g. _bravais_setting_22_ you will need to :
-
+ - Scroll down or "enlarge" the table viewing area
 
 ![image n  25](./main_images/Screenshot_dui_25.png)
 
+ - Double click the lower option on the table
 
 ![image n  26](./main_images/Screenshot_dui_26.png)
 
+ - Pull back the viewing area to a smaller size sou you can see the new _reindex_ node in the _tree/graph_
 
+![image n  27](./main_images/Screenshot_dui_27.png)
 
 The reader is reminded here - in most cases it is absolutely fine to proceed without worrying about the crystal symmetry at this stage 🙂.
 
@@ -345,8 +354,6 @@ RMSDs by experiment:
 If you look at the output of `dials.report` at this stage you should see small variations in the unit cell and sample orientation as the crystal is rotated - if these do not appear small then it is likely that something has happened during data collection e.g. severe radiation damage.
 
 
-
-![image n  27](./main_images/Screenshot_dui_27.png)
 
 do this
 
