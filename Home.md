@@ -502,7 +502,7 @@ Let's do both, _export_ and _merge_:
 
  - First click the _export_ button, to create the new _export_ node
 
-### TODO add after SCALE, before EXPORT image
+![image after scale](./main_images/Screenshot_dui_pos_scale_before_export.png)
 
  - Then click the _Run_ button
 
