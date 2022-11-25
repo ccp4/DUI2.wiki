@@ -82,6 +82,15 @@ then selecting the file `ins_11_1.nxs` file.
 
 ![image n  2](./main_images/Screenshot_dui_2.png)
 
+or
+
+![image n  2.1](dui_img_open.png)
+
+or
+
+![image n  2.2](dui_img_path_in_img_view.png)
+
+
 Now when you click the _Run_ button _Dui2_ will launch the `dials.import` command, which reads the metadata from this `nexus` file and write `imported.expt` from this: this `nexus` file is the same as "master" files elsewhere (and indeed we write master files too; they are not included in the Zenodo upload.)
 
 It is important to note that for well-behaved data (i.e. anything which is well-collected from a well-behaved sample) the steps to follow below will often be identical after importing.
