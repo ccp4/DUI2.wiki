@@ -137,14 +137,15 @@ In the image viewer, remember that you can drag to move the image and scroll to 
 
 ![image n 10](./main_images/Screenshot_dui_10.png)
 
-### TODO add R latt view, START ...
-The second tool for visualisation of the found spots is the reciprocal lattice viewer - which presents a view of the spot positions mapped to reciprocal space.
+
+There is a command line tool in _dials_ for visualisation of the found spots is the reciprocal lattice viewer - which presents a view of the spot positions mapped to reciprocal space.
+
 
 ![image RL find sp](./main_images/Screenshot_dui_R_Latt_find_spot.png)
 
 No matter the sample orientation you should be able to rotate the space to "look down" the lines of reflections. If you cannot, or the lines are not straight, it is likely that there are some errors in the experiment parameters e.g. detector distance or beam centre. If these are not too large they will likely be corrected in the subsequent analysis.
 
-![Reciprocal viewer](./images/reciprocal-lattice.png)
+![Reciprocal viewer](./main_images/Screenshot_R_Latt_run_spot_find.png)
 
 Have a play with the settings - you can change the beam centre in the viewer to see how nicely aligned spots move out of alignment. Some of the options will only work after you have indexed the data.
 
