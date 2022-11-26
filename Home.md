@@ -58,11 +58,11 @@ state of the processing. _Dui2_ runs it automatically for you and shows it in th
 
 ## General workflow
 
-The idea of _Dui2_ is to let you try to process data with _dials_ in several ways and to always let yo go back to any previous point and retry. While you are running connected commands there is a _tree / flow graph_ that grows whenever a _node_ is created. You can navigate to any _node_ by clicking on it. Whenever you click on button with an icon at the bottom of the window you create a new _node_ that represents e new _dials_ command ready to run. You can _run_, _clone_ or _stop_ any command with the tree buttons that are between the _tree / flow graph_ and the command parameters. While you are processing your data _Dui2_ should look like similar to this, or with a bigger _tree/flow_
+The idea of _Dui2_ is to let you try to process data with DIALS in several ways and to always let yo go back to any previous point and retry. While you are running connected commands there is a _tree / flow graph_ that grows whenever a _node_ is created. You can navigate to any _node_ by clicking on it. Whenever you click on button with an icon at the bottom of the window you create a new _node_ that represents e new DIALS command ready to run. You can _run_, _clone_ or _stop_ any command with the tree buttons that are between the _tree / flow graph_ and the command parameters. While you are processing your data _Dui2_ should look like similar to this, or with a bigger _tree/flow_
 
 ![tree/graph](./main_images/Screenshot_tree_graph.png)
 
-Now we are going to process an insulin data set without forking to much the _tree / flow graph_. If you are already in the directory created for processing with _dials_ and your environment is already setup you should just type:
+Now we are going to process an insulin data set without forking to much the _tree / flow graph_. If you are already in the directory created for processing with DIALS and your environment is already setup you should just type:
 
         dui2
 
@@ -100,7 +100,7 @@ The image viewer inside _Dui2_ behaves very similar to "Google maps" you can dra
 
 ![image n  5](./main_images/Screenshot_dui_5.png)
 
-The _Log_ tab on the right side of the window shows in real time the output of the _dials_ commands. It shows valuable information about our sample and how the data processing goes. We will use this tab very frequently from now on. For example, after import it shows that the experiment has 450 images.
+The _Log_ tab on the right side of the window shows in real time the output of the DIALS commands. It shows valuable information about our sample and how the data processing goes. We will use this tab very frequently from now on. For example, after import it shows that the experiment has 450 images.
 
 ## Find Spots
 
@@ -130,7 +130,7 @@ In the image viewer, remember that you can drag to move the image and scroll to 
 
 ![image n 10](./main_images/Screenshot_dui_10.png)
 
-There is a command line tool in _dials_ for visualisation of the found spots is the reciprocal lattice viewer - which presents a view of the spot positions mapped to reciprocal space.
+There is a command line tool in DIALS for visualisation of the found spots is the reciprocal lattice viewer - which presents a view of the spot positions mapped to reciprocal space.
 
 To open this viewer you should click on the _Reciprocal Lattice_ tab then click the _Open reciprocal lattice viewer_ button
 
@@ -234,13 +234,7 @@ Rotation of -179.465 degrees about axis (-0.066, -0.121, 0.990)
 
 Here we see that there is a second lattice which is almost 180° separated: this is a very common outcome, resulting from the crystal splitting when cooled. In this case a reasonable data set can be obtained ignoring the second lattice, so we can just go ahead with the single lattice results. By default the triclinic lattice i.e. with `P1` no additional symmetry is assumed - for the majority of data there are no differences in the quality of the results from assigning the Bravais lattice at this stage, even if as here it is perfectly obvious what the correct answer is.
 
-### TODO more reciprocal lattice viewer start ...
-
 If successful, `dials.index` writes the experiments and indexed reflections to two new files `indexed.expt` and `indexed.refl` - if these are loaded in the reciprocal lattice viewer you can see which spots have been indexed and if you have multiple lattices switch them "on and off" for comparison.
-
-![image RL index](./main_images/Screenshot_dui_R_Latt_index.png)
-
-### TODO more reciprocal lattice viewer end ...
 
 The process that the indexing performs is quite complex -
 
@@ -275,11 +269,13 @@ The image viewer should behave just like before, you cam still "drag" and "scrol
 
 ![image n  20](./main_images/Screenshot_dui_20.png)
 
-There is a `dials.predict` command that generates all the reflections corresponding to a desired step in our processing path. _Dui2_ runs this command automatically after every step. you can see this predicted reflections by selecting the _Prediction_ option in the pull-down menu. We should keep in mind that for every reflection the prediction is in a unique place in a single frame, to find some similitude between your experimental image and the predictions you should play with the image number and the depth of our representation, try jumping to image 50 and rising _View Depth_ to 2
+There is a `dials.predict` command that generates all the reflections corresponding to a desired step in our processing path. _Dui2_ runs this command automatically after every step. you can see this predicted reflections by selecting the _Prediction_ option in the pull-down menu. We should keep in mind that for every reflection the prediction is in a unique place in a single frame, so, to find some similitude between your experimental image and the predictions you should play with the image number and the depth of our representation.
+
+Try jumping to image 50 (press _Enter_) and rising _View Depth_ to 2
 
 ![image n  21](./main_images/Screenshot_dui_21.png)
 
-We can also have a look at the generated _HTML_ report generated by `dials.report`, click on the _Report_ tab and see. There is a vast amount of information on this report, feel free to look around. but explaining all the context of this report is enough for another tutorial.
+We can also have a look at the generated _HTML_ report generated by `dials.report`, click on the _Report_ tab and see. There is a vast amount of information on this report, feel free to look around. But explaining all the context of this report is enough for another tutorial.
 
 ![image n  22](./main_images/Screenshot_dui_22.png)
 
@@ -289,11 +285,11 @@ Once you have indexed the data you may optionally attempt to infer the correct B
 
 In the general case there is little harm in skipping this step, however for information if want to try, follow the next steps:
 
- - go back to _Log_ tab and click on the _refine bravais settings_ button
+ - Go back to _Log_ tab and click on the _refine bravais settings_ button
 
 ![image n  22 c2](./main_images/Screenshot_dui_22_two_more_clicks.png)
 
- - click the _Run_ button
+ - Click the _Run_ button
 
 ![image n  23](./main_images/Screenshot_dui_23.png)
 
@@ -322,11 +318,11 @@ The reader is reminded here - in most cases it is absolutely fine to proceed wit
 
 ## Refinement
 
-Start by clicking the index node (node number 5). Then click the _Refine_ button.
+Start by clicking the index node (most likely node number 5). Then click the _Refine_ button.
 
 ![image n  28](./main_images/Screenshot_dui_28.png)
 
-You already forked the _tree/graph_ now is time to launch the `dials.refine` command
+You already forked the _tree/graph_ now is time to launch the `dials.refine` command. Click the _Run_ button.
 
 ![image n  29](./main_images/Screenshot_dui_29.png)
 
@@ -361,10 +357,6 @@ RMSDs by experiment:
 
 If you look at the output of `dials.report` at this stage you should see small variations in the unit cell and sample orientation as the crystal is rotated - if these do not appear small then it is likely that something has happened during data collection e.g. severe radiation damage.
 
-
-
-
-
 ## Integration
 
 Once you have refined the model the next step is to integrate the data - in effect this is using the refined model to calculate the positions where all of the reflections in the data set will be found and measure the background-subtracted intensities:
@@ -396,7 +388,7 @@ We can have a look at the "boxes" that were used for integration, with the image
 
 ![image n  33](./main_images/Screenshot_dui_33.png)
 
-Here we can see that in every reflection that was integrated _dials_ uses a rectangular "box" that is bigger that the area where the reflection is. This extra area is used to estimate the background that needs to be subtracted to the "foreground" pixels to calculate the intensity.
+Here we can see that in every reflection that was integrated DIALS uses a rectangular "box" that is bigger that the area where the reflection is. This extra area is used to estimate the background that needs to be subtracted to the "foreground" pixels to calculate the intensity.
 
 ## Symmetry analysis
 
