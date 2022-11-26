@@ -1,4 +1,4 @@
-# Processing in Detail (Diamond / CCP4 2022)
+# Processing in Detail (Diamond / CCP4 - 2022)
 
 ## Introduction
 
@@ -539,4 +539,4 @@ If you want to _merge_ your results you should:
  - Now you can save the `merger.mtz` file by clicking the _Download/save mtz file_ button
 
 
-#### Thanks to _Graeme Winter_ for writing the [command line tutorial](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) in which this one is based on.
+#### Thanks to [_Graeme Winter_](https://github.com/graeme-winter) for writing the [command line tutorial](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) in which this one is based on.
