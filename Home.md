@@ -167,7 +167,7 @@ Again click on the _Reciprocal lattice_ tab then click on the _Open reciprocal l
 
 Should show straight lines, provided everything has worked correctly.
 
-### TODO put R L view with strait lines
+![image RL Search BP](./main_images/Screenshot_dui_R_Latt_strait_lines.png)
 
 ## Indexing
 
