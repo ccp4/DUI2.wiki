@@ -80,9 +80,8 @@ You should start by clicking the _Open images_ button
 
 Then navigate to the path `/dls/i03/data/2022/mx33300-1/TestInsulin/ins_11/` and select the file `ins_11_1.nxs` .
 
-### TODO make a new image of file browser locally
 
-![image n  2.1](dui_img_open.png)
+![image n  2.1](./main_images/Screenshot_file_browser.png)
 
 Now when you click the _Run_ button _Dui2_ will launch the `dials.import` command, which reads the metadata from this `nexus` file and write `imported.expt` from this: this `nexus` file is the same as "master" files elsewhere (and indeed we write master files too; they are not included in the Zenodo upload.)
 
@@ -182,10 +181,7 @@ now click on the _Run_ button
 
 The most common parameters to set are the `space_group` and `unit_cell` if these are known in advance. While this does index the data it will also perform some refinement with a static crystal model, and indicate in the output the fraction of reflections which have been indexed - ideally this should be close to 100%:
 
-### TODO put a RED rectangle showing the 60.9%
-
 ![image n  16](./main_images/Screenshot_dui_16.png)
-
 
 If it is significantly less than 100% it is possible you have a second lattice. There is a way to process a sample with more than one lattice. Here is a quick explanation on how to treat, you ___do not need to___ follow it on this tutorial.
 
