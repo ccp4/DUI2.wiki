@@ -182,6 +182,8 @@ now click on the _Run_ button
 
 The most common parameters to set are the `space_group` and `unit_cell` if these are known in advance. While this does index the data it will also perform some refinement with a static crystal model, and indicate in the output the fraction of reflections which have been indexed - ideally this should be close to 100%:
 
+### TODO put a RED rectangle showing the 60.9%
+
 ![image n  16](./main_images/Screenshot_dui_16.png)
 
 
