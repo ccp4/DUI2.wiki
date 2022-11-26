@@ -58,7 +58,7 @@ state of the processing. _Dui2_ runs it automatically for you and shows it in th
 
 ## General workflow
 
-The idea of _Dui2_ is to let you try to process data with _dials_ in several ways and to always let yo go back to any previous point and retry. While you are running connected commands there is a _tree / flow graph_ that grows whenever a _node_ is created. You can navigate to any _node_ by clicking on it. Whenever you click on button with an icon at the bottom of the window you create a new _node_ that represents e new _dials_ command ready to run. You _run_, _clone_ or _stop_ any command with the tree buttons that are between the _tree / flow graph_ and the command parameters. While you are processing your data _Dui2_ should look like similar to this, or with a bigger _tree/flow_
+The idea of _Dui2_ is to let you try to process data with _dials_ in several ways and to always let yo go back to any previous point and retry. While you are running connected commands there is a _tree / flow graph_ that grows whenever a _node_ is created. You can navigate to any _node_ by clicking on it. Whenever you click on button with an icon at the bottom of the window you create a new _node_ that represents e new _dials_ command ready to run. You can _run_, _clone_ or _stop_ any command with the tree buttons that are between the _tree / flow graph_ and the command parameters. While you are processing your data _Dui2_ should look like similar to this, or with a bigger _tree/flow_
 
 ![tree/graph](./main_images/Screenshot_tree_graph.png)
 
@@ -72,7 +72,7 @@ then the terminal will print some messages and eventually will pop a GUI that sh
 
 ## Import
 
-The starting point for any processing with DIALS is to _import_ the data - here the metadata are read and a description of the data to be processed saved to a file named `imported.expt`. This is "human readable" in that the file is JSON format (roughly readable text with brackets around to structure for computers). While you can edit this file if you know what you are doing, usually this is not necessary.
+The starting point for any processing with DIALS is to _import_ the data - here the metadata are read and a description of the data to be processed saved to a file named `imported.expt`. This is "human readable" in that the file is JSON format (roughly readable text with brackets around to structure for computers). While you can edit this file if you know what you are doing, usually this is not necessary and _Dui2_ reads and interprets this file for you.
 
 You should start by clicking the _Open images_ button
 
@@ -80,16 +80,10 @@ You should start by clicking the _Open images_ button
 
 then selecting the file `ins_11_1.nxs` file.
 
-![image n  2](./main_images/Screenshot_dui_2.png)
+### TODO make a new image of file browser
 
-or
 
 ![image n  2.1](dui_img_open.png)
-
-or
-
-![image n  2.2](dui_img_path_in_img_view.png)
-
 
 Now when you click the _Run_ button _Dui2_ will launch the `dials.import` command, which reads the metadata from this `nexus` file and write `imported.expt` from this: this `nexus` file is the same as "master" files elsewhere (and indeed we write master files too; they are not included in the Zenodo upload.)
 
