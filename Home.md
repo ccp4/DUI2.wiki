@@ -489,7 +489,7 @@ to simply export the scaled reflections in MTZ format or
 
 which will output a scaled and merged MTZ file.
 
-### After the next two step is important to remember where are you saving your `.mtz` files, they will be needed for further processing your data.
+### After the next two step is important to remember where are you saving your `.mtz` files, they will be needed for processing your data further.
 
 Let's do both, _export_ and _merge_:
 
@@ -517,7 +517,7 @@ If you want to _merge_ your results you should:
 
 ![image n  40](./main_images/Screenshot_dui_40.png)
 
- - Now you can save the `merger.mtz` file by clicking the _Download/save mtz file_ button
+ - Now you can save the `merged.mtz` file by clicking the _Download/save mtz file_ button
 
 ![image n  41](./main_images/Screenshot_dui_41.png)
 
