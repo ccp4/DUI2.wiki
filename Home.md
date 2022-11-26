@@ -78,7 +78,7 @@ You should start by clicking the _Open images_ button
 
 ![image n  1](./main_images/Screenshot_dui_1.png)
 
-then navigate to the path `/dls/i03/data/2022/mx33300-1/TestInsulin/ins_11/` and select the file `ins_11_1.nxs` file.
+Then navigate to the path `/dls/i03/data/2022/mx33300-1/TestInsulin/ins_11/` and select the file `ins_11_1.nxs` .
 
 ### TODO make a new image of file browser locally
 
@@ -96,7 +96,7 @@ After a successful _import_ step _Dui2_ should show the first image inside the _
 
 ![image n  4](./main_images/Screenshot_dui_4.png)
 
-The image viewer inside _Dui2_ behaves very similar to "Google maps" you can drag the image (press, move, release) to move it, and you can zoom and un-zoom by scrolling(mouse wheel or two fingers move in a touch-pad). You can play with the position and scale of your images. Try to see some diffraction spots like in the following image.
+The image viewer inside _Dui2_ behaves very similar to "Google maps" you can drag the image (press, move, release) to move it, and you can zoom and un-zoom by scrolling (mouse wheel or two fingers move in a touch-pad). You can play with the position and scale of your images. Try to see some diffraction spots like in the following image.
 
 ![image n  5](./main_images/Screenshot_dui_5.png)
 
@@ -130,9 +130,9 @@ In the image viewer, remember that you can drag to move the image and scroll to 
 
 ![image n 10](./main_images/Screenshot_dui_10.png)
 
-
 There is a command line tool in _dials_ for visualisation of the found spots is the reciprocal lattice viewer - which presents a view of the spot positions mapped to reciprocal space.
 
+To open this viewer you should click on the _Reciprocal Lattice_ tab then click the _Open reciprocal lattice viewer_ button
 
 ![image RL find sp](./main_images/Screenshot_dui_R_Latt_find_spot.png)
 
@@ -141,8 +141,6 @@ No matter the sample orientation you should be able to rotate the space to "look
 ![Reciprocal viewer](./main_images/Screenshot_R_Latt_run_spot_find.png)
 
 Have a play with the settings - you can change the beam centre in the viewer to see how nicely aligned spots move out of alignment. Some of the options will only work after you have indexed the data.
-
-### END TODO ...
 
 Sometimes we find that in our experiment the geometry is not accurately recorded, you may find it useful to run `dials.search_beam_position`. This is not a very frequently used command, that's why is in the "_? optional_" command list. Let' run this command now, start by clicking the _optinal_ button then change to the _Log_ tab.
 
@@ -162,16 +160,11 @@ Now click on the _Run_ button to launch the `dials.search_beam_position` command
 
 ![image n  13](./main_images/Screenshot_dui_13.png)
 
-### TODO more reciprocal lattice viewer start ...
-
 to determine an updated position for the beam centre - ideally the shift that this calculates should be small if the beamline is well-calibrated - if it is a couple of mm or more it may be worth discussing this with the beamline staff! Running the reciprocal lattice viewer with the optimised experiment output:
 
 ![image RL Search BP](./main_images/Screenshot_dui_R_Latt_search_BP.png)
 
-should show straight lines, provided everything has worked correctly. Further discussion of the output can be found [here](./find_spots_detail.md).
-
-### TODO more reciprocal lattice viewer end ...
-
+should show straight lines, provided everything has worked correctly. Further discussion of the output can be found [here](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/find_spots_detail.md).
 
 ## Indexing
 
