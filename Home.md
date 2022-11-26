@@ -162,9 +162,13 @@ Now click on the _Run_ button to launch the `dials.search_beam_position` command
 
 to determine an updated position for the beam centre - ideally the shift that this calculates should be small if the beamline is well-calibrated - if it is a couple of mm or more it may be worth discussing this with the beamline staff! Running the reciprocal lattice viewer with the optimised experiment output:
 
+Again click on the _Reciprocal lattice_ tab then click on the _Open reciprocal lattice viewer_ button
+
 ![image RL Search BP](./main_images/Screenshot_dui_R_Latt_search_BP.png)
 
-should show straight lines, provided everything has worked correctly. Further discussion of the output can be found [here](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/find_spots_detail.md).
+Should show straight lines, provided everything has worked correctly.
+
+### TODO put R L view with strait lines
 
 ## Indexing
 
