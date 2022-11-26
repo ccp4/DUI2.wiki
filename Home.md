@@ -447,7 +447,7 @@ After finishing the _symmetry_ step, _Dui2_ should look like this, you may click
 
 During the experiment there are effects which alter the measured intensity of the reflections, not least radiation damage, changes to beam intensity or illuminated volume or absorption within the sample. The purpose of `dials.scale`, like all scaling programs, is to attempt to correct for these effects by using the fact that symmetry related reflections should share a common intensity. By default no attempt is made to merge the reflections - this may be done independently in `dials.merge` - but a table of merging statistics is printed at the end along with resolution recommendations.
 
-In the _scale_ step we are going to try one of the _Advanced_ parameters, what we are going to do will be translated by _Dui2_ to the following command:
+In the _scale_ step we are going to try one of the _Advanced_ parameters(_anomalous_ set to _True_), what we are going to do will be translated by _Dui2_ to the following command:
 
         dials.scale symmetrized.expt symmetrized.refl [anomalous=True]
 
@@ -457,13 +457,13 @@ Which will run with the defaults and allow for:
 - changes in overall intensity
 - modest sample absorption
 
-Let's edit this _anomalous_ step:
+Let's edit this _anomalous_ parameter:
  - Click on the _Advanced_ tab
  - start typing "anomalous" on the _Search_ box, you don't need to finish typing, with "anom" is enough
  - click the _Find next_ button
  - Pull down the menu next to the big green "anomalous" label and select `True`
 
-Now you can run by clicking the _Run_ button.
+Now you can launch `dials.scale` by clicking the _Run_ button.
 
 ![image n  36](./main_images/Screenshot_dui_36.png)
 
@@ -517,10 +517,10 @@ If you want to _merge_ your results you should:
 
 ![image n  40](./main_images/Screenshot_dui_40.png)
 
+ - Now you can save the `merger.mtz` file by clicking the _Download/save mtz file_ button
 
 ![image n  41](./main_images/Screenshot_dui_41.png)
 
- - Now you can save the `merger.mtz` file by clicking the _Download/save mtz file_ button
-
+If you remember well where you saved it. Your `.mtz` file is ready for further processing.
 
 #### Thanks to [_Graeme Winter_](https://github.com/graeme-winter) for writing the [command line tutorial](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) in which this one is based on.
