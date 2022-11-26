@@ -78,10 +78,9 @@ You should start by clicking the _Open images_ button
 
 ![image n  1](./main_images/Screenshot_dui_1.png)
 
-then selecting the file `ins_11_1.nxs` file.
+then navigate to the path `/dls/i03/data/2022/mx33300-1/TestInsulin/ins_11/` and select the file `ins_11_1.nxs` file.
 
-### TODO make a new image of file browser
-
+### TODO make a new image of file browser locally
 
 ![image n  2.1](dui_img_open.png)
 
