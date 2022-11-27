@@ -65,7 +65,7 @@ Now we are going to process an insulin data set without forking to much of the _
 
         dui2
 
-then the terminal will print some messages and will eventually display a GUI that should look like this:
+then the terminal will print some messages and eventually display a GUI that should look like this:
 
 ![init](./main_images/dui2_init.png)
 
