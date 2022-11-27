@@ -8,7 +8,7 @@ DIALS processing may be performed in three possible ways:
 - Running the same tool from a graphical user interface (_Dui2_, this tutorial)
 - Running `xia2`, which makes informed choices for you at each stage.
 
-In this tutorial we will run through each of the steps with _Dui2_, taking a look at the outputs as we go. We will also look at enforcing the correct lattice symmetry. If you feel comfortable typing commands you may follow [this](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) tutorial wish does exactly the same but without the need of a GUI.
+In this tutorial we will run through each of the steps with _Dui2_, taking a look at the outputs as we go. We will also look at enforcing the correct lattice symmetry. If you feel comfortable typing commands you may follow [this command line tutorial](https://github.com/graeme-winter/dials_tutorials/blob/dls-2022/insulin/processing_in_detail.md) wish does almost the same but without the need of a GUI.
 
 
 The aim of this tutorial is to introduce you to the tools, not to teach about data processing; it is assumed you have some idea of the overall process from e.g. associated lectures. I am not making so much of an effort to explain the options as simply "playing" with the graphical tools will give you a chance to learn your way around and also find the settings which work best for you. The "best" settings are very personal, particularly when you are looking at diffraction images.
