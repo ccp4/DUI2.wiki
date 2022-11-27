@@ -435,10 +435,9 @@ In the _scale_ step, we are going to try one of the _Advanced_ parameters(_anoma
         dials.scale symmetrized.expt symmetrized.refl [anomalous=True]
 
 Which will run with the defaults and allow for:
-
-- modest radiation damage
-- changes in overall intensity
-- modest sample absorption
+ - modest radiation damage
+ - changes in overall intensity
+ - modest sample absorption
 
 Let's edit this _anomalous_ parameter:
  - Click on the _Advanced_ tab
@@ -446,9 +445,11 @@ Let's edit this _anomalous_ parameter:
  - click the _Find next_ button
  - Pull down the menu next to the big, green "anomalous" label and select `True`
 
+![image n  36](./main_images/Screenshot_dui_36.png)
+
 Now you can launch `dials.scale` by clicking the _Run_ button.
 
-![image n  36](./main_images/Screenshot_dui_36.png)
+![image n  36 w run](./main_images/Screenshot_dui_36_w_run.png)
 
 The sample absorption parameter will most likely change. If you have a data set recorded from a sample containing a large amount of metal (not common in MX) or recorded at long wavelength (e.g., for sulphur SAD) it may be necessary to adjust the extent to which the absorption correction is constrained with
 
