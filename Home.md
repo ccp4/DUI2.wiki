@@ -61,13 +61,18 @@ The idea of _Dui2_ is to let you try to process data with DIALS in several ways 
 
 ![tree/graph](./main_images/Screenshot_tree_graph.png)
 
-Now we are going to process an insulin data set without forking to much of the _tree / flow graph_. If you are already in the directory created for processing with DIALS and your environment is already, setup you should just type:
+Now we are going to process an insulin data set without forking to much of the _tree / flow graph_. If you are already in the directory created for processing with DIALS and your environment is already setup, you should just type:
 
         dui2
 
 then the terminal will print some messages and eventually pop a GUI that should look like this:
 
 ![init](./main_images/dui2_init.png)
+
+If _Dui2_ *does not pop up* maybe was not loaded during the: `module load ccp4-workshop` , try loading _Dui2_ separately, type:
+
+        module load dui2
+        dui2
 
 ## Import
 
