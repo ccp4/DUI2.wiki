@@ -72,6 +72,9 @@ then the terminal will print some messages and eventually pop a GUI that should 
 If after you type `dui2` the terminal shows you a message like _`bash: dui2: command not found`_ ,instead of popping _Dui2_, maybe it was not loaded during the _`module load ccp4-workshop`_ command execution, try loading _Dui2_ separately, type:
 
         module load dui2
+
+Then again:
+
         dui2
 
 ## Import
