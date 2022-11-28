@@ -61,7 +61,7 @@ The idea of _Dui2_ is to let you try to process data with DIALS in several ways 
 
 ![tree/graph](./main_images/Screenshot_tree_graph.png)
 
-Now we are going to process an insulin data set without forking to much of the _tree / flow graph_. If you are already in the directory created for processing with DIALS and your environment is already setup, you should just type:
+Now we are going to process an insulin data set without forking the _tree / flow graph_ too much. If you are already in the directory created for processing with DIALS and your environment is already setup, you should just type:
 
         dui2
 
