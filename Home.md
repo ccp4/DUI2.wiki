@@ -98,11 +98,11 @@ It is important to note that for well-behaved data (i.e. anything which is well-
 
 ![image n  3](./main_images/Screenshot_dui_3.png)
 
-After a successful _import_, step _Dui2_ should show the first image inside the _Image_ tab. The Default minimum and maximum limits of the palette used to see the image will not be suitable for all possible images, so is better to adjust the limits to our images. A good first approach would be to change the maximum limit from 50 to 20, as shown below.
+After a successful _import_, step _Dui2_ should show the first image inside the _Image_ tab. The Default minimum and maximum limits of the palette used to see the image will not be suitable for all possible images, so it is better to adjust the limits to our images. A good first approach would be to change the maximum limit from 50 to 20, as shown below.
 
 ![image n  4](./main_images/Screenshot_dui_4.png)
 
-The image viewer inside _Dui2_ behaves very similar to "Google maps" as you can drag the image (press, move, release) to move it, and you can zoom and un-zoom by scrolling (mouse wheel or two fingers move on a touch-pad). You can play with the position and scale of your images. Try to see some diffraction spots like in the following image.
+The image viewer inside _Dui2_ behaves very similar to "Google Maps" as you can drag the image (press, move, release) to move it, and you can zoom in and out by scrolling (mouse wheel or two fingers move on a touch-pad). You can play with the position and scale of your images. Try to see some diffraction spots like in the following image.
 
 ![image n  5](./main_images/Screenshot_dui_5.png)
 
