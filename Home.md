@@ -148,7 +148,7 @@ No matter the sample orientation, you should be able to rotate the space to "loo
 
 Have a play with the settings, you can change the beam centre in the viewer to see how nicely aligned spots move out of alignment. Some of the options will only work after you have indexed the data.
 
-Sometimes we find that if the geometry in our experiment is not accurately recorded, you may find it useful to run `dials.search_beam_position`. This is not a very frequently used command, that's why it is in the "_? optional_" command list. Let' run this command now, start by clicking the _optional_ button then change to the _Log_ tab.
+Sometimes we find that if the geometry in our experiment is not accurately recorded. In that case, you may find it useful to run `dials.search_beam_position`. This is not a very frequently used command, that's why it is in the "_? optional_" command list. Let's run this command now, start by clicking the _optional_ button then change to the _Log_ tab.
 
 ![image n  10.1](./main_images/Screenshot_dui_10_click_me.png)
 
