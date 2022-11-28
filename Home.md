@@ -90,7 +90,7 @@ Then navigate to the path `/dls/i03/data/2022/mx33300-1/TestInsulin/ins_11/` and
 
 ![image n  2.1](./main_images/Screenshot_file_browser.png)
 
-Now when you click the _Run_ button, _Dui2_ will launch the `dials.import` command, which reads the metadata from this `nexus` file and writes `imported.expt` from this: this `nexus` file is the same as the "master" files elsewhere (and indeed we write master files too; they are not included in the Zenodo upload.)
+Now when you click the _Run_ button, _Dui2_ will launch the `dials.import` command, which reads the metadata from this `nexus` file and writes `imported.expt` from this.
 
 It is important to note that for well-behaved data (i.e. anything which is well-collected from a well-behaved sample) the steps to follow below will often be identical after importing.
 
