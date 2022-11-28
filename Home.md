@@ -174,7 +174,7 @@ Running the reciprocal lattice viewer with the optimised experiment output shoul
 
 ## Indexing
 
-The next step will be indexing of the found spots with `dials.index`. By default this uses a 3D FFT algorithm to identify periodicity in the reciprocal space mapped spot positions, though there are other algorithms available which it may be better suited to. For narrow data sets, we will use  `dials.index`. You should click on the _index_ button.
+The next step will be indexing of the found spots with `dials.index`. By default this uses a 3D FFT algorithm to identify periodicity in the reciprocal space mapped spot positions, though there are other algorithms available which may be better suited to specific circumstances. For example, for narrow data sets, the 1D FFT algorithm may be better. To run `dials.index`, you should click on the _index_ button.
 
 ![image n  14](./main_images/Screenshot_dui_14.png)
 
