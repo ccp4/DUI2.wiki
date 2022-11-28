@@ -15,7 +15,7 @@ The aim of this tutorial is to introduce you to the tools, not to teach about da
 
 ## DIALS version
 
-This tutorial assumes you are using and have this set up [DIALS version 3.12](https://dials.github.io/installation.html)(i.e. you've run `module load ccp4-workshop`).
+This tutorial assumes you are using and have this set up [DIALS version 3.12](https://dials.github.io/installation.html) (i.e. you've run `module load ccp4-workshop`).
 
 If you type `dials.version` you should see something like:
 
