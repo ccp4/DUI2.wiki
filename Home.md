@@ -69,7 +69,7 @@ then the terminal will print some messages and eventually display a GUI that sho
 
 ![init](./main_images/dui2_init.png)
 
-If after you type `dui2` the terminal prints you a message like _`bash: dui2: command not found`_ instead of showing a GUI, maybe it was not loaded during the execution of _`module load ccp4-workshop`_ , try loading _Dui2_ separately, type:
+If after you type `dui2` the terminal prints you a message like _`bash: dui2: command not found`_ instead of showing a GUI, maybe it was not loaded during the execution of _`module load ccp4-workshop`_. In that case, try loading _Dui2_ separately by typing:
 
         module load dui2
 
