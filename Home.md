@@ -36,7 +36,7 @@ DIALS creates two principal file types:
 
 ## Working from inside a directory(folder)
 
-When _Dui2_ runs, it needs to create some directories and files wherever it was called from, so it might be convenient for us to create a new directory ourselves and enter this new directory before launching _Dui2_. You can achieve this by typing:
+When _Dui2_ runs, it needs to create some directories and files wherever it was called from, so it might be convenient for us to create a new directory ourselves and enter this new directory before launching _Dui2_. On systems from the UNIX family you can achieve this by typing:
 
         mkdir dui_work
         cd dui_work
