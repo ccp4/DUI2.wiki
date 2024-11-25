@@ -15,7 +15,7 @@ The aim of this tutorial is to introduce you to Dials and Dui2, not to teach abo
 
 ## DIALS and Dui2 version
 
-This tutorial assumes you are using and have set up [DIALS version 3.17](https://dials.github.io/installation.html) and [Dui2 version 2023.11.13](https://github.com/ccp4/DUI2) (i.e. you've run `module load dui2`).
+This tutorial assumes you are using and have set up [DIALS version >= 3.19](https://dials.github.io/installation.html) and [Dui2 version 2023.11.13](https://github.com/ccp4/DUI2) (i.e. you've run `module load dui2`).
 
 If you are running this at home with a different version of DIALS or Dui2, details may change but the general flow should be the same.
 
