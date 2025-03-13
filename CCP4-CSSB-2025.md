@@ -143,6 +143,7 @@ DUI does not yet contain its own reciprocal lattice viewer. However it is able t
 The main purpose of the `dials.reciprocal_lattice_viewer` prior to indexing is to look for pathologies that might cause indexing to fail, such as poor diffraction geometry, noisy spots, split spots, ice rings, and so on. In this case the reciprocal space lattice looks very clean, so we would not expect indexing to have any problems. Here is a view with a nicely aligned lattice, suggesting that indexing should not be a problem:
 
 ![The aligned reciprocal lattice points](./images-CCP4-CSSB-2025/Screenshot_R_Lat_view.png "dials.reciprocal_lattice_viewer")
+
 ## Indexing
 
 Click the "index" button to set up a `dials.index` job. By default this will find a $P\ 1$ cell, using the 3D FFT algorithm. This is fine for our purposes, but feel free to experiment with the other settings. If a job goes wrong you can always click back to the `find_spots` node on the history tree and start a new "index" job from that point.
@@ -190,7 +191,7 @@ oP: P222 P2221 P21212 P212121
 
 However, within DUI it is easier to see this table in the next step - reindexing. So click on the "reindex" button, and the input pane now shows the same information as the text table, with a recommended solution highlighted.
 
-![The table of Bravais lattice solutions](./images/rbs-table.png "Reindexing options")
+![The table of Bravais lattice solutions](./images-CCP4-CSSB-2025/Screenshot_Dui2_reindex_table.png "Reindexing options")
 
 The decision of which solution to choose is down to the user, but solutions deemed acceptable are marked with a "Y" in the "Ok" column. In general, we look for the highest symmetry solution with reasonable values for the `Metric fit`, `rmsd` and `min/max cc` columns. Here we will take solution 5, the primitive orthorhombic (`oP`) one. So ensure that row is highlighted and then press "Run".
 
