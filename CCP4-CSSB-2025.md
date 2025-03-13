@@ -103,8 +103,6 @@ Nevertheless, if you want to try it you can mask out the shadow by clicking the 
 
 ![The backstop mask is shown as a translucent red polygon](./images-CCP4-CSSB-2025/Screenshot_Dui2_masking.png "Backstop mask")
 
-Screenshot_Dui2_masking.png
-
 ## Finding spots
 
 Click the "find spots" button to move to the next step. There are various parameters that can be adjusted to control the spot-finding algorithm. For Pilatus data sets like this one the default parameters are usually sensible. So, just click the "Run" button to start the job.
