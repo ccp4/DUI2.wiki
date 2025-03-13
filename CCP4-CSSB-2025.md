@@ -93,6 +93,8 @@ Click on the "Image" tab to view the diffraction images using DUI's viewer. You 
 > [!NOTE]
 > Look at images at various points in the data set - at the beginning, in the middle, and at the end. Does the crystal diffract well throughout? Are there any other features present alongside the diffraction spots?
 
+![The DUI image viewer](./images-CCP4-CSSB-2025/Screenshot_Dui2_image_viewer.png "DUI image viewer")
+
 ## Masking the backstop shadow (optional)
 
 There is a horizontal backstop shadow across the images. We could mask this out if we wanted although in this case the rotation axis orientation is aligned with the backstop shadow (this is not shown in the DUI viewer, but you can see it by running the command `dials.image_viewer imported.expt`). Spots close to the rotation axis are less reliable and will not be integrated anyway (can you figure out why?).
