@@ -142,9 +142,7 @@ DUI does not yet contain its own reciprocal lattice viewer. However it is able t
 
 The main purpose of the `dials.reciprocal_lattice_viewer` prior to indexing is to look for pathologies that might cause indexing to fail, such as poor diffraction geometry, noisy spots, split spots, ice rings, and so on. In this case the reciprocal space lattice looks very clean, so we would not expect indexing to have any problems. Here is a view with a nicely aligned lattice, suggesting that indexing should not be a problem:
 
-![The aligned reciprocal lattice points](./images/rlv.png "dials.reciprocal_lattice_viewer")
-
-
+![The aligned reciprocal lattice points](./images-CCP4-CSSB-2025/Screenshot_R_Lat_view.png "dials.reciprocal_lattice_viewer")
 ## Indexing
 
 Click the "index" button to set up a `dials.index` job. By default this will find a $P\ 1$ cell, using the 3D FFT algorithm. This is fine for our purposes, but feel free to experiment with the other settings. If a job goes wrong you can always click back to the `find_spots` node on the history tree and start a new "index" job from that point.
