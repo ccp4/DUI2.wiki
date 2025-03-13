@@ -101,7 +101,9 @@ There is a horizontal backstop shadow across the images. We could mask this out 
 
 Nevertheless, if you want to try it you can mask out the shadow by clicking the "apply mask" button and then choosing one of the options (I recommend "Polygon") then clicking in the image to define a mask. Be aware that the mask is not actually defined until you click the DIALS "Run" button! After that the masked region will be displayed in translucent red, like this:
 
-![The backstop mask is shown as a translucent red polygon](./images/backstop-mask.png "Backstop mask")
+![The backstop mask is shown as a translucent red polygon](./images-CCP4-CSSB-2025/Screenshot_Dui2_masking.png "Backstop mask")
+
+Screenshot_Dui2_masking.png
 
 ## Finding spots
 
