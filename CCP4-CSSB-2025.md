@@ -191,7 +191,7 @@ oP: P222 P2221 P21212 P212121
 
 However, within DUI it is easier to see this table in the next step - reindexing. So click on the "reindex" button, and the input pane now shows the same information as the text table, with a recommended solution highlighted.
 
-![The table of Bravais lattice solutions](./images-CCP4-CSSB-2025/Screenshot_Dui2_reindex_table.png "Reindexing options")
+![The table of Bravais lattice solutions](./images-CCP4-CSSB-2025/Screenshot_part_of_Dui2_reindex_table.png "Reindexing options")
 
 The decision of which solution to choose is down to the user, but solutions deemed acceptable are marked with a "Y" in the "Ok" column. In general, we look for the highest symmetry solution with reasonable values for the `Metric fit`, `rmsd` and `min/max cc` columns. Here we will take solution 5, the primitive orthorhombic (`oP`) one. So ensure that row is highlighted and then press "Run".
 
