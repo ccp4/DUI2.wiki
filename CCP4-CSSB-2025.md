@@ -61,6 +61,7 @@ For EIGER data there is not one file per image, but usually a few files with the
 
 DUI has not actually done the import yet. To do that you need to click on the "Run" button with the DIALS logo, at the bottom of the window. Once that is completed, in the "Log" tab you should see output that looks like this:
 
+![The DUI window about to import](./images-CCP4-CSSB-2025/Screenshot_Dui2_import.png "DUI import")
 
 ```
 DIALS (2018) Acta Cryst. D74, 85-97. https://doi.org/10.1107/S2059798317017235
