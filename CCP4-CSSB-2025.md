@@ -47,7 +47,7 @@ dui2
 
 Once the program starts you should see something like this:
 
-![The DUI window at start up](./images/dui-start.png "DUI")
+![The DUI window at start up](./images-CCP4-CSSB-2025/Screenshot_Dui2_ini.png "DUI")
 
 ## Importing the images
 
