@@ -216,9 +216,10 @@ RMSDs by experiment:
 
 It useful to look at the way the crystal parameters change during the scan, to make sure there are no unrealistic-looking changes. Click on the "Report" tab and expand the "Analysis of scan-varying crystal model". You should see plots like these:
 
-![The scan-varying crystal unit cell parameters](./images/sv-cell.png "Scan-varying cell")
+![The scan-varying crystal unit cell parameters](./images-CCP4-CSSB-2025/Screenshot_scan_varing_report_1.png "Scan-varying cell")
 
-![The scan-varying crystal orientation parameters](./images/sv-orientation.png "Scan-varying orientation")
+
+![The scan-varying crystal orientation parameters](./images-CCP4-CSSB-2025/Screenshot_scan_varing_report_2.png "Scan-varying orientation")
 
 > [!NOTE]
 > Check that the change in unit cell parameters and orientation angles looks small across the whole scan.
