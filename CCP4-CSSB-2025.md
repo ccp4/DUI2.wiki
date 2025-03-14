@@ -316,7 +316,7 @@ Although `dials.scale` reports the _merging statistics_, the data set has not ac
 
 ## Exporting
 
-In our case we prefer to export the scaled, unmerged data and then perform merging inside CCP4 Cloud, so that we also get the merging statistics recorded there. To export we click on the "export" button instead and click "Run". Once that is finished, click on the button "Download/save hklout file" to save the file to the directory where you started the processing.
+In our case we prefer to export the scaled, unmerged data and then perform merging inside CCP4 Cloud, so that we also get the merging statistics recorded there. To export we click on the "export" button and click "Run". Once that is finished, click on the button "Download/save hklout file" to save the file to the directory where you started the processing.
 
 > [!WARNING]
 > DUI will save the file with the name `scaled` by default. That is, you have to add the extension `.mtz` yourself.
