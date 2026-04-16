@@ -93,7 +93,7 @@ Click on the "Image" tab to view the diffraction images using DUI's viewer. You 
 > [!NOTE]
 > Look at images at various points in the data set - at the beginning, in the middle, and at the end. Does the crystal diffract well throughout? Are there any other features present alongside the diffraction spots?
 
-![The DUI image viewer](./images-CCP4-CSSB-2025/Screenshot_Dui2_image_viewer.png "DUI image viewer")
+![The DUI image viewer](./images-CCP4-CSSB-2025/Screenshot_dui2_after_import_imag_viewer_W_pointer")
 
 ## Masking the backstop shadow (optional)
 
