@@ -55,7 +55,7 @@ The first task in data processing with DIALS is to import the images. The DUI hi
 
 To import the data set, click on the "Open images" button and then navigate to the directory where the images are located. You then need to click on just one of the CBF images, say `ADH4_M7S9_6_0001.cbf`, and then click "Open". DUI will automatically convert that to a template that matches all the images in the data set.
 
-![The DUI window about to import](./images-CCP4-CSSB-2025/Screenshot_dui2_after_import_imag_viewer_W_pointer.png "DUI import")
+![The DUI window about to import](./images-CCP4-CSSB-2025/Screenshot_Dui2_import.png "DUI import")
 
 > [!NOTE]
 For EIGER data there is not one file per image, but usually a few files with the extension `.h5`. In this case, just select the file with the name that ends `_master.h5`, or, (better) if it is present, the file with the extension `.nxs`.
