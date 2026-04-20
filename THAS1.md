@@ -245,7 +245,7 @@ Calculating E.S.D Reflecting Range (mosaicity).
  sigma m: 0.062834 degrees
 ```
 
-The `sigma m` value is the standard deviation of the reflecting range of reflections, which is sometimes (and inaccurately) called "mosacicity". It is good to check that this value is not too high. Here it is significantly less than 0.1°, so the sample seems very well behaved.
+The `sigma m` value is the standard deviation of the reflecting range of reflections, which is sometimes (and inaccurately) called "mosaicity". It is good to check that this value is not too high. Here it is significantly less than 0.1°, so the sample seems very well behaved.
 
 ![log tab just after integration](./images-CCP4-CSSB-2025/Screenshot_Dui2_integrate.png "Integration finished")
 
