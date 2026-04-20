@@ -322,13 +322,25 @@ Although `dials.scale` reports the _merging statistics_, the data set has not ac
 
 ## Exporting
 
-In our case we prefer to export the scaled, unmerged data and then perform merging inside CCP4 Cloud, so that we also get the merging statistics recorded there. To export we click on the "export" button and click "Run". Once that is finished, click on the button "Download/save hklout file" to save the file to the directory where you started the processing.
+In our case we prefer to export the scaled, unmerged data and then perform merging inside CCP4 Cloud, so that we also get the merging statistics recorded there. To export we click on the "export" button and click "Run". Once that is finished, click on the button "Download/save file" to save the file to the directory where you started the processing.
+
+We also have the option to upload the exported MTZ directly to CCP4 Cloud. To do that we need some information from Cloud though. Go to your Cloud account and take note of the current project ID. Then, click on the hamburger menu icon in the top left corner, and select "My Account"
+
+<img width="321" height="174" alt="image" src="https://github.com/user-attachments/assets/2d91005f-a4ec-4946-9f8f-083e963dbf9c" />
+
+From the page that opens, take note of your login name and copy the "CloudRun Id" value.
+
+Now, back in DUI, press the "Upload to CCP4-cloud" button. Fill in the required fields in the pop up window (the actual value provided for "Project name" does not matter if you are uploading to an already existing project specified by ID, but it cannot be left blank):
+
+<img width="735" height="291" alt="image" src="https://github.com/user-attachments/assets/2e84c4ab-4d2a-4ba6-9634-b3d4dda6f932" />
+
+When this finishes uploading, it will create a new `cloudrun` node which runs the file import task on the MTZ
 
 ## Comparing results with xia2
 
 Hopefully by now the xia2 job you started on CCP4 Cloud will have finished. Following that job, run a "Merging and Scaling with Aimless" job, where under "Basic Options" select "no scaling only merge". Leave everything else as default and run.
 
-Now import your `scaled.mtz` from DIALS processing, and also follow that with a "no scaling only merge" Aimless job.
+Now either import your `scaled.mtz` from DIALS processing or continue from the `cloudrun` upload, and also follow that with a "no scaling only merge" Aimless job.
 
 Once both jobs have finished you can open both results windows to compare results side-by-side. Navigate to the "Scaling and merging" section in each case to compare merging statistics from Aimless.
 
