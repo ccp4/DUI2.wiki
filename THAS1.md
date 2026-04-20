@@ -2,7 +2,7 @@
 
 ## Data
 
-To process the data locally using DIALS you will need a copy of the dataset on your computer. If you do not have it already you can download it from [Zenodo](https://zenodo.org/records/14541394/files/zinc_K_edge_data_images_1-800.tar?download=1).
+To process the data locally using DIALS via DUI2 you will need a copy of the dataset on your computer. If you do not have it already you can download it from [Zenodo](https://zenodo.org/records/14541394/files/zinc_K_edge_data_images_1-800.tar?download=1). At the CCP4 Central European Workshop 2026 the images are [here](https://cloud3.mrc-lmb.cam.ac.uk/index.php/s/jcpgSaQ9y4FkwMH) and a text file with additional metadata is [here](https://cloud3.mrc-lmb.cam.ac.uk/index.php/s/pNkfnSMSSCmELcj).
 
 ## Summary
 
