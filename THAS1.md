@@ -334,7 +334,7 @@ Now, back in DUI, press the "Upload to CCP4-cloud" button. Fill in the required 
 
 <img width="735" height="291" alt="image" src="https://github.com/user-attachments/assets/2e84c4ab-4d2a-4ba6-9634-b3d4dda6f932" />
 
-When this finishes uploading, it will create a new `cloudrun` node which runs the file import task on the MTZ
+When this finishes uploading, it will create a new `cloudrun` node which runs the file import task on the MTZ.
 
 ## Comparing results with xia2
 
