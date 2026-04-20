@@ -25,7 +25,13 @@ There's no need to set any advanced options, just select "Run". Make sure the jo
 
 ## Setting up processing with DUI
 
-Now we will process the images with DIALS via DUI. While it is possible to start DUI from either ccp4i2 or CCP4 Cloud, _this is not recommended!_ The problem is that when DUI is started from one of the CCP4 GUIs, it is not easy to restart DUI from where you left off if the program exists. If DUI is started from a terminal with the CCP4 environment sourced, then it can manage its own history and pick up from a previously unfinished job.
+Now we will process the images with DIALS via DUI. While it is possible to start DUI _locally_ from CCP4 Cloud (if started by the "CCP4Cloud Local" option), _this is not recommended!_ The problem is that when DUI is started from Cloud, it is not easy to restart DUI from where you left off if the program exits. In CCP4i2 this feature is available with the "continue from a previous DUI session" option. Alternatively, starting DUI from a command line terminal with the CCP4 environment sourced, also allows it can manage its own history and pick up from a previously unfinished job.
+
+### Option 1: starting DUI from ccpi42
+
+Start the ccp4i2 program and set up a new project. From the "Task menu" open the "Integrate X-ray images" folder and select final option, called "Integrate Images with DIALS". Click on "Run" to start the job. If you exit the job early or want to continue this job later for any reason, you can start a new job and select the appropriate task number that you wish to continue from before pressing the "Run" button.
+
+### Option 2: starting DUI from the command line
 
 Opening a command line (terminal) window with the CCP4 environment sourced differs by operating system. Please ask for help if you are unsure how to do this. Once it is done, first change to a directory where you want to do the processing (we recommend processing in a different directory from the images themselves), then start `dui2`. For example, using BASH on Linux or Mac:
 
