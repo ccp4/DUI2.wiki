@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This tutorial follows the same steps as the command line tutorial [processing_in_detail_betalactamase]("https://dials.github.io/dials-2.2/documentation/tutorials/processing_in_detail_betalactamase_dui.html") , but here processing will be driven graphically through the DIALS User Interface, `Dui2`.
+This tutorial follows the same steps as the command line tutorial [processing_in_detail_betalactamase]("https://github.com/dials/dials/blob/main/doc/sphinx/documentation/tutorials/processing_in_detail_betalactamase.rst") , but here processing will be driven graphically through the DIALS User Interface, `Dui2`.
 
 ## Tutorial data
 
