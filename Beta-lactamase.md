@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This tutorial follows the same steps as the command line tutorial [this command line tutorial](https://github.com/graeme-winter/dials_tutorials/blob/ccp4-workshop-2023/ccp4-workshop-2023/processing_in_detail.md) , but here processing will be driven graphically through the DIALS User Interface, `Dui2`.
+This tutorial follows the same steps as the command line tutorial [this command line tutorial](https://dials.github.io/documentation/tutorials/processing_in_detail_betalactamase.html) , but here processing will be driven graphically through the DIALS User Interface, `Dui2`.
 
 ## Tutorial data
 
