@@ -15,8 +15,6 @@ The data is otherwise available for download from [here](https://doi.org/10.5281
 
 ## Import
 
-The data is otherwise available for download from [here](https://doi.org/10.5281/zenodo.1014387). We'll only be using the first run of data in this tutorial,
-
 When DUI starts up you will initially be presented by a window like the
 following.
 
