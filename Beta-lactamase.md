@@ -8,4 +8,5 @@ This tutorial follows the same steps as the command line tutorial [this command 
 
 The following example uses a Beta-lactamase dataset collected using beamline I04 at Diamond Light Source, and reprocessed especially for these tutorials.
 
-
+> [Hint:]
+> If you are physically at Diamond on the CCP4 Workshop, then this data is already available in your training data area. After typing `module load ccp4-workshop` you'll be moved to a working folder, with the data already located in the `tutorial-data/summed` sub directory.
