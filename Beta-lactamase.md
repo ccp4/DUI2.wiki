@@ -13,3 +13,9 @@ The following example uses a Beta-lactamase dataset collected using beamline I04
 
 
 The data is otherwise available for download from [here](https://doi.org/10.5281/zenodo.1014387). We'll only be using the first run of data in this tutorial,
+
+
+![Dui2 when just launched](./Images_Beta_lactamase/Screenshot_dui2_empty.png)
+
+
+DUI2.wiki/Images_Beta_lactamase/
