@@ -113,7 +113,11 @@ In this case, we can see that the refinement has clearly resolved whatever syste
 
 ![Reciprocal lattice viewer  after indexing](./Images_Beta_lactamase/Screenshot_R_Lat_view_after_index.png)
 
-YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+## Bravais Lattice Refinement
+
+Since we didn’t know the Bravais lattice before indexing, we can now determine likely candidates - by taking the results of the P1 autoindexing, and running refinement with all of the possible Bravais settings applied. You can then choose your preferred solution. This step is accessed by the “Lattice” button on the left of the DUI window. As before, run this without altering any of the defaults, as they are suitable for the majority of data sets.
+
+Once the job has run, a window will pop up containing scoring data and the unit cell for each Bravais setting.
 
 ![Re-index step after refine Bravais settings](./Images_Beta_lactamase/Screenshot_reindex.png)
 
