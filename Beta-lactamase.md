@@ -152,7 +152,8 @@ The log output shows a decrease in each dimension, but especially in Y.
       |      7 |  95415 | 0.040458 | 0.039497 |    0.10214 |
       +--------+--------+----------+----------+------------+
 
-      The final RMSDs are less than a quarter of a pixel in both X and Y, and just under a fifth of a pixel in φ. This is about as good as we can expect from a high quality Pilatus data set such as this.
+
+The final RMSDs are less than a quarter of a pixel in both X and Y, and just under a fifth of a pixel in φ. This is about as good as we can expect from a high quality Pilatus data set such as this.
 
 In the “Report View” we can now see plots of how the cell and orientation changes during the scan. The smoothness of these plots is guaranteed by the smoother model used by dials.refine. However, we are satisfied that this model is sufficient to match real changes present in the dataset because of the very low overall RMSDs.
 
