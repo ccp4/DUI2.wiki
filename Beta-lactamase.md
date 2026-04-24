@@ -121,5 +121,39 @@ Once the job has run, a window will pop up containing scoring data and the unit 
 
 ![Re-index step after refine Bravais settings](./Images_Beta_lactamase/Screenshot_reindex.png)
 
-ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+The scores for each setting include max δ (a metric fit measured in degrees), RMSDs (in mm), and the best and worse correlation coefficients for data related by symmetry elements (the symmetry elements implied by the lowest symmetry space group from the Bravais setting). This uses the raw spot intensity measurement from the spot-finding procedure (uncorrected and unscaled) but provides a very useful check to see if the data does appear to adhere to the proposed symmetry operators.
+
+DIALS uses an heuristic to determine which solutions are acceptable or not, indicated on this window by either a green highlighted “Y” or a red highlighted “N”. In addition, the single “best” solution (the highest symmetry of the acceptable results) is pre-selected (highlighted in blue). To pick this solution, simply click “OK” while the chosen solution is highlighted. This will automatically apply the symmetry constraints and will reindex the reflections ready for further refinement.
+
+## Refinement
+
+The model is already refined during indexing, but we can also add explicit refinement steps here. This is beneficial because it will use all reflections in refinement rather than a subset, uses a more sophisticated outlier rejection algorithm and will later allow us to fit a scan-varying model of the crystal.
+
+We start by refining a static model including the monoclinic constraints from our chosen reindexed solution. For this we leave “Scan Varying Refinement” as “False”. There are various choices of outlier rejection algorithm allowed by refinement. The default selection of “auto” will choose the “mcd” algorithm for a rotation scan like this, which performs outlier rejection on the X, Y and φ residuals simultaneously, taking into account the multivariate nature of the data. This is appropriate for the ‘polishing up’ stage of refinement, whereas before during indexing the rougher, but less computationally expensive “tukey” option was used instead.
+
+As before, click “Run” to start the job. The “Log Text” is familiar from the indexing stage. We see that all strong reflections were used in refinement, providing a small reduction in RMSDs. However, the refined model is still static over the whole dataset. We would like to do an additional refinement job at this point, to fit a more sophisticated model for the crystal, allowing small misset rotations to occur over the course of the scan. There are usually even small changes to the cell dimensions (typically resulting in a net increase in cell volume) caused by exposure to radiation during data collection. To account for both of these effects we can extend our parameterisation to obtain a smoothed scan-varying model for both the crystal orientation and unit cell.
+
+This means running a further refinement job starting from the output of the previous job. To do that, note that the current “refine” node is a completed job and the parameters we entered are now greyed-out and cannot be edited. To do a second refinement starting from this point we simply click on the “refine” button again, opening a new green node in the history tree. Here we can select “Scan Varying Refinement” as “True” and click “Run” again to start the job.
+
+The log output shows a decrease in each dimension, but especially in Y.
+
+
+      +--------+--------+----------+----------+------------+
+      |   Step |   Nref |   RMSD_X |   RMSD_Y |   RMSD_Phi |
+      |        |        |     (mm) |     (mm) |      (deg) |
+      |--------+--------+----------+----------+------------|
+      |      0 |  95415 | 0.045994 | 0.047882 |    0.1047  |
+      |      1 |  95415 | 0.043137 | 0.040683 |    0.10342 |
+      |      2 |  95415 | 0.041146 | 0.039717 |    0.1028  |
+      |      3 |  95415 | 0.040602 | 0.039511 |    0.10247 |
+      |      4 |  95415 | 0.040487 | 0.039501 |    0.10226 |
+      |      5 |  95415 | 0.040464 | 0.039497 |    0.10216 |
+      |      6 |  95415 | 0.040459 | 0.039496 |    0.10214 |
+      |      7 |  95415 | 0.040458 | 0.039497 |    0.10214 |
+      +--------+--------+----------+----------+------------+
+
+      The final RMSDs are less than a quarter of a pixel in both X and Y, and just under a fifth of a pixel in φ. This is about as good as we can expect from a high quality Pilatus data set such as this.
+
+In the “Report View” we can now see plots of how the cell and orientation changes during the scan. The smoothness of these plots is guaranteed by the smoother model used by dials.refine. However, we are satisfied that this model is sufficient to match real changes present in the dataset because of the very low overall RMSDs.
+
 
