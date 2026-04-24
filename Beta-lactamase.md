@@ -77,18 +77,18 @@ What then follows are ‘macro-cycles’ of refinement where the experimental mo
 We see that the first macrocycle of refinement makes a big improvement in the positional RMSDs:
 
 
-`+--------+--------+----------+----------+------------+`
-`|   Step |   Nref |   RMSD_X |   RMSD_Y |   RMSD_Phi |`
-`|        |        |     (mm) |     (mm) |      (deg) |`
-`|--------+--------+----------+----------+------------|`
-`|      0 |  36000 | 0.56197  | 0.55131  |    0.13413 |`
-`|      1 |  36000 | 0.24338  | 0.26503  |    0.15575 |`
-`|      2 |  36000 | 0.10648  | 0.13198  |    0.13476 |`
-`|      3 |  36000 | 0.055785 | 0.059567 |    0.10888 |`
-`|      4 |  36000 | 0.051066 | 0.052336 |    0.10514 |`
-`|      5 |  36000 | 0.050906 | 0.052372 |    0.10505 |`
-`|      6 |  36000 | 0.050901 | 0.052378 |    0.10505 |`
-`+--------+--------+----------+----------+------------+`
+      +--------+--------+----------+----------+------------+
+      |   Step |   Nref |   RMSD_X |   RMSD_Y |   RMSD_Phi |
+      |        |        |     (mm) |     (mm) |      (deg) |
+      |--------+--------+----------+----------+------------|
+      |      0 |  36000 | 0.56197  | 0.55131  |    0.13413 |
+      |      1 |  36000 | 0.24338  | 0.26503  |    0.15575 |
+      |      2 |  36000 | 0.10648  | 0.13198  |    0.13476 |
+      |      3 |  36000 | 0.055785 | 0.059567 |    0.10888 |
+      |      4 |  36000 | 0.051066 | 0.052336 |    0.10514 |
+      |      5 |  36000 | 0.050906 | 0.052372 |    0.10505 |
+      |      6 |  36000 | 0.050901 | 0.052378 |    0.10505 |
+      +--------+--------+----------+----------+------------+
 
 
 Second and subsequent macrocycles are refined using the same number of reflections, but after extending to higher resolution. The RMSDs at the start of each cycle start off worse than at the end of the previous cycle, because the best fit model for lower resolution data is being applied to higher resolution reflections. As long as each macrocyle shows a reduction in RMSDs then refinement is doing its job of extending the applicability of the model out to a new resolution limit, until eventually the highest resolution strong spots have been included. The final macrocycle includes data out to 1.30 Å and produces a final model with RMSDs of 0.050 mm in X, 0.049 mm in Y and 0.104° in φ, corresponding to 0.29 pixels in X, 0.28 pixels in Y and 0.21 image widths in φ.
@@ -96,11 +96,11 @@ Second and subsequent macrocycles are refined using the same number of reflectio
 Despite the high quality of this data, we notice from the log that at each macrocycle there were some outliers identified and removed from refinement as resolution increases. Large outliers can dominate refinement using a least squares target, so it is important to be able to remove these. More about this is discussed below in [Refinement](https://dials.github.io/dials-2.2/documentation/tutorials/processing_in_detail_betalactamase.html#detailbetal-sec-refinement). It’s also worth checking the total number of reflections that were unable to be assigned an index:
 
 
-`+------------+-------------+---------------+-------------+`
-`|   Imageset |   # indexed |   # unindexed | % indexed   |`
-`|------------+-------------+---------------+-------------|`
-`|          0 |      107264 |           733 | 99.3%       |`
-`+------------+-------------+---------------+-------------+`
+      +------------+-------------+---------------+-------------+
+      |   Imageset |   # indexed |   # unindexed | % indexed   |
+      |------------+-------------+---------------+-------------|
+      |          0 |      107264 |           733 | 99.3%       |
+      +------------+-------------+---------------+-------------+
 
 
 because this can be an indication of poor data quality or a sign that more care needs to be taken in selecting the indexing parameters.
