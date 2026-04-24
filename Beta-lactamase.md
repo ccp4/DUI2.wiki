@@ -27,3 +27,15 @@ At this stage you can resize various parts of the interface until you are comfor
 What happens then is that that the metadata are read for all the images in the dataset. If these are consistent, then the dataset is imported and initial models for the “Beam”, “Scan” and “Detector” are created. The images are now also displayed within the _“Image”_ tab. You can adjust the contrast and colour scheme by controls under the _“Display info ...”_ pull-down.
 
 ![Dui2 Import page](./Images_Beta_lactamase/Screenshot_image_contrast.png)
+
+## Find Spots
+
+The first “real” task in any processing using DIALS is the spot finding. To run this job, click on the _“find spots”_ button at the upper-left of the window. When you do this you will see a new node will be created in the _“History Tree”_. This node is currently green, which indicates that it has not been run yet. By contrast, the _"Import"_ step is blue, which means this has been run. In general, it is always possible to navigate between each step of processing by clicking on the relevant position in the history. Advanced users will find this gives a great deal of control, allowing them to keep track of complex history, including parallel branches.
+
+Spot-finding, like most of the other processing steps in Dui2, presents user parameters at two levels of detail. The _“Simple”_ tab contains the basic parameters that are the most commonly changed. The _“Advanced”_ tab contains all of those again, plus other parameters that may be required for expert use with challenging data sets. In many cases, however, the default settings are fine.
+
+Note that spot-finding is done on every image in the dataset. This means the job can take some time, but by default it will be run in parallel using multiple processors. To proceed, press the _“Run”_ button below the input parameters.
+
+Once the job is finished, the image viewer will display small blue boxes around the pixels that have been marked as strong. It is also useful to click on the _“Report”_ tab and scroll down to the “Analysis of strong reflections”. This shows a graph of the number of strong spots found per image. In this case there is a pretty steady rate of around 150 spots found on each image. If instead we had seen the number of strong spots drop off over the dataset, or otherwise show large variability we would start to worry about issues such as radiation damage or a poorly-centred crystal.
+
+
