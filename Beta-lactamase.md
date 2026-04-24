@@ -25,3 +25,5 @@ At this stage you can resize various parts of the interface until you are comfor
 ![Dui2 Import page](./Images_Beta_lactamase/Screenshot_dui2_import.png)
 
 What happens then is that that the metadata are read for all the images in the dataset. If these are consistent, then the dataset is imported and initial models for the “Beam”, “Scan” and “Detector” are created. The images are now also displayed within the _“Image”_ tab. You can adjust the contrast and colour scheme by controls under the _“Display info ...”_ pull-down.
+
+![Dui2 Import page](./Images_Beta_lactamase/Screenshot_image_contrast.png)
