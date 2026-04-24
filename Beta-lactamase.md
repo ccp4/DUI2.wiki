@@ -62,6 +62,12 @@ In this case, keep the method set to the default _"fft3d"_ and click _“Run”_
 
 Now let’s click through the rest of the tabs of output. First, on the _“Image”_ tab you will now see that indexed strong spots are assigned Miller indices. By default only the nearest one to the mouse cursor is shown, but this can be changed under the _“Display”_ settings. If you also click on the _“Predictions”_ checkbox, under _“Reflection Type”_ you will in addition see centroid positions and Miller indices for all predicted reflections, not just the strong spots.
 
+![Image viewer after indexing](./Images_Beta_lactamase/Screenshot_imave_viewer_indexed.png)
 
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+![Reciprocal lattice viewer  after indexing](./Images_Beta_lactamase/Screenshot_R_Lat_view_after_index.png)
+
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
 
 
