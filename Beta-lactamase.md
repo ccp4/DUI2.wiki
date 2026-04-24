@@ -1,4 +1,4 @@
-# Processing in Detail with DUI
+# Processing in Detail with Dui2
 
 ## Introduction
 
@@ -19,3 +19,5 @@ When DUI starts up you will initially be presented by a window like the
 following.
 
 ![Dui2 when just launched](./Images_Beta_lactamase/Screenshot_dui2_empty.png)
+
+At this stage you can resize various parts of the interface until you are comfortable with the layout, but you can’t do much else until the dataset is imported by DIALS. To do this, click on the _"Select file(s)"_ button, navigate to the location of the images and select any one of them. Dui2 will automatically determine the filename template and will show that with a wildcard in the text box. If there are problems with this template it is possible to edit this before importing the images. Otherwise, just click the _“Run”_ button to proceed.
