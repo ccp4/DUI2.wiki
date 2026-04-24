@@ -40,3 +40,17 @@ Once the job is finished, the image viewer will display small blue boxes around 
 
 ![Report with results from spot finding](./Images_Beta_lactamase/Screenshot_report_strong_spots.png)
 
+AAAAAAAAAAAAA
+
+![Reciprocal lattice viewer after spot finding](./Images_Beta_lactamase/re_used_Reciprocal_lattice_strong.png)
+
+BBBBBBBBBBBBBBBBBB
+
+![Report with results after indexing](./Images_Beta_lactamase/Screenshot_report_after_index.png)
+
+CCCCCCCCCCCCCCCCCC
+
+
+
+
+
