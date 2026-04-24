@@ -70,4 +70,7 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
 
+![Re-index step after refine Bravais settings](./Images_Beta_lactamase/Screenshot_reindex.png)
+
+ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
 
