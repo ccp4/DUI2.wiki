@@ -64,7 +64,52 @@ Now let’s click through the rest of the tabs of output. First, on the _“Imag
 
 ![Image viewer after indexing](./Images_Beta_lactamase/Screenshot_imave_viewer_indexed.png)
 
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+Moving to the _“Log”_ tab, it is worth reading through the output to understand what the indexing program has done. Inspecting the beginning of the log shows that the indexing step is done at a resolution lower than the full dataset; 1.84 Å:
+
+`Found max_cell: 94.4 Angstrom`
+`Setting d_min: 1.84`
+`FFT gridding: (256,256,256)`
+
+The resolution limit of data that can be used in indexing is determined by the size of the 3D FFT grid, and the likely maximum cell dimension. Here we used the default 256³ grid points. These are used to make an initial estimate for the unit cell parameters.
+
+What then follows are ‘macro-cycles’ of refinement where the experimental model is first tuned to get the best possible fit from the data, and then the resolution limit is reduced to cover more data than the previous cycle. 16 parameters of the diffraction geometry are tuned: 6 for the detector, one for beam angle, 3 crystal orientation angles and the 6 triclinic cell parameters. At each stage only 36000 reflections are used in the refinement job. In order to save time, a subset of the input reflections are used - by default using 100 reflections for every degree of the 360° scan.
+
+We see that the first macrocycle of refinement makes a big improvement in the positional RMSDs:
+
+
+`+--------+--------+----------+----------+------------+`
+`|   Step |   Nref |   RMSD_X |   RMSD_Y |   RMSD_Phi |`
+`|        |        |     (mm) |     (mm) |      (deg) |`
+`|--------+--------+----------+----------+------------|`
+`|      0 |  36000 | 0.56197  | 0.55131  |    0.13413 |`
+`|      1 |  36000 | 0.24338  | 0.26503  |    0.15575 |`
+`|      2 |  36000 | 0.10648  | 0.13198  |    0.13476 |`
+`|      3 |  36000 | 0.055785 | 0.059567 |    0.10888 |`
+`|      4 |  36000 | 0.051066 | 0.052336 |    0.10514 |`
+`|      5 |  36000 | 0.050906 | 0.052372 |    0.10505 |`
+`|      6 |  36000 | 0.050901 | 0.052378 |    0.10505 |`
+`+--------+--------+----------+----------+------------+`
+
+
+Second and subsequent macrocycles are refined using the same number of reflections, but after extending to higher resolution. The RMSDs at the start of each cycle start off worse than at the end of the previous cycle, because the best fit model for lower resolution data is being applied to higher resolution reflections. As long as each macrocyle shows a reduction in RMSDs then refinement is doing its job of extending the applicability of the model out to a new resolution limit, until eventually the highest resolution strong spots have been included. The final macrocycle includes data out to 1.30 Å and produces a final model with RMSDs of 0.050 mm in X, 0.049 mm in Y and 0.104° in φ, corresponding to 0.29 pixels in X, 0.28 pixels in Y and 0.21 image widths in φ.
+
+Despite the high quality of this data, we notice from the log that at each macrocycle there were some outliers identified and removed from refinement as resolution increases. Large outliers can dominate refinement using a least squares target, so it is important to be able to remove these. More about this is discussed below in [Refinement](https://dials.github.io/dials-2.2/documentation/tutorials/processing_in_detail_betalactamase.html#detailbetal-sec-refinement). It’s also worth checking the total number of reflections that were unable to be assigned an index:
+
+
+`+------------+-------------+---------------+-------------+`
+`|   Imageset |   # indexed |   # unindexed | % indexed   |`
+`|------------+-------------+---------------+-------------|`
+`|          0 |      107264 |           733 | 99.3%       |`
+`+------------+-------------+---------------+-------------+`
+
+
+because this can be an indication of poor data quality or a sign that more care needs to be taken in selecting the indexing parameters.
+
+Now the “Report View” contains more information than just after spot-finding. The “Spot count per image” plot also contains information about the number of indexed spots. In addition there are heat maps giving information about the positions of indexed and unindexed spots. Here we see that most of the unindexed spots are found in the region around the rotation axis. The “Analysis of reflection centroids” plots provide lots of detail regarding how well the predicted spot positions match the observed positions, both in image space and as a function of the position within the rotation scan.
+
+After indexing it can be useful to inspect the reciprocal lattice again under the “External Tools”. Now indexed/unindexed spots are differentiated by colour, and it is possible to see which spots were marked by [dials.refine](https://dials.github.io/dials-2.2/documentation/programs/dials_refine.html) as outliers. If you have a dataset with multiple lattices present, it may be possible to spot them in the unindexed reflections.
+
+In this case, we can see that the refinement has clearly resolved whatever systematic error was causing distortions in the reciprocal space view, and the determined reciprocal unit cell fits the data well:
 
 ![Reciprocal lattice viewer  after indexing](./Images_Beta_lactamase/Screenshot_R_Lat_view_after_index.png)
 
