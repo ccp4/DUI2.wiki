@@ -52,15 +52,15 @@ The second external viewer, the dials.reciprocal_lattice_viewer, displays the st
 
 Although the reciprocal spacing is visible, in this data, there are clearly some systematic distortions. These will be solved during indexing.
 
-Indexing
-The next step will be indexing of the strong spots. Click on the “Index” button to move on to this step, and form a new node in the history tree. Here we see that the simple parameters allows to select between different “Indexing Methods”, the default of which is the 3D FFT algorithm. The other options include the 1D FFT (DPS) algorithm and a special version of the 3D FFT called real_space_grid_search, which is particularly useful for narrow wedges containing multiple lattices, but requires a known cell and space group to be set under the “Advanced” parameters. If we do know the cell and space group, these can also be set as hints for any of the other indexing algorithms. This can help in difficult cases and will be used to constrain the lattice during refinement. Otherwise indexing and refinement will be carried out in the primitive lattice using space group P 1
-.
+## Indexing
 
-In this case, keep the method set to the default fft3d and click “Run” to start the indexing job. Once the job has finished running, you can see in the “Experiment” tab that the experimental models have now been completed with a “Crystal” model.
+The next step will be indexing of the strong spots. Click on the _“Index”_ button to move on to this step, and form a new node in the history tree. Here we see that the simple parameters allows to select between different _“Indexing Methods”_, the default of which is the 3D FFT algorithm. The other options include the 1D FFT (DPS) algorithm and a special version of the 3D FFT called real_space_grid_search, which is particularly useful for narrow wedges containing multiple lattices, but requires a known cell and space group to be set under the _“Advanced”_ parameters. If we do know the cell and space group, these can also be set as hints for any of the other indexing algorithms. This can help in difficult cases and will be used to constrain the lattice during refinement. Otherwise indexing and refinement will be carried out in the primitive lattice using space group "P 1" .
+
+In this case, keep the method set to the default _"fft3d"_ and click _“Run”_ to start the indexing job. Once the job has finished running, you can see in the “Report” tab if you expand the _"Experimental geometry"_ field, that the experimental models have now been completed with a “Crystal” model.
 
 ![Report with results after indexing](./Images_Beta_lactamase/Screenshot_report_after_index.png)
 
-Now let’s click through the tabs of output. First, on the “Image” tab you will now see that indexed strong spots are assigned Miller indices. By default only the nearest one to the mouse cursor is shown, but this can be changed under the “Display” settings. If you also click on the “Predictions” checkbox, under “Reflection Type” you will in addition see centroid positions and Miller indices for all predicted reflections, not just the strong spots.
+Now let’s click through the rest of the tabs of output. First, on the _“Image”_ tab you will now see that indexed strong spots are assigned Miller indices. By default only the nearest one to the mouse cursor is shown, but this can be changed under the _“Display”_ settings. If you also click on the _“Predictions”_ checkbox, under _“Reflection Type”_ you will in addition see centroid positions and Miller indices for all predicted reflections, not just the strong spots.
 
 
 
