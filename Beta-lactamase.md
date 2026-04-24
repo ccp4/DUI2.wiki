@@ -40,16 +40,27 @@ Once the job is finished, the image viewer will display small blue boxes around 
 
 ![Report with results from spot finding](./Images_Beta_lactamase/Screenshot_report_strong_spots.png)
 
-AAAAAAAAAAAAA
+The cyan button at the bottom left of the graph opens a help window with a description of how the appearance of this plot may be affected by various data collection issues. In the “Log Text” window you can see the text output from the [dials.find_spots](https://dials.github.io/documentation/programs/dials_find_spots.html) program, which also includes an ASCII-art version of this plot.
+
+The default parameters for spot finding usually do a good job for Pilatus images, such as these. However they may not be optimal for data from other detector types, such as CCDs or image plates. If you have a case where spot-finding has gone badly, it may be helpful to debug using the [dials.image_viewer](https://dials.github.io/documentation/programs/dials_image_viewer.html) and dials.reciprocal_lattice_viewer, which can be launched via buttons shown on the “Tools” tab.
+
+In particular, the effect of changing the spot-finding parameters can be explored interactively with the [dials.image_viewer](https://dials.github.io/documentation/programs/dials_image_viewer.html). The image mode buttons at the bottom of the “Settings” window allow a preview of how the parameters affect the spot finding algorithm. The final image, (“threshold”) is the one on which spots were found, so ensuring this produces peaks at real diffraction spot positions will give the best chance of success.
+
+The second external viewer, the dials.reciprocal_lattice_viewer, displays the strong spots in 3D, after mapping them from their detector positions to reciprocal space. In a favourable case you should be able to see the crystal’s reciprocal lattice by eye in the strong spot positions. Some practice may be needed in rotating the lattice to an orientation that shows off the periodicity in reciprocal lattice positions.
 
 ![Reciprocal lattice viewer after spot finding](./Images_Beta_lactamase/re_used_Reciprocal_lattice_strong.png)
 
-BBBBBBBBBBBBBBBBBB
+Although the reciprocal spacing is visible, in this data, there are clearly some systematic distortions. These will be solved during indexing.
+
+Indexing
+The next step will be indexing of the strong spots. Click on the “Index” button to move on to this step, and form a new node in the history tree. Here we see that the simple parameters allows to select between different “Indexing Methods”, the default of which is the 3D FFT algorithm. The other options include the 1D FFT (DPS) algorithm and a special version of the 3D FFT called real_space_grid_search, which is particularly useful for narrow wedges containing multiple lattices, but requires a known cell and space group to be set under the “Advanced” parameters. If we do know the cell and space group, these can also be set as hints for any of the other indexing algorithms. This can help in difficult cases and will be used to constrain the lattice during refinement. Otherwise indexing and refinement will be carried out in the primitive lattice using space group P 1
+.
+
+In this case, keep the method set to the default fft3d and click “Run” to start the indexing job. Once the job has finished running, you can see in the “Experiment” tab that the experimental models have now been completed with a “Crystal” model.
 
 ![Report with results after indexing](./Images_Beta_lactamase/Screenshot_report_after_index.png)
 
-CCCCCCCCCCCCCCCCCC
-
+Now let’s click through the tabs of output. First, on the “Image” tab you will now see that indexed strong spots are assigned Miller indices. By default only the nearest one to the mouse cursor is shown, but this can be changed under the “Display” settings. If you also click on the “Predictions” checkbox, under “Reflection Type” you will in addition see centroid positions and Miller indices for all predicted reflections, not just the strong spots.
 
 
 
