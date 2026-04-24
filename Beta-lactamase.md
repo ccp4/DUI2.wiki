@@ -26,7 +26,7 @@ At this stage you can resize various parts of the interface until you are comfor
 
 What happens then is that that the metadata are read for all the images in the dataset. If these are consistent, then the dataset is imported and initial models for the “Beam”, “Scan” and “Detector” are created. The images are now also displayed within the _“Image”_ tab. You can adjust the contrast and colour scheme by controls under the _“Display info ...”_ pull-down.
 
-![Dui2 Import page](./Images_Beta_lactamase/Screenshot_image_contrast.png)
+![Image viewing controls in Dui2](./Images_Beta_lactamase/Screenshot_image_contrast.png)
 
 ## Find Spots
 
@@ -38,4 +38,5 @@ Note that spot-finding is done on every image in the dataset. This means the job
 
 Once the job is finished, the image viewer will display small blue boxes around the pixels that have been marked as strong. It is also useful to click on the _“Report”_ tab and scroll down to the “Analysis of strong reflections”. This shows a graph of the number of strong spots found per image. In this case there is a pretty steady rate of around 150 spots found on each image. If instead we had seen the number of strong spots drop off over the dataset, or otherwise show large variability we would start to worry about issues such as radiation damage or a poorly-centred crystal.
 
+![Report with results from spot finding](./Images_Beta_lactamase/Screenshot_report_strong_spots.png)
 
