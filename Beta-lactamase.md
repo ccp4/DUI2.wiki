@@ -40,7 +40,7 @@ Once the job is finished, the image viewer will display small blue boxes around 
 
 ![Report with results from spot finding](./Images_Beta_lactamase/Screenshot_report_strong_spots.png)
 
-The cyan button at the bottom left of the graph opens a help window with a description of how the appearance of this plot may be affected by various data collection issues. In the “Log Text” window you can see the text output from the [dials.find_spots](https://dials.github.io/documentation/programs/dials_find_spots.html) program, which also includes an ASCII-art version of this plot.
+The cyan button at the top right of the graph opens a help window with a description of how the appearance of this plot may be affected by various data collection issues. In the “Log Text” window you can see the text output from the [dials.find_spots](https://dials.github.io/documentation/programs/dials_find_spots.html) program, which also includes an ASCII-art version of this plot.
 
 The default parameters for spot finding usually do a good job for Pilatus images, such as these. However they may not be optimal for data from other detector types, such as CCDs or image plates. If you have a case where spot-finding has gone badly, it may be helpful to debug using the [dials.image_viewer](https://dials.github.io/documentation/programs/dials_image_viewer.html) and dials.reciprocal_lattice_viewer, which can be launched via buttons shown on the “Tools” tab.
 
