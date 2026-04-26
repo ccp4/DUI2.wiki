@@ -265,35 +265,38 @@ As can be seen from the _“Log”_ tab, 70 parameters are used to parameterise 
 To see what the scaling is telling us about the dataset, plots of the scaling model should be viewed. These are visible within the _“Report”_ tab, at the bottom under _“Analysis of scaling model”_.
 
 
-![Re-index step after refine Bravais settings](./Images_Beta_lactamase/re_used_report_scaling_plots.png)
+![Report after scale](./Images_Beta_lactamase/re_used_report_scaling_plots.png)
 
-What is immediately apparent is the periodic nature of the scale term, with peaks and troughs 90° apart. This indicates that the illuminated volume was changing significantly during the experiment: a reflection would be measured as twice as intense if it was measured at rotation angle of ~120° compared to at ~210°. The absorption surface also shows a similar periodicity, as may be expected. What is less clear is the form of the relative B-factor, which also has a periodic nature. As a B-factor can be understood to represent radiation damage, this would not be expected to be periodic, and it is likely that this model component is accounting for variation that could be described only by a scale and absorption term. To test this, we can repeat the scaling process but turn off the `decay_term`.
+What is immediately apparent is the periodic nature of the scale term, with peaks and troughs 90° apart. This indicates that the illuminated volume was changing significantly during the experiment: a reflection would be measured as twice as intense if it was measured at rotation angle of ~120° compared to at ~210°. The absorption surface also shows a similar periodicity, as may be expected. What is less clear is the form of the relative B-factor, which also has a periodic nature. As a B-factor can be understood to represent radiation damage, this would not be expected to be periodic, and it is likely that this model component is accounting for variation that could be described only by a scale and absorption term. To test this, we can repeat the scaling process but turn off the `decay_correction`.
 
-To do this in DUI, click “Retry” to set up a new scaling job continuing from the successful symmetry-determination step. This time, enter the “Advanced” tab and under parameterisation change the value of _decay_term_ to _False_. Now click “Run” to start the job.
+To do this in Dui2, click _“Clone”_ to set up a new scaling job continuing from the successful symmetry-determination step. This time, enter the _“Advanced”_ tab and under _"physical"_ change the value of _decay_correction_ to _False_. Now click “Run” to start the job.
 
 
-                 ----------Overall merging statistics (non-anomalous)----------
-      
-      Resolution: 69.19 - 1.40
-      
-      Observations: 274578
-      
-      Unique reflections: 41140
-      
-      Redundancy: 6.7
-      
-      Completeness: 94.11%
-      
-      Mean intensity: 76.6
-      
-      Mean I/sigma(I): 16.0
-      
-      R-merge: 0.064
-      
-      R-meas:  0.070
-      
-      R-pim:   0.027
 
+                  -------------Summary of merging statistics--------------           
+      
+                                                   Overall    Low     High
+      High resolution limit                           1.40    3.80    1.40
+      Low resolution limit                           69.19   69.28    1.42
+      Completeness                                   94.1    99.0    90.5
+      Multiplicity                                    6.9     6.7     6.1
+      I/sigma                                        19.6    69.1     2.0
+      Rmerge(I)                                     0.063   0.037   0.649
+      Rmerge(I+/-)                                  0.054   0.031   0.586
+      Rmeas(I)                                      0.068   0.040   0.709
+      Rmeas(I+/-)                                   0.064   0.036   0.710
+      Rpim(I)                                       0.026   0.015   0.282
+      Rpim(I+/-)                                    0.034   0.019   0.395
+      CC half                                       0.999   0.998   0.881
+      Anomalous completeness                         94.3    99.2    89.2
+      Anomalous multiplicity                          3.5     3.5     3.1
+      Anomalous correlation                         0.271   0.291  -0.012
+      Anomalous slope                               1.170
+      dF/F                                          0.059
+      dI/s(dI)                                      1.290
+      Total observations                           283303   15071   11793
+      Total unique                                  41136    2234    1935
+      
       
 By inspecting the statistics in the output, we can see that removing the decay term has had the effect of causing around 200 more reflections to be marked as outliers (taking the outlier count from 0.72% to 0.80% of the data), while improving some of the R-factors and mean I/sigma(I). Therefore it is probably best to exclude the decay correction for this dataset. Other options which could be explored under the _“Advanced”_ tab are the numbers of parameters used for the various components, for example by changing the `scale_interval`, or by adjusting the outlier rejection criterion with a different `outlier_zmax`.
 
