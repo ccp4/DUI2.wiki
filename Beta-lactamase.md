@@ -117,15 +117,15 @@ In this case, we can see that the refinement has clearly resolved whatever syste
 
 ## Bravais Lattice Refinement
 
-Since we didn’t know the Bravais lattice before indexing, we can now determine likely candidates - by taking the results of the P1 autoindexing, and running refinement with all of the possible Bravais settings applied. You can then choose your preferred solution. This step is accessed by the _“refine bravais settings”_ button on the left of the DUI window. As before, run this without altering any of the defaults, as they are suitable for the majority of data sets.
+Since we didn’t know the Bravais lattice before indexing, we can now determine likely candidates - by taking the results of the P1 autoindexing, and running refinement with all of the possible Bravais settings applied. You can then choose your preferred solution. This step is accessed by the _“refine bravais settings”_ button on the left of the Dui2 window. As before, run this without altering any of the defaults, as they are suitable for the majority of data sets.
 
-Once the job has run, a window will pop up containing scoring data and the unit cell for each Bravais setting.
+Once the job has run, the only next available step will shown as a _"reindex"_ button at the left side. Will appear a table containing scoring data and the unit cell for each Bravais setting.
 
 ![Re-index step after refine Bravais settings](./Images_Beta_lactamase/Screenshot_reindex.png)
 
 The scores for each setting include max δ (a metric fit measured in degrees), RMSDs (in mm), and the best and worse correlation coefficients for data related by symmetry elements (the symmetry elements implied by the lowest symmetry space group from the Bravais setting). This uses the raw spot intensity measurement from the spot-finding procedure (uncorrected and unscaled) but provides a very useful check to see if the data does appear to adhere to the proposed symmetry operators.
 
-DIALS uses an heuristic to determine which solutions are acceptable or not, indicated on this window by either a green highlighted “Y” or a red highlighted “N”. In addition, the single “best” solution (the highest symmetry of the acceptable results) is pre-selected (highlighted in blue). To pick this solution, simply click “OK” while the chosen solution is highlighted. This will automatically apply the symmetry constraints and will reindex the reflections ready for further refinement.
+DIALS uses an heuristic to determine which solutions are acceptable or not, indicated on this window by either a green highlighted “Y” or a red highlighted “N”. In addition, the single “best” solution (the highest symmetry of the acceptable results) is pre-selected (highlighted in blue). To pick this solution, simply click _“Run”_ while the chosen solution is highlighted. This will automatically apply the symmetry constraints and will run `dials.reindex` with the reflections ready for further refinement.
 
 ## Refinement
 
