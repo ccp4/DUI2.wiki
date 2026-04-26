@@ -154,7 +154,7 @@ The final RMSDs are less than a quarter of a pixel in both X and Y, and just und
 In the “Report View” we can now see plots of how the cell and orientation changes during the scan. The smoothness of these plots is guaranteed by the smoother model used by `dials.refine`. However, we are satisfied that this model is sufficient to match real changes present in the dataset because of the very low overall RMSDs.
 
 
-![Re-index step after refine Bravais settings](./Images_Beta_lactamase/re_used_scan_varying.png)
+![scan varing refinment](./Images_Beta_lactamase/re_used_scan_varying.png)
 
 
 Other useful plots in the report are:
