@@ -44,8 +44,7 @@ The cyan button at a corner of the graph opens a help window with a description 
 
 The default parameters for spot finding usually do a good job for Pilatus images, such as these. However they may not be optimal for data from other detector types, such as CCDs or image plates.
 
-If you have a case where spot-finding has gone badly, it may be helpful to debug using the embedded image viewer in Dui2. The effect of changing the spot-finding parameters can be explored, on the _"Image"_ tab if we open the _"Threshold info"_ menu, we can change and test how the parameters affect the spot finding algorithm. If we want to use the tested parameter while spot finding in our images we should click _"Apply to spot find"_ before clicking _"Run"_
-
+If you have a case where spot-finding has gone badly, it may be helpful to debug using the embedded image viewer in Dui2. The effect of changing the spot-finding parameters can be explored, on the _"Image"_ tab if we open the _"Threshold info"_ menu, we can change and test how the parameters affect the spot finding algorithm. If we want to use our tested parameter when spot finding in our images we should click _"Apply to spot find"_ before clicking _"Run"_.
 
 There is also an external viewer tool, the `dials.reciprocal_lattice_viewer`, displays the strong spots in 3D, after mapping them from their detector positions to reciprocal space. In a favourable case you should be able to see the crystal’s reciprocal lattice by eye in the strong spot positions. Some practice may be needed in rotating the lattice to an orientation that shows off the periodicity in reciprocal lattice positions.
 
