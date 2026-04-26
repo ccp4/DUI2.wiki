@@ -119,7 +119,7 @@ In this case, we can see that the refinement has clearly resolved whatever syste
 
 Since we didn’t know the Bravais lattice before indexing, we can now determine likely candidates - by taking the results of the P1 autoindexing, and running refinement with all of the possible Bravais settings applied. You can then choose your preferred solution. This step is accessed by the _“refine bravais settings”_ button on the left of the Dui2 window. As before, run this without altering any of the defaults, as they are suitable for the majority of data sets.
 
-Once the job has run, the only next available step will shown as a _"reindex"_ button at the left side. Will appear a table containing scoring data and the unit cell for each Bravais setting.
+Once the job has run, the only next available step will show as a _"reindex"_ button at the left side. Let's click this button and will appear a table containing scoring data and the unit cell for each Bravais setting.
 
 ![Re-index step after refine Bravais settings](./Images_Beta_lactamase/Screenshot_reindex.png)
 
