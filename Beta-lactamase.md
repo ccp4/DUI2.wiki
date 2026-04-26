@@ -301,6 +301,7 @@ By inspecting the statistics in the output, we can see that removing the decay t
 
 ## Exporting as MTZ
 
-Once we are happy with the results from scaling, the data can be exported as an unmerged mtz file, for further symmetry analysis with pointless or to start structural solution.
+In our case we prefer to export the scaled, unmerged data and then perform merging inside CCP4 Cloud, so that we also get the merging statistics recorded there. To export we click on the "export" button and click "Run". Once that is finished, click on the button "Download/save file" to save the file to the directory where you started the processing.
 
-To do this, click on the _“export”_ button. This gives the option of an mtz output name and the option to output scaled intensities.
+
+
