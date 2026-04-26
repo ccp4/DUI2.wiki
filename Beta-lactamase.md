@@ -151,7 +151,7 @@ The log output shows a decrease of the RMSD in each dimension, but especially in
 
 The final RMSDs are less than a quarter of a pixel in both X and Y, and just under a fifth of a pixel in φ. This is about as good as we can expect from a high quality Pilatus data set such as this.
 
-In the “Report View” we can now see plots of how the cell and orientation changes during the scan. The smoothness of these plots is guaranteed by the smoother model used by `dials.refine`. However, we are satisfied that this model is sufficient to match real changes present in the dataset because of the very low overall RMSDs.
+In the “Report View” we can now see plots of how the cell and orientation changes during the scan. The smoothness of these plots is guaranteed by the smoother model used by [dials.refine](https://dials.github.io/dials-2.2/documentation/programs/dials_refine.html). However, we are satisfied that this model is sufficient to match real changes present in the dataset because of the very low overall RMSDs.
 
 
 ![scan varing refinment](./Images_Beta_lactamase/re_used_scan_varying.png)
