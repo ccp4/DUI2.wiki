@@ -231,27 +231,32 @@ Let’s scale the Beta-lactamase dataset, after setting a resolution cutoff (d_m
 
 As can be seen from the _“Log”_ tab, 70 parameters are used to parameterise the scaling model for this dataset. A subset of reflections are selected to be used in scaling model minimisation, which helps to speed up the algorithm (the model is used to calculate scales for all reflections at the end). Outlier rejection is performed at several stages, as outliers have a disproportionately large effect during scaling and can lead to poor scaling results. During scaling, the distribution of the intensity uncertainties are also analysed and an error model is optimised to transform the intensity errors to an expected normal distribution. An error estimate for each scale factor is also determined based on the covariances of the model parameters. At the end of the output, a table and summary of the merging statistics are presented, which give indications of the quality of the scaled dataset.
 
-                 ----------Overall merging statistics (non-anomalous)----------
+
+
       
-      Resolution: 69.19 - 1.40
+                  -------------Summary of merging statistics--------------           
       
-      Observations: 274799
-      
-      Unique reflections: 41140
-      
-      Redundancy: 6.7
-      
-      Completeness: 94.11%
-      
-      Mean intensity: 80.7
-      
-      Mean I/sigma(I): 15.4
-      
-      R-merge: 0.065
-      
-      R-meas:  0.071
-      
-      R-pim:   0.027
+                                                   Overall    Low     High
+      High resolution limit                           1.40    3.80    1.40
+      Low resolution limit                           69.19   69.28    1.42
+      Completeness                                   94.1    99.0    90.5
+      Multiplicity                                    6.9     6.7     6.1
+      I/sigma                                        19.8    69.7     2.0
+      Rmerge(I)                                     0.063   0.036   0.643
+      Rmerge(I+/-)                                  0.053   0.030   0.580
+      Rmeas(I)                                      0.068   0.039   0.702
+      Rmeas(I+/-)                                   0.063   0.035   0.703
+      Rpim(I)                                       0.026   0.015   0.280
+      Rpim(I+/-)                                    0.033   0.019   0.391
+      CC half                                       0.999   0.999   0.888
+      Anomalous completeness                         94.3    99.2    89.2
+      Anomalous multiplicity                          3.5     3.5     3.1
+      Anomalous correlation                         0.355   0.257  -0.013
+      Anomalous slope                               1.182
+      dF/F                                          0.059
+      dI/s(dI)                                      1.306
+      Total observations                           283297   15061   11793
+      Total unique                                  41136    2234    1935
       
 
 
