@@ -262,14 +262,13 @@ As can be seen from the _“Log”_ tab, 70 parameters are used to parameterise 
 
 ## Inspecting the results
 
-To see what the scaling is telling us about the dataset, plots of the scaling model should be viewed. These are visible within the _“Report”_ tab, at the bottom under _“Analysis of scaling model”_.
-
+To see what the scaling is telling us about the dataset, plots of the scaling model should be viewed. These are visible within the _“Report”_ tab, under _“Analysis plots”_ if we expand the _"Scaling model plots"_ field.
 
 ![Report after scale](./Images_Beta_lactamase/re_used_report_scaling_plots.png)
 
 What is immediately apparent is the periodic nature of the scale term, with peaks and troughs 90° apart. This indicates that the illuminated volume was changing significantly during the experiment: a reflection would be measured as twice as intense if it was measured at rotation angle of ~120° compared to at ~210°. The absorption surface also shows a similar periodicity, as may be expected. What is less clear is the form of the relative B-factor, which also has a periodic nature. As a B-factor can be understood to represent radiation damage, this would not be expected to be periodic, and it is likely that this model component is accounting for variation that could be described only by a scale and absorption term. To test this, we can repeat the scaling process but turn off the `decay_correction`.
 
-To do this in Dui2, click _“Clone”_ to set up a new scaling job continuing from the successful symmetry-determination step. This time, enter the _“Advanced”_ tab and under _"physical"_ change the value of _decay_correction_ to _False_. Now click “Run” to start the job.
+To do this in Dui2, click _“Clone”_ to set up a new scaling job continuing from the successful symmetry-determination step. This time, enter the _“Advanced”_ tab and under _"physical"_ change the value of _"decay_correction"_ to _"False"_. Now click _“Run”_ to start the job.
 
 
 
