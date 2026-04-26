@@ -68,9 +68,9 @@ Now let’s click through the rest of the tabs of output. First, on the _“Imag
 
 Moving to the _“Log”_ tab, it is worth reading through the output to understand what the indexing program has done. Inspecting the beginning of the log shows that the indexing step is done at a resolution lower than the full dataset; 1.84 Å:
 
-`Found max_cell: 94.4 Angstrom`
-`Setting d_min: 1.84`
-`FFT gridding: (256,256,256)`
+      Found max_cell: 94.4 Angstrom
+      Setting d_min: 1.84
+      FFT gridding: (256,256,256)
 
 The resolution limit of data that can be used in indexing is determined by the size of the 3D FFT grid, and the likely maximum cell dimension. Here we used the default 256³ grid points. These are used to make an initial estimate for the unit cell parameters.
 
