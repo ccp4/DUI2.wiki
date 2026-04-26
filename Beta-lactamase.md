@@ -42,13 +42,14 @@ Once the job is finished, the image viewer will display small blue boxes around 
 
 The cyan button at a corner of the graph opens a help window with a description of how the appearance of this plot may be affected by various data collection issues. In the “Log Text” window you can see the text output from the [dials.find_spots](https://dials.github.io/documentation/programs/dials_find_spots.html) program, which also includes an ASCII-art version of this plot.
 
-The default parameters for spot finding usually do a good job for Pilatus images, such as these. However they may not be optimal for data from other detector types, such as CCDs or image plates. If you have a case where spot-finding has gone badly, it may be helpful to debug using the embeded image viewewr In particular, the effect of changing the spot-finding parameters can be explored, on the _"Image"_ if we open the _"Threshold info"_ menu, we can change and test how the parameters affect the spot finding algorithm, so ensuring this produces peaks at real diffraction spot positions will give the best chance of success.
+The default parameters for spot finding usually do a good job for Pilatus images, such as these. However they may not be optimal for data from other detector types, such as CCDs or image plates.
 
- and the dials.reciprocal_lattice_viewer, which can be launched via buttons shown on the “Tools” tab.
+If you have a case where spot-finding has gone badly, it may be helpful to debug using the embedded image viewer in Dui2. The effect of changing the spot-finding parameters can be explored, on the _"Image"_ tab if we open the _"Threshold info"_ menu, we can change and test how the parameters affect the spot finding algorithm. If we want to use the tested parameter while spot finding in our images we should click _"Apply to spot find"_ before clicking _"Run"_
 
 
+There is also an external viewer tool, the `dials.reciprocal_lattice_viewer`, displays the strong spots in 3D, after mapping them from their detector positions to reciprocal space. In a favourable case you should be able to see the crystal’s reciprocal lattice by eye in the strong spot positions. Some practice may be needed in rotating the lattice to an orientation that shows off the periodicity in reciprocal lattice positions.
 
-There is an external viewer, the dials.reciprocal_lattice_viewer, displays the strong spots in 3D, after mapping them from their detector positions to reciprocal space. In a favourable case you should be able to see the crystal’s reciprocal lattice by eye in the strong spot positions. Some practice may be needed in rotating the lattice to an orientation that shows off the periodicity in reciprocal lattice positions.
+to launch the reciprocal lattice viewer we should move to the _"Reciprocal Lattice"_ tab and click the _"Open reciprocal lattice"_ button.
 
 ![Reciprocal lattice viewer after spot finding](./Images_Beta_lactamase/re_used_Reciprocal_lattice_strong.png)
 
