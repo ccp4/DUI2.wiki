@@ -48,7 +48,7 @@ If you have a case where spot-finding has gone badly, it may be helpful to debug
 
 There is also an external viewer tool, the `dials.reciprocal_lattice_viewer`, displays the strong spots in 3D, after mapping them from their detector positions to reciprocal space. In a favourable case you should be able to see the crystal’s reciprocal lattice by eye in the strong spot positions. Some practice may be needed in rotating the lattice to an orientation that shows off the periodicity in reciprocal lattice positions.
 
-to launch the reciprocal lattice viewer we should move to the _"Reciprocal Lattice"_ tab and click the _"Open reciprocal lattice"_ button.
+To launch the reciprocal lattice viewer we should move to the _"Reciprocal Lattice"_ tab and click the _"Open reciprocal lattice"_ button.
 
 ![Reciprocal lattice viewer after spot finding](./Images_Beta_lactamase/re_used_Reciprocal_lattice_strong.png)
 
@@ -56,9 +56,9 @@ Although the reciprocal spacing is visible, in this data, there are clearly some
 
 ## Indexing
 
-The next step will be indexing of the strong spots. Click on the _“Index”_ button to move on to this step, and form a new node in the history tree. Here we see that the simple parameters allows to select between different _“Indexing Methods”_, the default of which is the 3D FFT algorithm. The other options include the 1D FFT (DPS) algorithm and a special version of the 3D FFT called real_space_grid_search, which is particularly useful for narrow wedges containing multiple lattices, but requires a known cell and space group to be set under the _“Advanced”_ parameters. If we do know the cell and space group, these can also be set as hints for any of the other indexing algorithms. This can help in difficult cases and will be used to constrain the lattice during refinement. Otherwise indexing and refinement will be carried out in the primitive lattice using space group "P 1" .
+The next step will be indexing of the strong spots. Click on the _“Index”_ button to move on to this step, and form a new node in the history tree. Here we see that the simple parameters allows to select between different _“Indexing Methods”_, the default of which is the 3D FFT algorithm. The other options include the 1D FFT (DPS) algorithm and a special version of the 3D FFT called real_space_grid_search, which is particularly useful for narrow wedges containing multiple lattices, but requires a known cell and space group to be set. If we do know the cell and space group, these can also be set as hints for any of the other indexing algorithms. This can help in difficult cases and will be used to constrain the lattice during refinement. Otherwise indexing and refinement will be carried out in the primitive lattice using space group "P 1" .
 
-In this case, keep the method set to the default _"fft3d"_ and click _“Run”_ to start the indexing job. Once the job has finished running, you can see in the “Report” tab if you expand the _"Experimental geometry"_ field, that the experimental models have now been completed with a “Crystal” model.
+In this case, keep the method set to the default _"fft3d"_ and click _“Run”_ to start the indexing job. Once the job has finished running, you can see in the “Report” tab if you expand the _"Experiments"_ field, that the experimental models now has a _"Crystal"_ with a unit cell model.
 
 ![Report with results after indexing](./Images_Beta_lactamase/Screenshot_report_after_index.png)
 
