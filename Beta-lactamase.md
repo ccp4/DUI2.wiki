@@ -303,4 +303,4 @@ By inspecting the statistics in the output, we can see that removing the decay t
 
 Once we are happy with the results from scaling, the data can be exported as an unmerged mtz file, for further symmetry analysis with pointless or to start structural solution.
 
-To do this, click on the “export” button. This gives the option of an mtz output name and the option to output scaled intensities. Make sure that box is ticked otherwise the exported MTZ will only contain intensities from integration.
+To do this, click on the _“export”_ button. This gives the option of an mtz output name and the option to output scaled intensities.
