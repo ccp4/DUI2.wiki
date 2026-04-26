@@ -197,13 +197,26 @@ This job is run using the _“symmetry”_ button. We will again run with defaul
 
 
       Scoring all possible sub-groups
-      ---------------------------------------------------------------------------------------------
-      Patterson group       Likelihood  NetZcc  Zcc+   Zcc-   CC     CC-    delta  Reindex operator
-      ---------------------------------------------------------------------------------------------
-      C 1 2/m 1        ***  0.909        9.72    9.72   0.00   0.97   0.00  0.0    -a,b,-c
-      P -1                  0.091        0.11    9.77   9.66   0.98   0.97  0.0    -x-y,-x+y,-z
-      ---------------------------------------------------------------------------------------------
+      
+      +-------------------+-----+--------------+----------+--------+--------+------+-------+---------+--------------------+
+      | Patterson group   |     |   Likelihood |   NetZcc |   Zcc+ |   Zcc- |   CC |   CC- |   delta | Reindex operator   |
+      |-------------------+-----+--------------+----------+--------+--------+------+-------+---------+--------------------|
+      | C 1 2/m 1         | *** |        0.929 |     9.88 |   9.88 |   0    | 0.99 |  0    |       0 | -a-b,-a+b,-c       |
+      | P -1              |     |        0.071 |     0.1  |   9.93 |   9.83 | 0.99 |  0.98 |       0 | a,b,c              |
+      +-------------------+-----+--------------+----------+--------+--------+------+-------+---------+--------------------+
+      
       Best solution: C 1 2/m 1
+      Unit cell: 53.170, 61.243, 69.288, 90.000, 93.046, 90.000
+      Reindex operator: -a-b,-a+b,-c
+      Laue group probability: 0.929
+      Laue group confidence: 0.893
+      
+      +-------------------+--------------------------+
+      | Patterson group   | Corresponding MX group   |
+      |-------------------+--------------------------|
+      | C 1 2/m 1         | C 1 2 1                  |
+      +-------------------+--------------------------+
+      ================================================================================
 
 
 Here we see clearly that the best solution is given by `C 1 2/m 1`, with a high likelihood, in agreement with the result from `dials.refine_bravais_settings`. As we remain confident with this choice, we now continue to scaling.
