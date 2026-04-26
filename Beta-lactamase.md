@@ -109,7 +109,7 @@ because this can be an indication of poor data quality or a sign that more care 
 
 Now the “Report View” contains more information than just after spot-finding. The “Spot count per image” plot also contains information about the number of indexed spots. In addition there are heat maps giving information about the positions of indexed and unindexed spots. Here we see that most of the unindexed spots are found in the region around the rotation axis. The “Analysis of reflection centroids” plots provide lots of detail regarding how well the predicted spot positions match the observed positions, both in image space and as a function of the position within the rotation scan.
 
-After indexing it can be useful to inspect the reciprocal lattice again under the “External Tools”. Now indexed/unindexed spots are differentiated by colour, and it is possible to see which spots were marked by [dials.refine](https://dials.github.io/dials-2.2/documentation/programs/dials_refine.html) as outliers. If you have a dataset with multiple lattices present, it may be possible to spot them in the unindexed reflections.
+After indexing it can be useful to inspect the reciprocal lattice again under the _“Reciprocal lattice”_ tab. Now indexed/unindexed spots are differentiated by colour, and it is possible to see which spots were marked by [dials.index](https://dials.github.io/dials-2.2/documentation/programs/dials_index.html) as outliers. If you have a dataset with multiple lattices present, it may be possible to spot them in the unindexed reflections.
 
 In this case, we can see that the refinement has clearly resolved whatever systematic error was causing distortions in the reciprocal space view, and the determined reciprocal unit cell fits the data well:
 
