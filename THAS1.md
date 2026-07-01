@@ -332,8 +332,6 @@ From the page that opens, take note of your login name and copy the "CloudRun Id
 
 Now, back in DUI, press the "Upload to CCP4-cloud" button. Fill in the required fields in the pop up window (the actual value provided for "Project name" does not matter if you are uploading to an already existing project specified by ID, but it cannot be left blank):
 
-<img width="735" height="291" alt="image" src="https://github.com/user-attachments/assets/2e84c4ab-4d2a-4ba6-9634-b3d4dda6f932" />
-
 ![uploading to ccp4 cloud](./images-CCP4-CSSB-2025/Screenshot_upload_w_cloudrun.png "upload w clourun")
 
 When this finishes uploading, it will create a new `cloudrun` node which runs the file import task on the MTZ.
