@@ -61,7 +61,7 @@ The first task in data processing with DIALS is to import the images. The DUI hi
 
 To import the data set, click on the "Open images" button and then navigate to the directory where the images are located. You then need to click on just one of the CBF images, say `ADH4_M7S9_6_0001.cbf`, and then click "Open". DUI will automatically convert that to a template that matches all the images in the data set.
 
-![The DUI window about to import](./images-CCP4-CSSB-2025/Screenshot_Dui2_import.png "DUI import")
+![The DUI window about to import](./images-CCP4-CSSB-2025/Screenshot_ini_log.png "DUI import")
 
 > [!NOTE]
 For EIGER data there is not one file per image, but usually a few files with the extension `.h5`. In this case, just select the file with the name that ends `_master.h5`, or, (better) if it is present, the file with the extension `.nxs`.
@@ -99,7 +99,7 @@ Click on the "Image" tab to view the diffraction images using DUI's viewer. You 
 > [!NOTE]
 > Look at images at various points in the data set - at the beginning, in the middle, and at the end. Does the crystal diffract well throughout? Are there any other features present alongside the diffraction spots?
 
-![The DUI image viewer](./images-CCP4-CSSB-2025/Screenshot_Dui2_image_viewer.png "DUI image viewer")
+![The DUI image viewer](./images-CCP4-CSSB-2025/Screenshot_import_n_image_view.png "DUI image viewer")
 
 ## Masking the backstop shadow (optional)
 
@@ -107,7 +107,7 @@ There is a horizontal backstop shadow across the images. We could mask this out 
 
 Nevertheless, if you want to try it you can mask out the shadow by clicking the "apply mask" button and then choosing one of the options (I recommend "Polygon") then clicking in the image to define a mask. Be aware that the mask is not actually defined until you click the DIALS "Run" button! After that the masked region will be displayed in translucent red, like this:
 
-![The backstop mask is shown as a translucent red polygon](./images-CCP4-CSSB-2025/Screenshot_Dui2_masking.png "Backstop mask")
+![The backstop mask is shown as a translucent red polygon](./images-CCP4-CSSB-2025/Screenshot_mask.png "Backstop mask")
 
 ## Finding spots
 
@@ -247,7 +247,7 @@ Calculating E.S.D Reflecting Range (mosaicity).
 
 The `sigma m` value is the standard deviation of the reflecting range of reflections, which is sometimes (and inaccurately) called "mosaicity". It is good to check that this value is not too high. Here it is significantly less than 0.1°, so the sample seems very well behaved.
 
-![log tab just after integration](./images-CCP4-CSSB-2025/Screenshot_Dui2_integrate.png "Integration finished")
+![log tab just after integration](./images-CCP4-CSSB-2025/Screenshot_integrate_n_log.png "Integration finished")
 
 After this step, `dials.integrate` will split the processing over as many processors as you have available, first modelling reflection profiles, and then performing the actual integration, using both summation integration and profile fitting methods. There are some summary tables at the end of the log file that are worth a glance, but really we don't have a good idea of the quality of the data set until we do scaling.
 
@@ -333,6 +333,8 @@ From the page that opens, take note of your login name and copy the "CloudRun Id
 Now, back in DUI, press the "Upload to CCP4-cloud" button. Fill in the required fields in the pop up window (the actual value provided for "Project name" does not matter if you are uploading to an already existing project specified by ID, but it cannot be left blank):
 
 <img width="735" height="291" alt="image" src="https://github.com/user-attachments/assets/2e84c4ab-4d2a-4ba6-9634-b3d4dda6f932" />
+
+![uploading to ccp4 cloud](./images-CCP4-CSSB-2025/Screenshot_upload_w_cloudrun.png "upload w clourun")
 
 When this finishes uploading, it will create a new `cloudrun` node which runs the file import task on the MTZ.
 
