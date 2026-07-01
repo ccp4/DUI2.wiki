@@ -55,6 +55,8 @@ Once the program starts you should see something like this:
 
 ![The DUI window at start up](./images-CCP4-CSSB-2025/Screenshot_Dui2_ini.png "DUI")
 
+<img width="1713" height="1064" alt="Screenshot_ini" src="https://github.com/user-attachments/assets/4216dad2-882f-4c13-8ec9-24f1a847fd38" />
+
 ## Importing the images
 
 The first task in data processing with DIALS is to import the images. The DUI history tree is already highlighting an incomplete `dials.import` node. To see some help for a node that hasn't yet been run, click on the "Log" tab on the right, but note this help message is relevant mainly for the usage of `dials.import` from the command line, and some of the description might not be relevant for DUI.
