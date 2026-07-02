@@ -6,7 +6,7 @@ This tutorial covers processing a dataset containing two overlapping crystal lat
 
 - **Discover** — process as a single-lattice dataset first, use DUI2's visualisation tools to diagnose the second lattice, then re-index with `max_lattices=2` and split the history tree into two independent branches
 - **Process** — follow each branch through Bravais settings, refinement, and integration independently
-- **Export** — scale and export each lattice
+- **Post integration** — scale and export each lattice independently, or combine the two processing branches first with `dials.combine_experiments`
 
 If you have not yet worked through a single-lattice dataset in DUI2, it is worth doing that first — this tutorial focuses on where the workflow diverges and why.
 
@@ -30,7 +30,7 @@ Select **"find spots"** from the left-hand panel. Under the **"Advanced"** tab o
 
 - `min_spot_size` → **3**
 
-This removes very small pixel islands that are not genuine Bragg spots. Click **Run**. The log reports around 35,000 spots found across 100 images.
+This removes very small pixel islands that are not genuine Bragg spots. Click **Run**. The log reports a large number of spots found across 100 images.
 
 ### 3. Index — single lattice first
 
@@ -39,13 +39,13 @@ Select **"index"** from the left-hand panel and click **Run** with default param
 > **Inspect:** the evidence for a second lattice shows up clearly across all four visualisation tabs:
 >
 > - **"Log"** tab — the fraction of indexed spots will be noticeably lower than the 80–95% expected for a clean single-lattice dataset.
-> - **"Report"** tab — the "Analysis of indexing" section shows a histogram of angular offsets between observed and predicted positions. A second lattice produces a distinct cluster of unindexed spots at a different offset from the main peak.
+> - **"Report"** tab — in the "Analysis of strong reflections" section, look at the "Spot count per image" graph. Only around half the found spots appear as indexed — a clear sign that a significant population has been left out.
 > - **"Reciprocal lattice"** tab — open the viewer. Indexed spots are shown in one colour, unindexed in another. Rather than a random scatter, the unindexed spots form their own ordered rows in reciprocal space — the unmistakable signature of a second lattice.
 > - **"Image"** tab — toggle between observed and predicted reflections. Predictions match well for one orientation, but a systematic set of strong spots remains unpredicted throughout the scan.
 
 ### 4. Clone and re-index with two lattices
 
-The single-lattice index node is useful to keep as a reference — do not overwrite it. Instead, click **"Clone"** in the bottom-left corner of the GUI, below the parameter area. This creates an independent copy of the index node, branching from the same find-spots input, which you can modify and re-run without disturbing the original.
+Click **"Clone"** in the bottom-left corner of the GUI, below the parameter area. This creates a new independent copy of the index node, branching from the same find-spots input, with the same parameters ready to edit. The original single-lattice node is preserved as a reference in the history tree.
 
 In the parameter area of the cloned node, under the **"Advanced"** tab, set:
 
@@ -79,16 +79,42 @@ With a branch node selected in the history tree, select **"refine bravais settin
 
 Select **"reindex"** from the left-hand panel. DUI2 displays an interactive table of the solutions from the previous step. Click the row corresponding to solution 5 — primitive orthorhombic (`oP`, *P* 2 2 2) — and DUI2 runs `dials.reindex` automatically with that choice.
 
-> The `oP` solution should have a metric fit of 0.000 and be marked acceptable. If the highest-symmetry acceptable solution differs from `oP` for one of the branches, that is a signal worth investigating before continuing.
+> The chosen solution should have a metric fit significantly closer to zero than the other solutions, and be marked acceptable. If the highest-symmetry acceptable solution differs between the two branches, that is a signal worth investigating before continuing.
 
 ### 8. Refine
 
-Select **"refine"** from the left-hand panel. Under the **"Simple"** tab, set:
+Select **"refine"** from the left-hand panel. Under the **"Advanced"** tab, set:
 
-- `Outlier rejection algorithm` → **tukey**
+- `outlier.algorithm` → **tukey**
 
 Click **Run**. Scan-static and scan-varying refinement runs for this lattice. Check the **"Report"** tab — changes in cell parameters and orientation angles across the scan should look small and smooth.
 
 ### 9. Integrate
 
-Select **"integrate"** and click **Run** with default parameters. Check the end of the log for the per-experiment summary — I/σ(I) and cc_prf should look reasonable.
+Select **"integrate"** and click **Run** with default parameters. Check the end of the log for the "Summary for experiment 0" section — I/σ(I) and cc_prf should look reasonable.
+
+Once steps 6–9 are complete on branch 0, go back to the **split experiments** node in the history tree, select branch 1, and repeat steps 6–9 for the second lattice.
+
+---
+
+## Chapter 3: Post integration
+
+With both branches refined and integrated, the remaining steps — symmetry determination, scaling, and export — can be run independently on each branch. Run the following steps on each branch in turn.
+
+### 10. Determine crystal symmetry
+
+Select **"symmetry"** and click **Run**. For this dataset the analysis should return *P m m m* as the Laue group, with clear 2₁ screw axes along *b* and *c*, giving space group *P* 2 2₁ 2₁.
+
+> No reflections are available to test the 2₁ screw along *a* for this dataset — it is worth testing both *P* 2 2₁ 2₁ and *P* 2₁ 2₁ 2₁ during structure solution.
+
+### 11. Scale
+
+Select **"scale"** and click **Run** with default parameters. Check the **"Report"** tab for resolution-dependent statistics.
+
+> The data has not yet been merged at this stage — `dials.scale` reports merging statistics but retains all observations.
+
+### 12. Export
+
+Select **"export"** and click **Run**, then **"Download/save file"** to write the MTZ file for this lattice to your processing directory. Repeat on the second branch to obtain a separate MTZ for each lattice.
+
+If you want a single combined MTZ instead, go back up the history tree to a point before the split and run **"combine experiments"** from the left-hand panel — `dials.combine_experiments` joins the two processing branches back into one dataset, after which you can run a single scale and export.
