@@ -4,7 +4,7 @@
 
 This tutorial covers processing a dataset containing two overlapping crystal lattices using DIALS via DUI2. It is structured in three chapters:
 
-- **Discover** — process as a single-lattice dataset first, use DUI2's visualisation tools to diagnose the second lattice, then re-index with `max_lattices=2` and split the history tree into two independent branches
+- **Discover** — process as a single-lattice dataset first, use DUI2's visualisation tools to diagnose the second lattice, then re-index with `max_lattices=5` and split the history tree into two independent branches
 - **Process** — follow each branch through Bravais settings, refinement, and integration independently
 - **Post integration** — scale and export each lattice independently, or combine the two processing branches first with `dials.combine_experiments`
 
@@ -22,7 +22,7 @@ The goal here is to run standard single-lattice processing as far as indexing, u
 
 ### 1. Import images
 
-Select **"import"** from the left-hand panel, click **"Open images"**, and select one CBF file from the image directory. Click **Run**. The log confirms 100 images interpreted as a single sweep, written to `imported.expt`.
+When DUI2 starts, an incomplete `dials.import` node is already highlighted in the history tree. Click **"Open images"**, navigate to the image directory, and select one CBF file. Click **Run**. The log confirms 100 images interpreted as a single sweep, written to `imported.expt`.
 
 ### 2. Find spots
 
@@ -38,10 +38,10 @@ Select **"index"** from the left-hand panel and click **Run** with default param
 
 > **Inspect:** the evidence for a second lattice shows up clearly across all four visualisation tabs:
 >
+> - **"Image"** tab — toggle between observed and predicted reflections. Predictions match well for one orientation, but a systematic set of strong spots remains unpredicted throughout the scan.
 > - **"Log"** tab — the fraction of indexed spots will be noticeably lower than the 80–95% expected for a clean single-lattice dataset.
 > - **"Report"** tab — in the "Analysis of strong reflections" section, look at the "Spot count per image" graph. Only around half the found spots appear as indexed — a clear sign that a significant population has been left out.
 > - **"Reciprocal lattice"** tab — open the viewer. Indexed spots are shown in one colour, unindexed in another. Rather than a random scatter, the unindexed spots form their own ordered rows in reciprocal space — the unmistakable signature of a second lattice.
-> - **"Image"** tab — toggle between observed and predicted reflections. Predictions match well for one orientation, but a systematic set of strong spots remains unpredicted throughout the scan.
 
 ### 4. Clone and re-index with two lattices
 
@@ -49,9 +49,9 @@ Click **"Clone"** in the bottom-left corner of the GUI, below the parameter area
 
 In the parameter area of the cloned node, under the **"Advanced"** tab, set:
 
-- `max_lattices` → **2**
+- `max_lattices` → **5**
 
-Click **Run**. DIALS indexes the first lattice, then searches for a second one in the remaining unindexed spots. The log now reports two refined crystal models, each accounting for around 16,000–17,000 reflections, with roughly 95% of all strong spots indexed across both lattices.
+Setting this higher than the number of lattices you expect is a safe approach — DIALS will search for up to five lattices but stop as soon as there are not enough unindexed spots left to justify finding another one. For this dataset it will find exactly two. Click **Run**. The log reports two refined crystal models, together accounting for roughly 95% of all strong spots.
 
 > **Inspect:** reopen the reciprocal lattice viewer. Spots are now coloured by lattice assignment — two clearly distinct orientation families, each forming clean rows, with very few unindexed spots remaining.
 
