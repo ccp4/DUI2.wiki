@@ -6,7 +6,7 @@ This tutorial covers processing a dataset containing two overlapping crystal lat
 
 - **Discover** — process as a single-lattice dataset first, use DUI2's visualisation tools to diagnose the second lattice, then re-index with `max_lattices=5` and split the history tree into two independent branches
 - **Process** — follow each branch through Bravais settings, refinement, and integration independently
-- **Post integration** — scale and export each lattice independently, or combine the two processing branches first with `dials.combine_experiments`
+- **Post integration** — scale and export each lattice independently
 
 If you have not yet worked through a single-lattice dataset in DUI2, it is worth doing that first — this tutorial focuses on where the workflow diverges and why.
 
@@ -61,7 +61,7 @@ Select **"split experiments"** from the left-hand panel and click **Run**. DUI2 
 
 > **Inspect:** click on the first branch node in the history tree, then open the **"Image"** tab. Only the reflections belonging to lattice 0 are shown — predictions and observations for lattice 1 are hidden. Click on the second branch node and the display switches to lattice 1 only.
 >
-> Scroll through several images on each branch. Do the predictions land well on their respective spots? Do the reflections look sharp and strong on both? This is the moment to make a practical decision: if one lattice shows consistently weak, poorly-shaped, or badly-fitted reflections throughout the scan, there is no obligation to process it further. You can simply continue with the better branch alone — this is equivalent to selecting the crystal that diffracted well and discarding the one that did not.
+> Scroll through several images on each branch. Do the predicted positions match the observed spots well on both branches? This is the moment to make a practical decision: if one lattice shows a poor fit between model and experiment throughout the scan, there is no obligation to process it further. You can simply continue with the better branch alone — this is equivalent to selecting the crystal that diffracted well and discarding the one that did not.
 >
 > For this dataset both lattices should look good. Continue with both branches.
 
@@ -116,5 +116,3 @@ Select **"scale"** and click **Run** with default parameters. Check the **"Repor
 ### 12. Export
 
 Select **"export"** and click **Run**, then **"Download/save file"** to write the MTZ file for this lattice to your processing directory. Repeat on the second branch to obtain a separate MTZ for each lattice.
-
-If you want a single combined MTZ instead, go back up the history tree to a point before the split and run **"combine experiments"** from the left-hand panel — `dials.combine_experiments` joins the two processing branches back into one dataset, after which you can run a single scale and export.
