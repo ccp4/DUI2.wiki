@@ -146,6 +146,6 @@ Select **"export"** and click **Run**, then **"Download/save file"** to write th
 
 ![DUI w export n save](./MultiLatticeTutorialShots/Screenshot_export_n_download_sl_save.png "DUI")
 
-**To upload directly to CCP4 Cloud:** in Cloud, note your project ID and copy the "CloudRun Id" from the "My Account" page. Back in DUI2, press **"Upload to CCP4-cloud"** and fill in the dialog. This creates a `cloudrun` node that imports the MTZ into your Cloud project. Repeat for the second branch if you want both lattices available in Cloud....
+**To upload directly to CCP4 Cloud:** in Cloud, note your project ID and copy the "CloudRun Id" from the "My Account" page. Back in DUI2, press **"Upload to CCP4-cloud"** and fill in the dialog. This creates a `cloudrun` node that imports the MTZ into your Cloud project. Repeat for the second branch if you want both lattices available in Cloud.
 
 ![CCP4 clod page](./MultiLatticeTutorialShots/Screenshot_ccp4_cloud_page.png "CCP4 cloud")
