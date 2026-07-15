@@ -114,7 +114,7 @@ Select **"integrate"** and click **Run** with default parameters. Check the end 
 
 ![DUI w log view after integrate](./MultiLatticeTutorialShots/Screenshot_log_after_integrate.png "DUI")
 
-Once steps 6–9 are complete on branch 1, go back to the **split experiments** node in the history tree, select branch 0, and repeat steps 6–9 for the this lattice.
+Once steps 6–9 are complete on branch 1, go back to the **split experiments** node in the history tree, select branch 0, and repeat steps 6–9 for this lattice.
 
 ![DUI w another branch integrate](./MultiLatticeTutorialShots/Screenshot_log_after_integrate_on_both_branches.png "DUI")
 
