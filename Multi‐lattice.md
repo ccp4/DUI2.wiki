@@ -84,7 +84,7 @@ Select **"split experiments"** from the left-hand panel and click **Run**. DUI2 
 
 ## Chapter 2: Process
 
-From this point, the two branches are independent. The steps below are identical for both — work through them on branch 0 first, then repeat on branch 1. The instructions refer to a single branch for clarity.
+From this point, the two branches are independent. The steps below are identical for both, and the order in which you process the two branches does not matter — work through them on one branch first, then repeat on the other. The instructions refer to a single branch for clarity.
 
 ### 6. Refine Bravais settings
 
