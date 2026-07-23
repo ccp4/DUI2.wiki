@@ -2,11 +2,11 @@
 
 ## Data
 
-To process the data locally using DIALS via DUI2 you will need a copy of the dataset on your computer. If you do not have it already you can download it from [Zenodo](https://zenodo.org/records/14541394/files/zinc_K_edge_data_images_1-800.tar?download=1). At the CCP4 Central European Workshop 2026 the images are [here](https://cloud3.mrc-lmb.cam.ac.uk/index.php/s/jcpgSaQ9y4FkwMH) and a text file with additional metadata is [here](https://cloud3.mrc-lmb.cam.ac.uk/index.php/s/pNkfnSMSSCmELcj).
+To process the data locally using DIALS via DUI2 you will need a copy of the dataset on your computer. If you do not have it already you can download it from [Zenodo](https://doi.org/10.5281/zenodo.21258293). If you are at the CCP4-BCA Protein Crystallography Summer School 2026 in Norwich, the images are already loaded on your workshop computer and can be found in the folder `C:\CourseFiles\CCP4_2026\THAS1_diffraction_data`.
 
 ## Summary
 
-We will work on a data set recorded from crystals of the enzyme tetrahydroalstonine synthase (THAS1), with thanks to Prof. Dave Lawson for providing the data set. The images were collected at Diamond Light Source on a PILATUS 6M pixel array detector at an X-ray wavelength of 1.282 Å, at the Zinc _K_ edge. There is sufficient anomalous signal to solve the structure by experimental phasing (SAD). There are some more details about the data set [here](https://zenodo.org/records/14541394)).
+We will work on a data set recorded from crystals of the enzyme tetrahydroalstonine synthase (THAS1), with thanks to Prof. Dave Lawson for providing the data set. The images were collected at Diamond Light Source on a PILATUS 6M pixel array detector at an X-ray wavelength of 1.282 Å, at the Zinc _K_ edge. There is sufficient anomalous signal to solve the structure by experimental phasing (SAD). There are some more details about the data set [here](https://doi.org/10.5281/zenodo.21258293)).
 
 First we will set up a xia2 processing job, running remotely on the CCP4 Cloud at Harwell. This will keep your local computer free to simultaneously try out DIALS data processing using the DUI2 graphical user interface.
 
@@ -16,16 +16,20 @@ Once you have completed the interactive processing, you can compare results with
 
 If you have CCP4 9.0 icons available, double click on the icon named "CCP4Cloud Remote". Alternatively, in a terminal with the CCP4 9.0 environment sourced, run the script `ccp4cloud-remote`. This will open a web browser allowing you to log in to the CCP4 Cloud at Harwell. Here we assume you already have an account, and know how to create a new project.
 
-Within your Cloud project, add a new "Automatic Image Processing with Xia-2" task. Under "Input Data" make sure the task will "Look for X-ray images in cloud storage". :file_folder: Browse for the image directory, selecting _Tutorials/Data/1_from_images/ADH4/ADH4_diffraction_data_. Set a sensible project and crystal name, and don't forget to add "Zn" as the heavy atom type!
+To process the images on CCP4 Cloud you need to ensure the images are available on Cloud. It is possible to upload the data set from your computer, but this will take a long time, and the data set is already publicly-available on Zenodo. In such a case we can fetch the data from Zenodo using the "fetch data" task. At the CCP4-BCA Protein Crystallography Summer School 2026 you will most likely have done this during the Computer Orientation session, in which case you can skip ahead to the xia2 job.
 
-There's no need to set any advanced options, just select "Run". Make sure the job starts, but after that you can leave it to process while you look at the images locally with DIALS.
+Start a new task in your Cloud project, opening the "Data Import" folder in the "All tasks" list, and selecting "Fetch diffraction images from WWW repositories" from the "Upload to Cloud Storage" section. Enter "https://doi.org/10.5281/zenodo.21258293" as the DOI code and start the job.
+
+<!--Within your Cloud project, add a new "Automatic Image Processing with Xia-2" task. Under "Input Data" make sure the task will "Look for X-ray images in cloud storage". :file_folder: Browse for the image directory, selecting _Tutorials/Data/1_from_images/ADH4/ADH4_diffraction_data_. Set a sensible project and crystal name, and don't forget to add "Zn" as the heavy atom type!-->
+
+Now add a new "Automatic Image Processing with Xia-2" task. Under "Input Data" make sure the task will "Look for X-ray images in cloud storage". :file_folder: Browse for the image directory, navigating to "My Cloud Storage/zenodo/21258293/images/Zinc_K_edge_data". Then click on the directory "images_1-800" and "Select" it (do not "Open" it). Set a sensible project and crystal name, and don't forget to add "Zn" as the heavy atom type! There's no need to set any advanced options, just press "▶ Run". Make sure the job starts, but after that you can leave it to process while you look at the images locally with DIALS.
 
 > [!WARNING]
-> Running xia2 in CCP4 Cloud requires you first to upload the images to Cloud, so it hasn't been a very popular option in the past. You are more likely to come across xia2 from autoprocessing results at the synchrotron, or by running xia2 locally through ccp4i2 or at the command line. Recently however, uploading images was made easier if you (or your lab) use the Globus file transfer platform, where CCP4 Cloud has an endpoint. However, image data is large and will eventually be deleted from Cloud to save space. So don't consider CCP4 Cloud as a backup solution for your diffraction data!
+> Image data uploaded to Cloud is large and will eventually be deleted from Cloud to save space. So don't consider CCP4 Cloud as a backup solution for your diffraction data!
 
 ## Setting up processing with DUI
 
-Now we will process the images with DIALS via DUI. While it is possible to start DUI _locally_ from CCP4 Cloud (if started by the "CCP4Cloud Local" option), _this is not recommended!_ The problem is that when DUI is started from Cloud, it is not easy to restart DUI from where you left off if the program exits. In CCP4i2 this feature is available with the "continue from a previous DUI session" option. Alternatively, starting DUI from a command line terminal with the CCP4 environment sourced, also allows it can manage its own history and pick up from a previously unfinished job.
+<!--Now we will process the images with DIALS via DUI. While it is possible to start DUI _locally_ from CCP4 Cloud (if started by the "CCP4Cloud Local" option), _this is not recommended!_ The problem is that when DUI is started from Cloud, it is not easy to restart DUI from where you left off if the program exits. In CCP4i2 this feature is available with the "continue from a previous DUI session" option. Alternatively, starting DUI from a command line terminal with the CCP4 environment sourced, also allows it to manage its own history and pick up from a previously unfinished job.
 
 ### Option 1: starting DUI from ccpi42
 
@@ -49,7 +53,9 @@ cd %USERPROFILE%
 mkdir THAS1-dials
 cd THAS1-dials
 dui2
-```
+```-->
+
+DUI2 is already installed on the workshop computers at the CCP4-BCA Protein Crystallography Summer School 2026. Click the Windows Start button and type "DUI2". You should see an entry for the DUI2 app, which you should click. Don't worry if nothing seems to happen! Start up is rather slow. Eventually you will see a message asking you to select a directory to work in.
 
 Once the program starts you should see something like this:
 
