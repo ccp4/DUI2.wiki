@@ -140,7 +140,7 @@ Histogram of per-image spot count for imageset 0:
 Saved 307302 reflections to strong.refl
 ```
 
-Similar information is available graphically in the "Report" tab. Click on "Analysis of strong reflections" to see the per-image counts. You can also see the details about the experiment geometry by clicking on that heading to expand the box.
+Similar information is available graphically from the "Report" tab, by clicking on the button to open the report in a web browser. Click on "Analysis of strong reflections" to see the per-image counts. You can also see the details about the experiment geometry by clicking on that heading to expand the box.
 
 ## Viewing the reciprocal lattice
 
@@ -207,7 +207,7 @@ However, within DUI it is easier to see this table in the next step - reindexing
 
 The decision of which solution to choose is down to the user, but solutions deemed acceptable are marked with a "Y" in the "Ok" column. In general, we look for the highest symmetry solution with reasonable values for the `Metric fit`, `rmsd` and `min/max cc` columns. Here we will take solution 5, the primitive orthorhombic (`oP`) one. So ensure that row is highlighted and then press "Run".
 
-You could now check the crystal model under "Experiments" in the "Report" tab to see that the space group has been set to $P\ 2\ 2\ 2$. No attempt has been made yet to locate screw axes. That's not a problem, we do not need to know the exact space group prior to integration, just a sub group. There will be another attempt at symmetry determination later.
+You could now check the crystal model under "Experiments" in the HTML report (see the "Report" tab) to see that the space group has been set to $P\ 2\ 2\ 2$. No attempt has been made yet to locate screw axes. That's not a problem, we do not need to know the exact space group prior to integration, just a sub group. There will be another attempt at symmetry determination later.
 
 ## Refining the solution
 
@@ -226,7 +226,7 @@ RMSDs by experiment:
 ```
 
 
-It useful to look at the way the crystal parameters change during the scan, to make sure there are no unrealistic-looking changes. Click on the "Report" tab and expand the "Analysis of scan-varying crystal model". You should see plots like these:
+It useful to look at the way the crystal parameters change during the scan, to make sure there are no unrealistic-looking changes. Click on the "Report" tab, open the report, and expand the "Analysis of scan-varying crystal model". You should see plots like these:
 
 ![The scan-varying crystal unit cell parameters](./images-CCP4-CSSB-2025/Screenshot_scan_varing_report_1.png "Scan-varying cell")
 
@@ -257,7 +257,7 @@ The `sigma m` value is the standard deviation of the reflecting range of reflect
 
 After this step, `dials.integrate` will split the processing over as many processors as you have available, first modelling reflection profiles, and then performing the actual integration, using both summation integration and profile fitting methods. There are some summary tables at the end of the log file that are worth a glance, but really we don't have a good idea of the quality of the data set until we do scaling.
 
-Once integration is finished there is new information in the "Report" tab, in the "Analysis of reflection intensities" and "Analysis of reference profiles" sections under "DIALS analysis plots".
+Once integration is finished there is new information in report available from the "Report" tab, in the "Analysis of reflection intensities" and "Analysis of reference profiles" sections under "DIALS analysis plots".
 
 ## Determining the crystal symmetry
 
@@ -319,10 +319,10 @@ Total unique                                 145885    9107     507
 > [!NOTE]
 > Do the summary statistics look okay? Is there any sign of an anomalous signal?
 
-While the summary table is worth a quick glance, graphical representations of the merging statistics are usually more informative. You can see plots of values against resolution and against image number in the "Report" tab.
+While the summary table is worth a quick glance, graphical representations of the merging statistics are usually more informative. You can see plots of values against resolution and against image number in the report from the "Report" tab.
 
 > [!NOTE]
-> Look at the plots in the "Report" tab. What is the main factor determining the usable resolution limit in this case? How does the anomalous signal look?
+> Look at the plots in the report. What is the main factor determining the usable resolution limit in this case? How does the anomalous signal look?
 
 Although `dials.scale` reports the _merging statistics_, the data set has not actually been merged (meaning only a single record for each unique Miller index is kept). To export a merged MTZ for structure solution we click on the "merge" button and export `merged.mtz`.
 
