@@ -48,6 +48,12 @@ Select **"index"** from the left-hand panel and click **Run** with default param
 > ![The DUI window after first index](./MultiLatticeTutorialShots/Screenshot_first_index_log_view.png "DUI")
 > - **"Report"** tab — in the "Analysis of strong reflections" section, look at the "Spot count per image" graph. Only around half the found spots appear as indexed — a clear sign that a significant population has been left out.
 > ![The DUI window after first index](./MultiLatticeTutorialShots/Screenshot_first_index_report_view.png "DUI")
+
+>
+> or this:
+>
+> ![The DUI window after first index](./MultiLatticeTutorialShots/Screenshot_first_index_report_view_cut.png "DUI")
+
 > - **"Reciprocal lattice"** tab — open the viewer. Indexed spots are shown in one colour, unindexed in another. Rather than a random scatter, the unindexed spots form their own ordered rows in reciprocal space — the unmistakable signature of a second lattice.
 > ![The RLV after first index](./MultiLatticeTutorialShots/Screenshot_first_index_RL_view.png "DUI")
 
