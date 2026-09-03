@@ -342,6 +342,29 @@ Now, back in DUI, press the "Upload to CCP4-cloud" button. Fill in the required 
 
 When this finishes uploading, it will create a new `cloudrun` node which runs the file import task on the MTZ.
 
+#### Uploading manually (no `cloudrun` available)
+
+Not every DUI2 installation has access to a local CCP4/`cloudrun` environment — if you installed DUI2 standalone, the **"Upload to CCP4-cloud"** button above will fail or be unavailable, since it depends on a `cloudrun` subprocess. In that case, upload the exported MTZ file directly through the CCP4 Cloud website instead:
+
+1. In CCP4 Cloud, open your project's task list and click **"File(s) Upload and Import"** to create a new upload task.
+
+   ![CCP4 Cloud task list, ready to add a new task](./MultiLatticeTutorialShots/Screenshot_cloud_ccp4_n1.png "CCP4 cloud")
+
+2. The task opens a **"File import (new)"** dialog. Click **"Upload file(s)"**.
+
+   ![The "File import (new)" dialog with the Upload file(s) button](./MultiLatticeTutorialShots/Screenshot_cloud_ccp4_n2.png "CCP4 cloud")
+
+3. Choose the MTZ file from step 12 in your computer's file browser. Once it uploads, a new dialog appears on top of the previous one — click **"Close"**.
+
+   ![Upload confirmation dialog with a Close button](./MultiLatticeTutorialShots/Screenshot_cloud_ccp4_n3.png "CCP4 cloud")
+
+4. The **"File import"** dialog now reads **"completed"** and lists the uploaded file in a table — your MTZ is now in the CCP4 Cloud project.
+
+   ![The completed File import dialog listing the uploaded file](./MultiLatticeTutorialShots/Screenshot_cloud_ccp4_n4.png "CCP4 cloud")
+
+Repeat this on the second branch's exported MTZ if you want both lattices available in Cloud.
+
+
 ## Comparing results with xia2
 
 Hopefully by now the xia2 job you started on CCP4 Cloud will have finished. Following that job, run a "Merging and Scaling with Aimless" job, where under "Basic Options" select "no scaling only merge". Leave everything else as default and run.
