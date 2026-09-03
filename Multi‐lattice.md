@@ -157,18 +157,26 @@ Select **"export"** and click **Run**, then **"Download/save file"** to write th
 **To upload from to CCP4 Cloud:** in Cloud, follow the next steps:
 
 
-![CCP4 clod page](./MultiLatticeTutorialShots/Screenshot_cloud_ccp4_n1.png "CCP4 cloud")
+#### Uploading manually (no `cloudrun` available)
 
-**Or this:** 
+Not every DUI2 installation has access to a local CCP4/`cloudrun` environment — if you installed DUI2 standalone, the **"Upload to CCP4-cloud"** button above will fail or be unavailable, since it depends on a `cloudrun` subprocess. In that case, upload the exported MTZ file directly through the CCP4 Cloud website instead:
 
-![CCP4 clod page](./MultiLatticeTutorialShots/Screenshot_cloud_ccp4_n2.png "CCP4 cloud")
+1. In CCP4 Cloud, open your project's task list and click **"File(s) Upload and Import"** to create a new upload task.
 
-**Or this:** 
+   ![CCP4 Cloud task list, ready to add a new task](./MultiLatticeTutorialShots/Screenshot_cloud_ccp4_n1.png "CCP4 cloud")
 
-![CCP4 clod page](./MultiLatticeTutorialShots/Screenshot_cloud_ccp4_n3.png "CCP4 cloud")
+2. The task opens a **"File import (new)"** dialog. Click **"Upload file(s)"**.
 
-**Or this:** 
+   ![The "File import (new)" dialog with the Upload file(s) button](./MultiLatticeTutorialShots/Screenshot_cloud_ccp4_n2.png "CCP4 cloud")
 
-![CCP4 clod page](./MultiLatticeTutorialShots/Screenshot_cloud_ccp4_n4.png "CCP4 cloud")
+3. Choose the MTZ file from step 12 in your computer's file browser. Once it uploads, a new dialog appears on top of the previous one — click **"Close"**.
+
+   ![Upload confirmation dialog with a Close button](./MultiLatticeTutorialShots/Screenshot_cloud_ccp4_n3.png "CCP4 cloud")
+
+4. The **"File import"** dialog now reads **"completed"** and lists the uploaded file in a table — your MTZ is now in the CCP4 Cloud project.
+
+   ![The completed File import dialog listing the uploaded file](./MultiLatticeTutorialShots/Screenshot_cloud_ccp4_n4.png "CCP4 cloud")
+
+Repeat this on the second branch's exported MTZ if you want both lattices available in Cloud.
 
 
