@@ -28,6 +28,8 @@ A typical session looks like this:
 
 1. **Start DUI2 from inside a working directory.** DUI2 writes its files (logs, `.expt`/`.refl` files, etc.) to the directory it was launched from, so it's best to `cd` into a dedicated processing directory first and then run `dui2`.
 
+![How to launch DUI2](./images-Home/Screenshot_konsole.png "DUI")
+
 2. **Import** — click *Open images*, navigate to your data, and select one image (or the master/`.nxs` file for HDF5/Eiger data). DUI2 builds a template matching the full data set. Clicking *Run* launches `dials.import`, which reads the experiment metadata and writes `imported.expt`.
 
 3. **Find spots** — click the *find spots* button to create a new node, then *Run* to launch `dials.find_spots`. This searches every image for diffraction spots (written to `strong.refl`) and is one of the more time-consuming steps since it reads the whole data set.
