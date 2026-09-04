@@ -32,21 +32,39 @@ A typical session looks like this:
 
 2. **Import** — click *Open images*, navigate to your data, and select one image (or the master/`.nxs` file for HDF5/Eiger data). DUI2 builds a template matching the full data set. Clicking *Run* launches `dials.import`, which reads the experiment metadata and writes `imported.expt`.
 
+![How to launch DUI2](./iimages-Home/Screenshot_import.png          "DUI")
+
 3. **Find spots** — click the *find spots* button to create a new node, then *Run* to launch `dials.find_spots`. This searches every image for diffraction spots (written to `strong.refl`) and is one of the more time-consuming steps since it reads the whole data set.
+
+![How to launch DUI2](./iimages-Home/Screenshot_find_spots.png      "DUI")
 
 4. **(Optional) Search beam position** — if the beam centre looks off in the *Reciprocal Lattice* viewer, an optional `dials.search_beam_position` step can refine it before indexing.
 
+![How to launch DUI2](./iimages-Home/Screenshot_search_B_pos.png    "DUI")
+
 5. **Index** — click *index* and *Run* to launch `dials.index`, which finds the crystal lattice from the spot positions and produces `indexed.expt` / `indexed.refl`.
+
+![How to launch DUI2](./iimages-Home/Screenshot_index.png           "DUI")
 
 6. **(Optional) Determine the Bravais lattice** — `dials.refine_bravais_settings` proposes possible higher-symmetry lattices consistent with the indexed cell. If you pick one, a *Reindex* step applies it.
 
+![How to launch DUI2](./iimages-Home/Screenshot_Bravais_lat.png     "DUI")
+
 7. **Refine** — click *Refine* to run `dials.refine`, which improves the crystal and experimental geometry model, including scan-varying refinement.
+
+![How to launch DUI2](./iimages-Home/Screenshot_refine.png          "DUI")
 
 8. **Integrate** — click *Integrate* and *Run* to launch `dials.integrate`, which measures the intensity of every predicted reflection. This is normally the most computationally expensive step.
 
+![How to launch DUI2](./iimages-Home/Screenshot_integrate.png       "DUI")
+
 9. **Symmetry** — click *symmetry* to run `dials.symmetry`, which determines the crystal's true symmetry (and searches for systematic absences), writing `symmetrized.expt` / `symmetrized.refl`.
 
+![How to launch DUI2](./iimages-Home/Screenshot_symmetry.png        "DUI")
+
 10. **Scale (and merge)** — click *scale* to run `dials.scale`, correcting for effects like radiation damage, beam intensity variation, and absorption. From here you can *merge* (`dials.merge`) to get a merged MTZ, and/or *export* (`dials.export`) to get a scaled, unmerged MTZ. Both can be downloaded/saved from the corresponding node.
+
+![How to launch DUI2](./iimages-Home/Screenshot_scale_n_merge.png   "DUI")
 
 Throughout this process, the **Log**, **Report**, **Image**, and **Reciprocal Lattice** tabs let you inspect the output of each step in detail — the command's raw log, an HTML `dials.report` summary, the diffraction images with overlays (found spots, predictions, Miller indices), and the reciprocal-space view of the spots. If a step doesn't go the way you want, you can always click back on an earlier node in the tree, fork a new path, and try again with different parameters — without losing your earlier work.
 
